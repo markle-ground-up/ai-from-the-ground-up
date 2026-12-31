@@ -1,0 +1,10 @@
+test_logit (test_logistic.TestLogistic.test_logit) ... ok
+test_probability (test_logistic.TestLogistic.test_probability) ... ok
+test_sigmoid (test_logistic.TestLogistic.test_sigmoid) ... ok
+test_split (test_logistic.TestLogistic.test_split) ... ok
+test_stability (test_logistic.TestLogistic.test_stability) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.220s
+
+OK

@@ -1,0 +1,22 @@
+test_approval (test_equipment_agents.AgentTests.test_approval) ... ok
+test_approval_strict (test_equipment_agents.AgentTests.test_approval_strict) ... ok
+test_budget (test_equipment_agents.AgentTests.test_budget) ... ok
+test_invalid_proposals (test_equipment_agents.AgentTests.test_invalid_proposals) ... ok
+test_invalid_record (test_equipment_agents.AgentTests.test_invalid_record) ... ok
+test_llm_adapter_mock (test_equipment_agents.AgentTests.test_llm_adapter_mock) ... ok
+test_llm_adapter_rejects_invalid_output (test_equipment_agents.AgentTests.test_llm_adapter_rejects_invalid_output) ... ok
+test_model_failure (test_equipment_agents.AgentTests.test_model_failure) ... ok
+test_model_learned_from_labels (test_equipment_agents.AgentTests.test_model_learned_from_labels) ... ok
+test_multi_agent (test_equipment_agents.AgentTests.test_multi_agent) ... ok
+test_no_benchmark_reused (test_equipment_agents.AgentTests.test_no_benchmark_reused) ... ok
+test_paraphrase (test_equipment_agents.AgentTests.test_paraphrase) ... ok
+test_router_result (test_equipment_agents.AgentTests.test_router_result) ... ok
+test_unrecognized (test_equipment_agents.AgentTests.test_unrecognized) ... ok
+test_same_results (test_equipment_agents.ParallelTests.test_same_results) ... ok
+test_budget (test_project.Tests.test_budget) ... ok
+test_permissions (test_project.Tests.test_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.084s
+
+OK

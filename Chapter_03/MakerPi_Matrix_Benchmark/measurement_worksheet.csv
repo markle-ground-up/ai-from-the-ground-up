@@ -1,0 +1,9 @@
+datatype,n,run1_single_us,run1_dual_us,run1_speedup,run1_validation,run2_single_us,run2_dual_us,run2_speedup,run2_validation,notes
+int32,8,,,,,,,,,
+float32,8,,,,,,,,,
+int32,16,,,,,,,,,
+float32,16,,,,,,,,,
+int32,32,,,,,,,,,
+float32,32,,,,,,,,,
+int32,64,,,,,,,,,
+float32,64,,,,,,,,,

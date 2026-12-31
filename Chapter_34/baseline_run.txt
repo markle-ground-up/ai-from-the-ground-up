@@ -1,0 +1,4 @@
+released 3 steps {'source': 'D1', 'answer': 'The laboratory opens at 9 am.'}
+awaiting_approval 3 steps None
+insufficient_evidence 3 steps None
+budget_exhausted 1 steps None

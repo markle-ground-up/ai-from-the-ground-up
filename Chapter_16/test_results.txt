@@ -1,0 +1,9 @@
+test_bayes (test_project.TestProject.test_bayes) ... ok
+test_distance (test_project.TestProject.test_distance) ... ok
+test_results (test_project.TestProject.test_results) ... ok
+test_split (test_project.TestProject.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.443s
+
+OK

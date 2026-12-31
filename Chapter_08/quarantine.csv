@@ -1,0 +1,10 @@
+source_row,reading_id,motor_id,load_percent,observed_temp_c,normalized_motor_id,status
+3,3,A,bad,47.5,A,invalid_load
+4,4,A,110,57.5,A,invalid_load
+5,5,A,25,,A,invalid_target
+6,6,A,50,1000,A,review_temperature
+7,7,A,75,48.5,A,conflicting_id
+9,9,A,25,inf,A,invalid_target
+10,10,Z,50,39.5,Z,invalid_motor
+49,1,A,25,27.5,A,exact_duplicate
+50,7,A,75,88,A,conflicting_id

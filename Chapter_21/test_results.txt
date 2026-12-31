@@ -1,0 +1,8 @@
+test_manual (test_project.Tests.test_manual) ... ok
+test_reconstruction (test_project.Tests.test_reconstruction) ... ok
+test_split (test_project.Tests.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.177s
+
+OK

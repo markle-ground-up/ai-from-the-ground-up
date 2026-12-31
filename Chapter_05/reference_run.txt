@@ -1,0 +1,12 @@
+Predictions: [30.0, 40.0, 50.0]
+Mean: 40.333333333333336
+Population variance: 67.5556
+Population SD: 8.2192
+Covariance: 166.6667
+MSE: 1.0
+RMSE: 1.0
+Distance: 5.0
+z-score: 2.0
+Gradient: (-4.666667, -2.666667)
+After one step: b=20.466667, w=36.266667
+Loss: 7.000000 -> 4.474074

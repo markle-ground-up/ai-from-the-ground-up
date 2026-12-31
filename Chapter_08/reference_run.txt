@@ -1,0 +1,17 @@
+Raw rows: 50
+status
+eligible              40
+invalid_load           2
+invalid_target         2
+conflicting_id         2
+missing_load           1
+review_temperature     1
+invalid_motor          1
+exact_duplicate        1
+Complete-case MAE: 1.375
+Complete median load: 75.0
+Imputed rows: 1
+Imputed-set MAE: 1.646341
+Imputed row prediction: [50.0]
+Train-only mean: 40.0 Leaky combined mean: 55.0
+Train transformed: [20. 40. 60. 40.] Test transformed: [100.  40.]

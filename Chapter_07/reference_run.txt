@@ -1,0 +1,10 @@
+Rows: 48
+Mean residual by motor: {'A': -1.0, 'B': 0.0, 'C': 2.0}
+MAE by motor: {'A': 1.25, 'B': 1.0, 'C': 2.0}
+Correlation matrix:
+                   load_percent  observed_temp_c  predicted_temp_c  residual_c
+load_percent             1.000           0.9890             1.000      0.0000
+observed_temp_c          0.989           1.0000             0.989      0.1482
+predicted_temp_c         1.000           0.9890             1.000     -0.0000
+residual_c               0.000           0.1482            -0.000      1.0000
+Saved 8 figures.

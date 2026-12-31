@@ -1,0 +1,14 @@
+test_adapter_and_routing (__main__.TestProject.test_adapter_and_routing) ... ok
+test_all_snapshots (__main__.TestProject.test_all_snapshots) ... ok
+test_boolean_is_not_a_reading (__main__.TestProject.test_boolean_is_not_a_reading) ... ok
+test_disjoint_splits (__main__.TestProject.test_disjoint_splits) ... ok
+test_fitted_models_and_calibration (__main__.TestProject.test_fitted_models_and_calibration) ... ok
+test_invalid_data (__main__.TestProject.test_invalid_data) ... ok
+test_labels_are_not_the_hand_rule (__main__.TestProject.test_labels_are_not_the_hand_rule) ... ok
+test_neuron_converged (__main__.TestProject.test_neuron_converged) ... ok
+test_validation_selected_adapter (__main__.TestProject.test_validation_selected_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 15.180s
+
+OK

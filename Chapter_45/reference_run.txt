@@ -1,0 +1,10 @@
+train/test 480 120
+LogisticRegression {'model__C': 0.1} 0.8416
+LogisticRegression {'model__C': 1} 0.8358
+LogisticRegression {'model__C': 10} 0.8338
+MLPClassifier {'model__alpha': 0.1} 0.7797
+MLPClassifier {'model__alpha': 1.0} 0.8213
+selected LogisticRegression 0.8416
+test macro F1 0.8249
+dummy macro F1 0.3478
+confusion matrix [[48, 8], [13, 51]]

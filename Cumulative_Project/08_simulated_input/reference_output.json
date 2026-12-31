@@ -1,0 +1,82 @@
+{
+  "anomaly": {
+    "cutoff": 2.032004015962549,
+    "validation_alerts": 2
+  },
+  "classification": {
+    "baseline_accuracy": 0.7083333333333334,
+    "hand_rule_accuracy": 0.875,
+    "model_accuracy": 0.9166666666666666,
+    "threshold": 3.2
+  },
+  "data": {
+    "counts": {
+      "test": 24,
+      "train": 72,
+      "validation": 24
+    },
+    "train_mean_load": 49.93055555555556
+  },
+  "foundation": {
+    "example": {
+      "id": 0,
+      "load": 20.0,
+      "review": 0,
+      "split": "train",
+      "temperature": 40.0,
+      "vibration": 1.0
+    },
+    "rows": 120,
+    "rule_review": 0
+  },
+  "guidance": [
+    {
+      "sources": [
+        {
+          "source": "anomaly",
+          "text": "A residual alert requires reviewing the input and reference model."
+        },
+        {
+          "source": "review",
+          "text": "A review label is a demonstration, not a maintenance instruction."
+        }
+      ],
+      "status": "found"
+    },
+    {
+      "sources": [],
+      "status": "no local guidance"
+    }
+  ],
+  "neuron": {
+    "loss_change_last_100_epochs": 4.482497706348454e-12,
+    "training_loss_final": 0.19575256144706937,
+    "training_loss_first_epoch": 0.6159244231967487,
+    "validation_accuracy": 1
+  },
+  "regression": {
+    "baseline_mae": 6.545833333333333,
+    "model_mae": 1.7738785425592996
+  },
+  "review_selection": {
+    "selected": "neuron",
+    "validation_accuracy": {
+      "neuron": 1,
+      "threshold": 0.9166666666666666
+    }
+  },
+  "simulated_adapter": [
+    {
+      "predicted_temperature": 30.63200401596255,
+      "residual_alert": false,
+      "review": 0,
+      "review_model": "neuron",
+      "status": "ok"
+    },
+    {
+      "prediction": null,
+      "status": "missing or invalid"
+    }
+  ],
+  "synthetic": true
+}

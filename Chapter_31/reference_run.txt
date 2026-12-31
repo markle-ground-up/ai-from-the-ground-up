@@ -1,0 +1,4 @@
+unigram test NLL 2.184396 perplexity 8.885285
+bigram test NLL 1.131395 perplexity 3.099977
+generated: temperature motor torque
+training transitions 40 test transitions 12

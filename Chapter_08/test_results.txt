@@ -1,0 +1,12 @@
+test_counts (test_clean_data.TestCleaning.test_counts) ... ok
+test_leakage (test_clean_data.TestCleaning.test_leakage) ... ok
+test_mae (test_clean_data.TestCleaning.test_mae) ... ok
+test_missing_only (test_clean_data.TestCleaning.test_missing_only) ... ok
+test_original (test_clean_data.TestCleaning.test_original) ... ok
+test_unique (test_clean_data.TestCleaning.test_unique) ... ok
+test_valid (test_clean_data.TestCleaning.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.238s
+
+OK

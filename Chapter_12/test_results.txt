@@ -1,0 +1,12 @@
+test_adjusted_degrees (test_evaluation.TestEvaluation.test_adjusted_degrees) ... ok
+test_adjusted_intercept_only (test_evaluation.TestEvaluation.test_adjusted_intercept_only) ... ok
+test_adjusted_r2 (test_evaluation.TestEvaluation.test_adjusted_r2) ... ok
+test_descent (test_evaluation.TestEvaluation.test_descent) ... ok
+test_metrics (test_evaluation.TestEvaluation.test_metrics) ... ok
+test_negative_r2 (test_evaluation.TestEvaluation.test_negative_r2) ... ok
+test_selection (test_evaluation.TestEvaluation.test_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.260s
+
+OK

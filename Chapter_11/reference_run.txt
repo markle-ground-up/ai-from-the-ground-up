@@ -1,0 +1,7 @@
+Split: 144 48 48
+          model  train_mae  validation_mae
+      area only    35.0888         43.5029
+multiple linear    25.2163         34.8062
+      quadratic    13.4103         15.3831
+       degree 5    11.6362         20.9540
+Multiple coefficients: [31.83089545  2.926038   -1.17040699 -3.9792278 ]

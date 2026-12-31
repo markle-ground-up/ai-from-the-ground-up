@@ -1,0 +1,9 @@
+test_lof (test_project.Tests.test_lof) ... ok
+test_mahalanobis (test_project.Tests.test_mahalanobis) ... ok
+test_results (test_project.Tests.test_results) ... ok
+test_split (test_project.Tests.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.572s
+
+OK

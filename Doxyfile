@@ -1,0 +1,25 @@
+# Doxygen configuration for the AI from the Ground Up companion code.
+# Run from this folder:  doxygen Doxyfile   (output in docs/html/index.html)
+PROJECT_NAME           = "AI from the Ground Up - Companion Code"
+PROJECT_BRIEF          = "A Project-Based Approach to Artificial Intelligence and Machine Learning"
+PROJECT_NUMBER         = "Companion v5.6"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = .
+RECURSIVE              = YES
+FILE_PATTERNS          = *.py *.ino *.h
+EXTENSION_MAPPING      = ino=C++
+EXCLUDE_PATTERNS       = */review/* */docs/* */.venv/* */__pycache__/*
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+JAVADOC_AUTOBRIEF      = YES
+PYTHON_DOCSTRING       = YES
+OPTIMIZE_OUTPUT_JAVA   = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+QUIET                  = YES

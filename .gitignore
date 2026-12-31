@@ -1,0 +1,11 @@
+# Python and notebook files created when you run the projects
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# Output written by check_platform.py
+platform_check_report.csv
+platform_check_outputs/
+# Doxygen output (Doxyfile writes to docs/)
+docs/

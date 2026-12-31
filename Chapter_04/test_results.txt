@@ -1,0 +1,10 @@
+test_empty_and_mismatched (test_temperature_predictor.PredictorTests.test_empty_and_mismatched) ... ok
+test_input_validation (test_temperature_predictor.PredictorTests.test_input_validation) ... ok
+test_known_prediction (test_temperature_predictor.PredictorTests.test_known_prediction) ... ok
+test_mean_absolute_error (test_temperature_predictor.PredictorTests.test_mean_absolute_error) ... ok
+test_zero_and_full_load (test_temperature_predictor.PredictorTests.test_zero_and_full_load) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

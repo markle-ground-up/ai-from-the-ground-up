@@ -1,0 +1,23 @@
+<!doctype html><!--
+SPDX-License-Identifier: CC-BY-NC-4.0
+@file gridworld_simulator.html
+@brief AI from the Ground Up - Chapter 28.
+@author Brian A. Markle
+@date 30 December 2026
+@copyright Copyright (c) 2026 Brian A. Markle. Licensed under CC BY-NC 4.0 (see LICENSE-CONTENT).
+@note Original and author-adapted companion project code.
+@note Developed and adapted for the book with AI assistance.
+@note Project attribution; preserve third-party credits and licenses.
+@note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
+-->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:16px system-ui;max-width:800px;margin:28px auto;padding:0 16px;background:#f7f9fa;color:#14283c}main{background:white;border:1px solid #d6e1e5;padding:24px;border-radius:12px}h1{margin-top:0}label{display:block;margin:12px 0}input[type=range]{width:min(65%,300px);vertical-align:middle}input[type=number]{width:60px;padding:6px}button,select{font:inherit;padding:8px 12px;margin:6px 3px;border:1px solid #147d82;border-radius:6px;background:white;color:#14283c}button{cursor:pointer}button:hover{background:#eaf3f3}canvas{width:100%;height:auto;border:1px solid #d6e1e5}td,th{padding:8px;border-bottom:1px solid #d6e1e5;text-align:center}table{border-collapse:collapse;margin:8px 0}output{font-weight:bold;color:#147d82}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cell{padding:17px 2px;border-radius:6px;background:#eaf3f3;text-align:center;min-height:40px}.wall{background:#b0bec5}.route{background:#147d82;color:white}.matrix{display:grid;gap:4px;width:max-content}.hi{background:#d8eeeb}</style><title>gridworld simulator</title><main><h1>Q-learning grid environment</h1><p>Start at cell 0, reach cell 15, avoid walls 5 and 9. Train in episodes, then display the greedy route without updating the Q-table.</p><button id="train">Train 100 episodes</button><button id="show">Show greedy route</button><button id="reset">Reset</button><h2 id="stats"></h2><div class="grid" id="grid"></div><p id="info"></p></main><script>
+const $=id=>document.getElementById(id),walls=[5,9],moves=[[-1,0],[0,1],[1,0],[0,-1]],arrow=['↑','→','↓','←'];let Q,ep,ret,route,seed;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function transition(s,a){let [dr,dc]=moves[a],r=Math.floor(s/4)+dr,c=s%4+dc,n=(r>=0&&r<4&&c>=0&&c<4)?r*4+c:s;if(walls.includes(n))n=s;return [n,n===15?1:-.04,n===15]}
+function best(s){let max=Math.max(...Q[s]);return Q[s].indexOf(max)}
+function episode(){let s=0,total=0,eps=Math.max(.05,1-ep/600);for(let i=0;i<100;i++){let a=rand()<eps?Math.floor(rand()*4):best(s),[n,r,done]=transition(s,a);Q[s][a]+=.2*(r+(done?0:.95*Math.max(...Q[n]))-Q[s][a]);total+=r;s=n;if(done)break}ep++;ret.push(total)}
+function greedy(){route=[0];let s=0,r=0;for(let i=0;i<100;i++){let [n,v,done]=transition(s,best(s));s=n;r+=v;route.push(s);if(done)break}$('info').textContent='Greedy route: '+route.join(' → ')+' | Total reward: '+r.toFixed(2);draw()}
+function draw(){$('stats').textContent='Episodes trained: '+ep+(ret.length?' · Last 100 mean reward: '+(ret.slice(-100).reduce((a,b)=>a+b,0)/Math.min(100,ret.length)).toFixed(3):'');$('grid').innerHTML=Array.from({length:16},(_,i)=>`<div class="cell ${walls.includes(i)?'wall':route.includes(i)?'route':''}">${i}<br>${walls.includes(i)?'Wall':i===0?'Start':i===15?'Goal':arrow[best(i)]}</div>`).join('')}
+function reset(){Q=Array.from({length:16},()=>[0,0,0,0]);ep=0;ret=[];route=[];seed=28;$('info').textContent='';draw()}
+$('reset').onclick=reset;$('train').onclick=()=>{for(let i=0;i<100;i++)episode();route=[];$('info').textContent='';draw()};$('show').onclick=greedy;reset();
+</script></html>

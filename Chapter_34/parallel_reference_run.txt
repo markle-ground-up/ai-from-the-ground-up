@@ -1,0 +1,5 @@
+Two independent fictional jobs; artificial wait per job = 0.1 s
+Median sequential seconds: 0.2008
+Median parallel seconds: 0.1021
+Observed speedup: 1.97
+Outputs and traces match; no measured LLM or equipment performance.

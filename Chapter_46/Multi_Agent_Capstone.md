@@ -1,0 +1,3 @@
+# Single-agent and coordinated-agent capstone extension
+
+Use the supplied fictional document assistant as a baseline and the Chapter 34 project as a bounded learned-routing example. Compare two proposed designs for the same questions: a single coordinator and a reviewer-separated workflow. Specify the expected sources and answers before evaluation. Record correctness, unsupported claims, abstentions, elapsed time, and whether decisions meet the stated policy. Compare sequential and independent parallel work where applicable; explicitly identify synthetic delays and distinguish these from actual inference timings. The extension requires no paid service, real documents or external systems.

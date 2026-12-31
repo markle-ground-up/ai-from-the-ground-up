@@ -1,0 +1,15 @@
+{
+  "foundation": {
+    "example": {
+      "id": 0,
+      "load": 20.0,
+      "review": 0,
+      "split": "train",
+      "temperature": 40.0,
+      "vibration": 1.0
+    },
+    "rows": 120,
+    "rule_review": 0
+  },
+  "synthetic": true
+}

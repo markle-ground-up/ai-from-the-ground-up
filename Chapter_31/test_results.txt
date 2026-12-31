@@ -1,0 +1,7 @@
+test_distribution (test_project.Tests.test_distribution) ... ok
+test_loss (test_project.Tests.test_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

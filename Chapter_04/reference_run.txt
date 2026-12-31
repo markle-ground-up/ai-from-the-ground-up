@@ -1,0 +1,9 @@
+Accepted rows: 8
+Rejected rows: 4
+Line 10: Missing or non-numeric value
+Line 11: Load outside 0 to 100
+Line 12: Non-finite value
+Line 13: Missing or non-numeric value
+Mean absolute error: 0.8125 C
+Prediction for 75% load: 50.0 C
+Saved predictions.csv

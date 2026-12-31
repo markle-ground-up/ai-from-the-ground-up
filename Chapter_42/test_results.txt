@@ -1,0 +1,7 @@
+test_conditions (test_project.Tests.test_conditions) ... ok
+test_review (test_project.Tests.test_review) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

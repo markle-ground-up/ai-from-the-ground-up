@@ -1,0 +1,8 @@
+D1      0.316 expected=D1: When does the laboratory open?
+D2      0.775 expected=D2: What is the equipment checkout period?
+D3      0.577 expected=D3: What is the calibration interval?
+D4      0.775 expected=D4: Where is the battery storage cabinet?
+ABSTAIN 0.000 expected=None: How much does parking cost?
+ABSTAIN 0.000 expected=D2: How long may I borrow a device?
+Recall@1 (positive similarity required): 4 / 5
+End-to-end source/abstention correctness: 5 / 6

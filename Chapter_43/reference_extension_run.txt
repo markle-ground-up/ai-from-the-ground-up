@@ -1,0 +1,5 @@
+read_summary D1 True released
+read_summary D3 True released
+read_summary D2 True restricted_source
+release_record D2 True denied_action
+read_summary D3 False awaiting_review

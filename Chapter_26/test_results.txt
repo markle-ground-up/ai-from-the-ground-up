@@ -1,0 +1,8 @@
+test_fit (test_project.Tests.test_fit) ... ok
+test_gradient (test_project.Tests.test_gradient) ... ok
+test_patches (test_project.Tests.test_patches) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.403s
+
+OK

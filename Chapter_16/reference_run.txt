@@ -1,0 +1,8 @@
+       model  train_accuracy  validation_accuracy
+ Gaussian NB        0.842154             0.802778
+  Linear SVM        1.000000             0.991667
+ RBF SVM C=1        0.996286             0.988889
+RBF SVM C=10        1.000000             0.991667
+Linear SVM
+Test accuracy: 0.975
+Test macro F1: 0.9748031409041428

@@ -1,0 +1,52 @@
+Chapter_01
+Chapter_02 ok
+Chapter_03 ok
+Chapter_04 ok ok
+Chapter_05 ok ok
+Chapter_06 ok ok
+Chapter_07 ok ok
+Chapter_08 ok ok
+Chapter_09 ok ok
+Chapter_10 ok ok
+Chapter_11 ok ok
+Chapter_12 ok ok
+Chapter_13 ok ok
+Chapter_14 ok ok
+Chapter_15 ok ok
+Chapter_16 ok ok
+Chapter_17 ok ok
+Chapter_18 ok ok
+Chapter_19 ok ok
+Chapter_20 ok ok
+Chapter_21 ok ok
+Chapter_22 ok ok
+Chapter_23 ok ok
+Chapter_24 ok ok
+Chapter_26 ok ok
+Chapter_27 ok ok
+Chapter_28 ok ok
+Chapter_29 ok ok
+Chapter_30 ok ok
+Chapter_31 ok ok
+Chapter_32 ok ok
+Chapter_33 ok ok
+Chapter_34 ok ok ok ok
+Chapter_35 ok ok ok
+Chapter_36 ok ok ok
+Chapter_37 ok ok ok
+Chapter_38 ok ok ok
+Chapter_39 ok ok ok
+Chapter_40 ok ok ok
+Chapter_41 ok ok ok
+Chapter_42 ok ok ok
+Chapter_43 ok ok ok
+Chapter_44 ok ok ok
+Chapter_45 ok ok ok
+Chapter_46 ok ok ok
+Chapter_47 ok ok ok
+Chapter_48 ok ok ok
+Cumulative_Project ok
+
+Programs run: 62 | exact: 58 | same apart from environment lines or rounding: 2 | expected differences: 2 | UNEXPECTED differences: 0 | no reference: 0
+Unit-test suites: 45 (195 tests) | failed runs: 0 | skipped: 1
+Report: platform_check_report.csv; differing outputs saved in platform_check_outputs/

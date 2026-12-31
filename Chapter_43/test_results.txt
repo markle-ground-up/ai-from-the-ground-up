@@ -1,0 +1,7 @@
+test_deny (test_project.Tests.test_deny) ... ok
+test_release (test_project.Tests.test_release) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

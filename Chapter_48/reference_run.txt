@@ -1,0 +1,7 @@
+viewer summary allowed PASS
+viewer diagnostic denied PASS
+maintainer diagnostic allowed PASS
+unknown summary denied PASS
+maintainer unknown denied PASS
+policy cases 5 / 5
+private field disclosed False

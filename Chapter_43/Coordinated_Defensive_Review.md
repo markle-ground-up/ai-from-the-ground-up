@@ -1,0 +1,3 @@
+# Coordinated defensive review
+
+Read Chapter 43's case study and the Chapter 34 companion. Draw a trust-boundary diagram for a fictional equipment-monitoring assistant. Identify reviewer roles, shared permission limits, event logging, and when human approval is required. Review the existing local guard project against its documented allow/deny cases. Use only invented records. Discuss whether each additional role improves independent review, and what coordination overhead or common failure modes remain. No live system, external network access, offensive test, Kali Linux or security tool is needed.

@@ -1,0 +1,8 @@
+Proposal finishes_week 1
+Data finishes_week 3
+Baseline finishes_week 4
+Model finishes_week 7
+Tests finishes_week 5
+Evaluation finishes_week 8
+Report finishes_week 10
+critical_path Proposal -> Data -> Baseline -> Model -> Evaluation -> Report total_weeks 10

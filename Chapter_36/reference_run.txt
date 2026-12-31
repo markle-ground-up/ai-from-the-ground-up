@@ -1,0 +1,6 @@
+raw bytes/hour 11520000 summary bytes/hour 1440000
+payload reduction % 87.5
+local ms 15 remote ms 87
+one-way network ms 5 remote total ms 37
+one-way network ms 30 remote total ms 87
+one-way network ms 100 remote total ms 227

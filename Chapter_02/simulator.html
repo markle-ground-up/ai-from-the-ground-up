@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+SPDX-License-Identifier: CC-BY-NC-4.0
+@file simulator.html
+@brief AI from the Ground Up - Chapter 2.
+@author Brian A. Markle
+@date 30 December 2026
+@copyright Copyright (c) 2026 Brian A. Markle. Licensed under CC BY-NC 4.0 (see LICENSE-CONTENT).
+@note Original and author-adapted companion project code.
+@note Developed and adapted for the book with AI assistance.
+@note Project attribution; preserve third-party credits and licenses.
+@note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 2 | Regression explorer</title>
+<style>body{font:16px system-ui,sans-serif;background:#f5f7f8;color:#14283c;margin:0;padding:24px}main{max-width:800px;margin:auto;background:white;border:1px solid #d6e1e5;border-radius:14px;padding:24px}h1{font-size:clamp(22px,4vw,30px);margin:0 0 8px}p{line-height:1.5}svg{width:100%;display:block}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;accent-color:#147d82}.metrics{display:flex;gap:16px;flex-wrap:wrap}.metric{flex:1;background:#eaf3f3;padding:12px;border-radius:8px;min-width:115px}.metric strong{display:block;font-size:24px}button{padding:10px 16px;background:#147d82;color:white;border:0;border-radius:6px;font:inherit;cursor:pointer}small{color:#526475}</style></head><body><main><h1>Regression explorer</h1><p>Adjust the slope and the predicted GPA at an SAT score of 1200. Compare your line to the fitted model. These synthetic points illustrate regression, not actual academic outcomes.</p>
+<svg id="plot" viewBox="0 0 650 345" role="img" aria-label="Plot of synthetic SAT and GPA data with training and held-out points and a fitted line"></svg>
+<label for="slope">Slope per 100 SAT points: <output id="sv"></output></label><input id="slope" type="range" min="0" max="0.5" step="0.0001" value="0.269">
+<label for="center">Predicted GPA at SAT 1200: <output id="cv"></output></label><input id="center" type="range" min="2" max="4" step="0.0001" value="2.8488">
+<p><button id="fit">Fit to training data</button></p><div class="metrics"><div class="metric">Training RMSE<strong id="tr"></strong></div><div class="metric">Held-out RMSE<strong id="te"></strong></div><div class="metric">Prediction at 1300<strong id="pred"></strong></div></div><p><small>The held-out score is shown for illustration. Do not choose the final model by repeatedly optimizing against the test set; use validation data for model selection.</small></p></main>
+<script>
+const data=[[900,2.05],[950,2.28],[1000,2.18],[1050,2.52],[1100,2.64],[1150,2.59],[1200,2.91],[1250,3.02],[1300,2.98],[1350,3.31],[1400,3.38],[1450,3.57],[1500,3.61],[1550,3.88],[1600,3.94]];
+const test=data.filter(p=>[900,1350,1450].includes(p[0])), train=data.filter(p=>!test.includes(p));
+const $=id=>document.getElementById(id), xm=x=>58+(x-900)/700*560, ym=y=>290-(y-1)/4*258;
+const mean=(arr)=>arr.reduce((a,b)=>a+b,0)/arr.length;
+function draw(){const b=+$("slope").value,a=+$("center").value,predict=x=>a+b*(x-1200)/100;
+const rmse=rows=>Math.sqrt(mean(rows.map(([x,y])=>(predict(x)-y)**2)));
+$("sv").value=b.toFixed(4);$("cv").value=a.toFixed(4);$("tr").textContent=rmse(train).toFixed(4);$("te").textContent=rmse(test).toFixed(4);$("pred").textContent=predict(1300).toFixed(4);
+let html='<defs><clipPath id="bounds"><rect x="58" y="32" width="560" height="258"/></clipPath></defs>';
+for(let y=1;y<=5;y++){html+=`<line x1="58" y1="${ym(y)}" x2="618" y2="${ym(y)}" stroke="#d9e4e9"/><text x="45" y="${ym(y)+4}" text-anchor="end" font-size="12" fill="#526475">${y}</text>`}
+for(let x=900;x<=1600;x+=100){html+=`<text x="${xm(x)}" y="309" text-anchor="middle" font-size="12" fill="#526475">${x}</text>`}
+html+=`<g clip-path="url(#bounds)"><line x1="${xm(900)}" y1="${ym(predict(900))}" x2="${xm(1600)}" y2="${ym(predict(1600))}" stroke="#203b56" stroke-width="3"/>`;
+for(const p of data){const [x,y]=p;html+=`<circle cx="${xm(x)}" cy="${ym(y)}" r="5" fill="${test.includes(p)?"white":"#147d82"}" stroke="${test.includes(p)?"#c56c30":"#147d82"}" stroke-width="2"/>`}
+html+='</g><text x="338" y="335" text-anchor="middle" fill="#14283c" font-size="13">SAT score (synthetic)</text><text x="15" y="161" transform="rotate(-90 15 161)" text-anchor="middle" fill="#14283c" font-size="13">GPA</text><circle cx="70" cy="15" r="4" fill="#147d82"/><text x="81" y="19" font-size="12">Training</text><circle cx="160" cy="15" r="4" fill="white" stroke="#c56c30" stroke-width="2"/><text x="171" y="19" font-size="12">Held-out</text>';
+$("plot").innerHTML=html;
+}
+function fit(){const x=mean(train.map(p=>p[0])),y=mean(train.map(p=>p[1]));const b=train.reduce((s,p)=>s+(p[0]-x)*(p[1]-y),0)/train.reduce((s,p)=>s+(p[0]-x)**2,0);$("slope").value=(100*b).toFixed(4);$("center").value=(y+b*(1200-x)).toFixed(4);draw()}
+$("slope").addEventListener("input",draw);$("center").addEventListener("input",draw);$("fit").addEventListener("click",fit);fit();
+</script></body></html>

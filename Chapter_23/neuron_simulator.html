@@ -1,0 +1,18 @@
+<!doctype html><!--
+SPDX-License-Identifier: CC-BY-NC-4.0
+@file neuron_simulator.html
+@brief AI from the Ground Up - Chapter 23.
+@author Brian A. Markle
+@date 30 December 2026
+@copyright Copyright (c) 2026 Brian A. Markle. Licensed under CC BY-NC 4.0 (see LICENSE-CONTENT).
+@note Original and author-adapted companion project code.
+@note Developed and adapted for the book with AI assistance.
+@note Project attribution; preserve third-party credits and licenses.
+@note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
+-->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:16px system-ui;max-width:800px;margin:28px auto;padding:0 16px;background:#f7f9fa;color:#14283c}main{background:white;border:1px solid #d6e1e5;padding:24px;border-radius:12px}h1{margin-top:0}label{display:block;margin:12px 0}input[type=range]{width:min(65%,300px);vertical-align:middle}input[type=number]{width:60px;padding:6px}button,select{font:inherit;padding:8px 12px;margin:6px 3px;border:1px solid #147d82;border-radius:6px;background:white;color:#14283c}button{cursor:pointer}button:hover{background:#eaf3f3}canvas{width:100%;height:auto;border:1px solid #d6e1e5}td,th{padding:8px;border-bottom:1px solid #d6e1e5;text-align:center}table{border-collapse:collapse;margin:8px 0}output{font-weight:bold;color:#147d82}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cell{padding:17px 2px;border-radius:6px;background:#eaf3f3;text-align:center;min-height:40px}.wall{background:#b0bec5}.route{background:#147d82;color:white}.matrix{display:grid;gap:4px;width:max-content}.hi{background:#d8eeeb}</style><title>neuron simulator</title><main><h1>Artificial neuron and activation</h1><p>Change inputs, weights and bias. The graph shows the activation function and the current weighted sum.</p><div id="controls"></div><label>Activation <select id="act"><option>Sigmoid</option><option>ReLU</option><option>Tanh</option><option>Step</option></select></label><h2 id="result"></h2><canvas width="700" height="320" id="plot" aria-label="Activation curve"></canvas></main><script>
+const $=id=>document.getElementById(id);
+for(const [id,v] of [['x1',2],['x2',3],['w1',.5],['w2',-.2],['b',.1]]){$('controls').insertAdjacentHTML('beforeend',`<label>${id}: <output id="o_${id}"></output> <input id="${id}" type="range" min="-5" max="5" step=".1" value="${v}"></label>`)}
+function draw(){let val={}; for(const id of ['x1','x2','w1','w2','b']){val[id]=+$(id).value;$('o_'+id).textContent=val[id].toFixed(1)}const z=val.x1*val.w1+val.x2*val.w2+val.b,act=$('act').value,f=x=>act==='Sigmoid'?1/(1+Math.exp(-x)):act==='ReLU'?Math.max(0,x):act==='Tanh'?Math.tanh(x):+(x>=0);$('result').textContent='z = '+z.toFixed(3)+'   •   output = '+f(z).toFixed(4);const c=$('plot'),ctx=c.getContext('2d'),m=Math.max(6,Math.abs(z)+1),lo=act==='Tanh'?-1.1:-.15,hi=act==='ReLU'?m:1.1,X=x=>45+(x+m)/(2*m)*620,Y=x=>280-(x-lo)/(hi-lo)*250;ctx.clearRect(0,0,700,320);ctx.strokeStyle='#c6d6dc';ctx.beginPath();ctx.moveTo(45,Y(0));ctx.lineTo(665,Y(0));ctx.moveTo(X(0),30);ctx.lineTo(X(0),280);ctx.stroke();ctx.strokeStyle='#147d82';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=600;i++){const x=-m+2*m*i/600;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)))}ctx.stroke();ctx.fillStyle='#c47b33';ctx.beginPath();ctx.arc(X(z),Y(f(z)),6,0,2*Math.PI);ctx.fill();ctx.fillStyle='#14283c';ctx.font='14px system-ui';ctx.fillText('−'+m.toFixed(1),45,302);ctx.fillText('0',X(0),302);ctx.fillText(m.toFixed(1),625,302);ctx.fillText('activation',45,20)}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',draw));draw();
+</script></html>

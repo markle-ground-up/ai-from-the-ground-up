@@ -1,0 +1,9 @@
+test_constant (test_regression.TestOLS.test_constant) ... ok
+test_library (test_regression.TestOLS.test_library) ... ok
+test_residuals (test_regression.TestOLS.test_residuals) ... ok
+test_toy (test_regression.TestOLS.test_toy) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

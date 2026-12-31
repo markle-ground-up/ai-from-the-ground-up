@@ -1,0 +1,3 @@
+site+shift+years groups=12 k=1
+site+shift+band groups=6 k=2
+shift+band groups=2 k=6

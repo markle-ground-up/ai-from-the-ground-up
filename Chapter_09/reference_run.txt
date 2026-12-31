@@ -1,0 +1,26 @@
+Rows: 48 Train: 36 Test: 12
+Training variance:
+ load_percent         781.250000
+speed_rpm          50288.888889
+vibration_mm_s         0.053333
+supply_rating_v        0.000000
+load_fraction          0.078125
+Nonconstant: ['load_percent', 'speed_rpm', 'vibration_mm_s', 'load_fraction']
+Training correlation:
+                  load_percent  speed_rpm  ...  load_fraction  observed_temp_c
+load_percent           1.0000     0.9971  ...         1.0000           0.9912
+speed_rpm              0.9971     1.0000  ...         0.9971           0.9936
+vibration_mm_s         0.0000     0.0386  ...         0.0000           0.1024
+load_fraction          1.0000     0.9971  ...         1.0000           0.9912
+observed_temp_c        0.9912     0.9936  ...         0.9912           1.0000
+
+[5 rows x 5 columns]
+Training scaler means: [6.25000000e+01 1.50333333e+03 1.20000000e+00]
+Training scaler SD: [ 27.95084972 224.25184255   0.23094011]
+Output columns: ['load_percent', 'speed_rpm', 'vibration_mm_s', 'motor_id_A', 'motor_id_B', 'motor_id_C']
+Output shapes: (36, 6) (12, 6)
+Scaled training means: [0.0, 0.0, 0.0]
+Scaled training variance: [1.0, 1.0, 1.0]
+Raw distances B,C: [ 22.3607 200.0025]
+Scaled distances B,C: [2.0006 1.005 ]
+MinMax 50,125: [0.33333333 1.33333333]

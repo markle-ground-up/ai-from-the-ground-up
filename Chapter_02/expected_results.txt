@@ -1,0 +1,12 @@
+Python: 3.12.16
+Packages: 2.3.5 2.2.3 3.10.8 1.8.0
+Train/test rows: 12/3
+Slope: 0.002690
+Intercept: -0.3792
+Test RMSE: 0.0442
+Test R2: 0.9956
+Prediction at SAT 1300: 3.1174
+ sat  actual  predicted
+1350    3.31   3.251936
+1450    3.57   3.520913
+ 900    2.05   2.041541

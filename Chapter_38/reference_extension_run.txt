@@ -1,0 +1,8 @@
+reference_mean 22.3 new_mean 24.4
+bin reference new
+[-inf,21.5) 0.30 0.10
+[21.5,23.5) 0.50 0.30
+[23.5,27.5) 0.20 0.50
+[27.5,inf) 0.00 0.10
+PSI 0.80
+PSI_same_window 0.00

@@ -1,0 +1,9 @@
+test_grid (test_project.TestPipeline.test_grid) ... ok
+test_pipeline (test_project.TestPipeline.test_pipeline) ... ok
+test_semi (test_project.TestPipeline.test_semi) ... ok
+test_split (test_project.TestPipeline.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.013s
+
+OK

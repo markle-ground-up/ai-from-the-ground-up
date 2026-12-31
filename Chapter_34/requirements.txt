@@ -1,0 +1,2 @@
+# Standard library only. Book target Python 3.14.11; tests here used 3.12.16.
+# Optional LLM adapter requires an already installed local model service, not a Python package.

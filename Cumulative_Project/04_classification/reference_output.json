@@ -1,0 +1,33 @@
+{
+  "classification": {
+    "baseline_accuracy": 0.7083333333333334,
+    "hand_rule_accuracy": 0.875,
+    "model_accuracy": 0.9166666666666666,
+    "threshold": 3.2
+  },
+  "data": {
+    "counts": {
+      "test": 24,
+      "train": 72,
+      "validation": 24
+    },
+    "train_mean_load": 49.93055555555556
+  },
+  "foundation": {
+    "example": {
+      "id": 0,
+      "load": 20.0,
+      "review": 0,
+      "split": "train",
+      "temperature": 40.0,
+      "vibration": 1.0
+    },
+    "rows": 120,
+    "rule_review": 0
+  },
+  "regression": {
+    "baseline_mae": 6.545833333333333,
+    "model_mae": 1.7738785425592996
+  },
+  "synthetic": true
+}

@@ -1,0 +1,4 @@
+model min max smallest_type
+Chapter 47 rule | -2076 | 2004 | int16
+64 inputs, all weights 127 | -1040384 | 1032256 | int32
+64 inputs, weights -128 | -1040384 | 1048576 | int32

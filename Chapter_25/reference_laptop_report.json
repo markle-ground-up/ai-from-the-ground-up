@@ -1,0 +1,582 @@
+{
+  "purpose": "Chapter 25 validation; no packages installed",
+  "python_target": "3.14.11",
+  "mode": "full benchmark",
+  "hardware": {
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+    "logical_processors": 4,
+    "physical_cores_if_available": 2
+  },
+  "runs": [
+    {
+      "backend": "numpy",
+      "version": "2.5.5",
+      "python": "3.14.11",
+      "numpy": "2.5.5",
+      "threads_requested": 1,
+      "framework_thread_settings": {},
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.34.237.2"
+        },
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.31.dev"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 0.4151,
+          "min_ms": 0.3878,
+          "max_ms": 0.4301,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 24.43,
+          "min_ms": 23.7548,
+          "max_ms": 25.7077,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 182.4506,
+          "min_ms": 177.2967,
+          "max_ms": 204.7245,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true,
+      "environment": {
+        "packages": {
+          "numpy": {
+            "version": "2.5.5",
+            "import": "passed"
+          },
+          "scipy": {
+            "version": "1.18.1",
+            "import": "passed"
+          },
+          "scikit-learn": {
+            "version": "1.10.0",
+            "import": "passed"
+          },
+          "pandas": {
+            "version": "3.1.2",
+            "import": "passed"
+          },
+          "matplotlib": {
+            "version": "3.11.2",
+            "import": "passed"
+          },
+          "seaborn": {
+            "import": "failed",
+            "reason": "No package metadata was found for seaborn"
+          },
+          "threadpoolctl": {
+            "version": "3.8.0",
+            "import": "passed"
+          },
+          "ipykernel": {
+            "version": "7.4.0",
+            "import": "passed"
+          }
+        },
+        "pip_check": "No broken requirements found.",
+        "pip_check_exit_code": 0
+      },
+      "training": {
+        "steps": 300,
+        "learning_rate": 0.25,
+        "dtype": "float64",
+        "split_sizes": [
+          1077,
+          360,
+          360
+        ],
+        "data_and_split_sha256": "8c288c0f7d835ac95bf26c38dd2595b31fd9dfb7232c25107ab5526996ba7c95",
+        "parameter_count": 2410,
+        "parameter_bytes": 19280,
+        "initial_train_loss": 2.389246926646062,
+        "initial_gradient_max_abs_difference_from_numpy": 0.0,
+        "finite_difference_example": {
+          "weight_index": [
+            28,
+            5
+          ],
+          "numerical": 0.06510387009495133,
+          "analytical": 0.06510387011391731
+        },
+        "training_seconds": [
+          0.8475661999545991,
+          0.8426956000039354,
+          0.8471000000135973
+        ],
+        "median_training_seconds": 0.8471000000135973,
+        "train": {
+          "loss": 0.11088750856575186,
+          "accuracy": 0.978644382544104
+        },
+        "validation": {
+          "loss": 0.15629059540382145,
+          "accuracy": 0.9611111111111111
+        },
+        "test": {
+          "loss": 0.148033587391997,
+          "accuracy": 0.9555555555555556
+        },
+        "comparison_to_numpy": {
+          "same_data_and_split": true,
+          "max_parameter_abs_difference": 0.0,
+          "prediction_agreement": 1.0
+        }
+      }
+    },
+    {
+      "backend": "torch",
+      "version": "2.16.0+cpu",
+      "python": "3.14.11",
+      "numpy": "2.5.5",
+      "threads_requested": 1,
+      "framework_thread_settings": {
+        "intra": 1,
+        "inter": 1
+      },
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.34.237.2"
+        },
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.31.dev"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 0.4758,
+          "min_ms": 0.4633,
+          "max_ms": 0.5801,
+          "max_abs_error": 2.1316282072803006e-14,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 24.1385,
+          "min_ms": 23.3436,
+          "max_ms": 25.9215,
+          "max_abs_error": 1.9895196601282805e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 181.7541,
+          "min_ms": 178.7124,
+          "max_ms": 189.1313,
+          "max_abs_error": 4.405364961712621e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true,
+      "environment": {
+        "packages": {
+          "numpy": {
+            "version": "2.5.5",
+            "import": "passed"
+          },
+          "scipy": {
+            "version": "1.18.1",
+            "import": "passed"
+          },
+          "scikit-learn": {
+            "version": "1.10.0",
+            "import": "passed"
+          },
+          "pandas": {
+            "version": "3.1.2",
+            "import": "passed"
+          },
+          "matplotlib": {
+            "version": "3.11.2",
+            "import": "passed"
+          },
+          "seaborn": {
+            "import": "failed",
+            "reason": "No package metadata was found for seaborn"
+          },
+          "threadpoolctl": {
+            "version": "3.8.0",
+            "import": "passed"
+          },
+          "ipykernel": {
+            "version": "7.4.0",
+            "import": "passed"
+          }
+        },
+        "pip_check": "No broken requirements found.",
+        "pip_check_exit_code": 0
+      },
+      "training": {
+        "steps": 300,
+        "learning_rate": 0.25,
+        "dtype": "float64",
+        "split_sizes": [
+          1077,
+          360,
+          360
+        ],
+        "data_and_split_sha256": "8c288c0f7d835ac95bf26c38dd2595b31fd9dfb7232c25107ab5526996ba7c95",
+        "parameter_count": 2410,
+        "parameter_bytes": 19280,
+        "initial_train_loss": 2.389246926646062,
+        "initial_gradient_max_abs_difference_from_numpy": 9.020562075079397e-17,
+        "finite_difference_example": {
+          "weight_index": [
+            28,
+            5
+          ],
+          "numerical": 0.06510387009495133,
+          "analytical": 0.06510387011391731
+        },
+        "training_seconds": [
+          1.4282396999187768,
+          1.4563914999598637,
+          1.38332140003331
+        ],
+        "median_training_seconds": 1.4282396999187768,
+        "train": {
+          "loss": 0.11088750856575189,
+          "accuracy": 0.978644382544104
+        },
+        "validation": {
+          "loss": 0.15629059540382145,
+          "accuracy": 0.9611111111111111
+        },
+        "test": {
+          "loss": 0.14803358739199707,
+          "accuracy": 0.9555555555555556
+        },
+        "comparison_to_numpy": {
+          "same_data_and_split": true,
+          "max_parameter_abs_difference": 6.661338147750939e-16,
+          "prediction_agreement": 1.0
+        }
+      }
+    },
+    {
+      "backend": "tensorflow",
+      "version": "2.22.1",
+      "python": "3.14.11",
+      "numpy": "2.3.5",
+      "threads_requested": 1,
+      "framework_thread_settings": {
+        "intra": 1,
+        "inter": 1
+      },
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.30"
+        },
+        {
+          "api": "openblas",
+          "threads": 1,
+          "version": "0.3.31.dev"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 1.0459,
+          "min_ms": 0.9609,
+          "max_ms": 1.4495,
+          "max_abs_error": 2.1316282072803006e-14,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 50.0667,
+          "min_ms": 49.1613,
+          "max_ms": 50.8461,
+          "max_abs_error": 9.947598300641403e-14,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 398.7031,
+          "min_ms": 393.1706,
+          "max_ms": 450.8042,
+          "max_abs_error": 1.8474111129762605e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true,
+      "environment": {
+        "packages": {
+          "numpy": {
+            "version": "2.3.5",
+            "import": "passed"
+          },
+          "scipy": {
+            "version": "1.18.1",
+            "import": "passed"
+          },
+          "scikit-learn": {
+            "version": "1.10.0",
+            "import": "passed"
+          },
+          "pandas": {
+            "version": "3.1.2",
+            "import": "passed"
+          },
+          "matplotlib": {
+            "version": "3.11.2",
+            "import": "passed"
+          },
+          "seaborn": {
+            "version": "0.13.2",
+            "import": "passed"
+          },
+          "threadpoolctl": {
+            "version": "3.8.0",
+            "import": "passed"
+          },
+          "ipykernel": {
+            "version": "7.4.0",
+            "import": "passed"
+          },
+          "keras": {
+            "version": "3.16.0",
+            "import": "passed"
+          }
+        },
+        "pip_check": "No broken requirements found.",
+        "pip_check_exit_code": 0
+      },
+      "training": {
+        "steps": 300,
+        "learning_rate": 0.25,
+        "dtype": "float64",
+        "split_sizes": [
+          1077,
+          360,
+          360
+        ],
+        "data_and_split_sha256": "8c288c0f7d835ac95bf26c38dd2595b31fd9dfb7232c25107ab5526996ba7c95",
+        "parameter_count": 2410,
+        "parameter_bytes": 19280,
+        "initial_train_loss": 2.389246926646062,
+        "initial_gradient_max_abs_difference_from_numpy": 5.551115123125783e-17,
+        "finite_difference_example": {
+          "weight_index": [
+            28,
+            5
+          ],
+          "numerical": 0.06510387009495133,
+          "analytical": 0.06510387011391731
+        },
+        "training_seconds": [
+          6.92564220004715,
+          6.966321100015193,
+          7.058125399984419
+        ],
+        "median_training_seconds": 6.966321100015193,
+        "train": {
+          "loss": 0.11088750856575187,
+          "accuracy": 0.978644382544104
+        },
+        "validation": {
+          "loss": 0.1562905954038214,
+          "accuracy": 0.9611111111111111
+        },
+        "test": {
+          "loss": 0.14803358739199707,
+          "accuracy": 0.9555555555555556
+        },
+        "comparison_to_numpy": {
+          "same_data_and_split": true,
+          "max_parameter_abs_difference": 5.551115123125783e-16,
+          "prediction_agreement": 1.0
+        }
+      }
+    },
+    {
+      "backend": "numpy",
+      "version": "2.5.5",
+      "python": "3.14.11",
+      "numpy": "2.5.5",
+      "threads_requested": 4,
+      "framework_thread_settings": {},
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 4,
+          "version": "0.3.34.237.2"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 0.2851,
+          "min_ms": 0.2341,
+          "max_ms": 0.52,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 9.5793,
+          "min_ms": 9.0931,
+          "max_ms": 11.1411,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 72.3854,
+          "min_ms": 71.1978,
+          "max_ms": 89.0186,
+          "max_abs_error": 0.0,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true
+    },
+    {
+      "backend": "torch",
+      "version": "2.16.0+cpu",
+      "python": "3.14.11",
+      "numpy": "2.5.5",
+      "threads_requested": 4,
+      "framework_thread_settings": {
+        "intra": 4,
+        "inter": 1
+      },
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 4,
+          "version": "0.3.34.237.2"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 0.3217,
+          "min_ms": 0.2911,
+          "max_ms": 0.3507,
+          "max_abs_error": 2.1316282072803006e-14,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 21.1983,
+          "min_ms": 15.6116,
+          "max_ms": 29.5601,
+          "max_abs_error": 1.9895196601282805e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 84.6239,
+          "min_ms": 76.7907,
+          "max_ms": 115.458,
+          "max_abs_error": 4.405364961712621e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true
+    },
+    {
+      "backend": "tensorflow",
+      "version": "2.22.1",
+      "python": "3.14.11",
+      "numpy": "2.3.5",
+      "threads_requested": 4,
+      "framework_thread_settings": {
+        "intra": 4,
+        "inter": 1
+      },
+      "blas_pools": [
+        {
+          "api": "openblas",
+          "threads": 4,
+          "version": "0.3.30"
+        },
+        {
+          "api": "openblas",
+          "threads": 4,
+          "version": "0.3.31.dev"
+        }
+      ],
+      "matrix": [
+        {
+          "n": 128,
+          "median_ms": 0.4249,
+          "min_ms": 0.4084,
+          "max_ms": 0.5826,
+          "max_abs_error": 2.1316282072803006e-14,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 393216
+        },
+        {
+          "n": 512,
+          "median_ms": 15.159,
+          "min_ms": 14.6837,
+          "max_ms": 15.7366,
+          "max_abs_error": 1.2079226507921703e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 6291456
+        },
+        {
+          "n": 1024,
+          "median_ms": 131.1959,
+          "min_ms": 117.7301,
+          "max_ms": 156.5348,
+          "max_abs_error": 1.7763568394002505e-13,
+          "close_to_numpy": true,
+          "minimum_three_array_bytes": 25165824
+        }
+      ],
+      "matrix_known_answer_passed": true
+    }
+  ],
+  "errors": [],
+  "target_python_verified": true,
+  "interpretation_notes": [
+    "Thread counts are requested/configured limits, not observed simultaneous utilization or physical core use.",
+    "Matrix timings exclude setup, warm-up and conversion back to NumPy; eager CPU operations are synchronous.",
+    "Training timings include 300 (or 10 quick-mode) full-batch SGD steps, excluding data and parameter creation; first-step optimizer setup may be included.",
+    "Parameter bytes and three-array bytes are lower bounds, not peak process RAM.",
+    "The held-out digit split is a reused educational benchmark, not a new independent external test."
+  ]
+}

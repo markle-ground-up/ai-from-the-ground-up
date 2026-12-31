@@ -1,0 +1,8 @@
+      model  clusters  noise  coverage  silhouette_nonnoise  ARI_all
+    K-means         2      0      1.00             0.483521 0.234285
+       Ward         2      0      1.00             0.445162 0.451740
+     Single         2      0      1.00             0.327968 1.000000
+   Complete         2      0      1.00             0.483337 0.274962
+DBSCAN 0.10         8      6      0.98             0.240129 0.429410
+DBSCAN 0.15         2      0      1.00             0.327968 1.000000
+DBSCAN 0.30         2      0      1.00             0.327968 1.000000

@@ -1,0 +1,6 @@
+requests 1000 (simulated)
+mean_ms 88.0
+median_ms 78.7
+p95_ms 147.2
+p99_ms 204.9
+within_100ms 76.5%

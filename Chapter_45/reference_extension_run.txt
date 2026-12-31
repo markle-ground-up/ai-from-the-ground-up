@@ -1,0 +1,3 @@
+test_accuracy 99/120 = 0.8250
+bootstrap_95_interval 0.7583 to 0.8917 (2000 resamples, seed 45)
+same_accuracy_n1000 0.8010 to 0.8490

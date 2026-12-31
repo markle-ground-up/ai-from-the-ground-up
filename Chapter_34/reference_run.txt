@@ -1,0 +1,34 @@
+keyword baseline: 7/12 correct
+  temperature  temperature  temperature in degrees please
+  temperature  abstain      how hot is this equipment
+  temperature  abstain      thermal reading please
+  vibration    vibration    give me the vibration measurement
+  vibration    abstain      how much shaking
+  vibration    vibration    vibration level please
+  assessment   assessment   predict the condition category
+  assessment   abstain      does the motor need inspection
+  assessment   abstain      evaluate whether review is needed
+  abstain      abstain      where is the parking lot
+  abstain      abstain      what is the lunch price
+  abstain      abstain      describe the paint color
+learned router: 12/12 correct
+  temperature  temperature  temperature in degrees please
+  temperature  temperature  how hot is this equipment
+  temperature  temperature  thermal reading please
+  vibration    vibration    give me the vibration measurement
+  vibration    vibration    how much shaking
+  vibration    vibration    vibration level please
+  assessment   assessment   predict the condition category
+  assessment   assessment   does the motor need inspection
+  assessment   assessment   evaluate whether review is needed
+  abstain      abstain      where is the parking lot
+  abstain      abstain      what is the lunch price
+  abstain      abstain      describe the paint color
+
+Worked runs (no real equipment):
+thermal reading please M1 → released 3 {'source': 'M1', 'temperature_c': 38}
+predict the condition category M2 → released 4 {'source': 'M2', 'category': 'review', 'reading': {'temperature_c': 69, 'vibration_index': 7}}
+predict the condition category M2 → awaiting_approval 4 None
+predict the condition category M2 → budget_exhausted 3 None
+where is the parking lot M1 → insufficient_evidence 1 None
+monitor distances M2 [(19.94, 'normal'), (19.89, 'normal'), (11.290000000000001, 'normal'), (0.010000000000000002, 'review'), (0.33999999999999997, 'review'), (0.41000000000000003, 'review')]

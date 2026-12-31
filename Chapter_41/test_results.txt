@@ -1,0 +1,7 @@
+test_metrics (test_project.Tests.test_metrics) ... ok
+test_selection (test_project.Tests.test_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

@@ -1,0 +1,13 @@
+test_binary_variance (test_feature_project.TestFeatures.test_binary_variance) ... ok
+test_constant (test_feature_project.TestFeatures.test_constant) ... ok
+test_distance (test_feature_project.TestFeatures.test_distance) ... ok
+test_label_alignment (test_feature_project.TestFeatures.test_label_alignment) ... ok
+test_minmax (test_feature_project.TestFeatures.test_minmax) ... ok
+test_no_target (test_feature_project.TestFeatures.test_no_target) ... ok
+test_split (test_feature_project.TestFeatures.test_split) ... ok
+test_training_scaling (test_feature_project.TestFeatures.test_training_scaling) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.244s
+
+OK

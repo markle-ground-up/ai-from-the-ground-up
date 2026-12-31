@@ -1,0 +1,12 @@
+test_covariance (test_math_foundations.TestMath.test_covariance) ... ok
+test_distance (test_math_foundations.TestMath.test_distance) ... ok
+test_dot (test_math_foundations.TestMath.test_dot) ... ok
+test_errors (test_math_foundations.TestMath.test_errors) ... ok
+test_gradient (test_math_foundations.TestMath.test_gradient) ... ok
+test_matrix (test_math_foundations.TestMath.test_matrix) ... ok
+test_zscore (test_math_foundations.TestMath.test_zscore) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK

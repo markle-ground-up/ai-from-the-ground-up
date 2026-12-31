@@ -1,0 +1,9 @@
+question k precision recall
+Hours and return rule | 1 | 1.00 | 0.50
+Booking | 1 | 1.00 | 1.00
+Return rule | 1 | 0.00 | 0.00
+mean@1 | precision 0.667 | recall 0.500
+Hours and return rule | 2 | 0.50 | 0.50
+Booking | 2 | 0.50 | 1.00
+Return rule | 2 | 0.50 | 1.00
+mean@2 | precision 0.500 | recall 0.833

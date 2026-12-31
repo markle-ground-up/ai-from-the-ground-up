@@ -1,0 +1,8 @@
+Build check (compile only; no board upload or timing)
+Date: 29 December 2026
+Tool: arduino-cli 1.6.1; board package rp2040:rp2040 6.5.0 (Earle Philhower Arduino-Pico)
+Board (FQBN): rp2040:rp2040:cytron_maker_pi_rp2040
+Compiler warnings: all enabled; none reported
+
+Sketch uses 54288 bytes (2%) of program storage space. Maximum is 2093056 bytes.
+Global variables use 8816 bytes (3%) of dynamic memory, leaving 253328 bytes for local variables. Maximum is 262144 bytes.

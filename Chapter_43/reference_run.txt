@@ -1,0 +1,6 @@
+{'status': 'released', 'source': 'D1', 'answer': 'The lab opens at 9 am.'}
+{'status': 'awaiting_review'}
+{'status': 'restricted_source'}
+{'status': 'unsupported'}
+{'status': 'denied_action'}
+{'status': 'unknown_source'}

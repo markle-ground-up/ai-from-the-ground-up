@@ -1,0 +1,13 @@
+# Independent AI project plan
+- Problem statement and intended use:
+- Out-of-scope uses:
+- Inputs, outputs and units:
+- Data provenance, permissions and exclusions:
+- Baseline and candidate approaches:
+- Training, validation and final test plan:
+- Metric, denominator and acceptance criteria:
+- Software versions and optional hardware:
+- Milestones and owners:
+- Risks, limitations and review:
+- Reproduction instructions:
+- Final result and comparison to criteria:

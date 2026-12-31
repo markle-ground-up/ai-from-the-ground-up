@@ -1,0 +1,3 @@
+signal_hz rate_hz samples apparent_hz predicted_alias_hz
+9 10 100 1.0 1.0
+9 40 400 8.9 9.0

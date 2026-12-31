@@ -1,0 +1,5 @@
+Split: 180 60 Classes: {0: 128, 1: 112}
+train accuracy 0.7055555555555556 log loss 0.5336806881516207 matrix [[73, 23], [30, 54]]
+test accuracy 0.7 log loss 0.5395826162654129 matrix [[26, 6], [12, 16]]
+Class order: [0 1] weights [0.80248668 1.03920797] intercept [-0.17901091]
+New sample: [0.55292935 0.44707065]

@@ -1,0 +1,11 @@
+test_artifact (__main__.TestStudies.test_artifact) ... ok
+test_budget (__main__.TestStudies.test_budget) ... ok
+test_evidence (__main__.TestStudies.test_evidence) ... ok
+test_guidance (__main__.TestStudies.test_guidance) ... ok
+test_inputs (__main__.TestStudies.test_inputs) ... ok
+test_paired (__main__.TestStudies.test_paired) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.690s
+
+OK

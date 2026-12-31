@@ -1,0 +1,3 @@
+combinations 9 authored_cases 5 not_covered 4
+uncovered: viewer/delete_record, maintainer/summary, unknown/diagnostic, unknown/delete_record
+mismatches 0

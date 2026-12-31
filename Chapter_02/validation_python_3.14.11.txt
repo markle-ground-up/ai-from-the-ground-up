@@ -1,0 +1,9 @@
+Chapter 02 - validation on the book target runtime
+Date: 29 December 2026 (author review of first complete draft)
+Environment: Python 3.14.11 (CPython, 64-bit, Linux x86_64); NumPy 2.3.5; pandas 2.3.3; scikit-learn 1.8.0; Matplotlib 3.10.8; threadpoolctl 3.6.0; seaborn 0.13.2
+
+regression.py: exit code 0
+Notebook regression.ipynb: executed top to bottom, no errors
+Program output matches expected_results.txt apart from the Python version and interpreter path lines.
+
+Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.

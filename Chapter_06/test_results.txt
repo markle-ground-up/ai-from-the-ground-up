@@ -1,0 +1,11 @@
+test_csv (test_explore_data.TestExploration.test_csv) ... ok
+test_group (test_explore_data.TestExploration.test_group) ... ok
+test_mae (test_explore_data.TestExploration.test_mae) ... ok
+test_matrix (test_explore_data.TestExploration.test_matrix) ... ok
+test_nonfinite (test_explore_data.TestExploration.test_nonfinite) ... ok
+test_validation (test_explore_data.TestExploration.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.054s
+
+OK

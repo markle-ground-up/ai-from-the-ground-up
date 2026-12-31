@@ -1,0 +1,6 @@
+asset before after control
+Measurement records | 9 | 3 | Return only summary fields
+Model artifact | 6 | 3 | Check version before loading
+Local summary | 4 | 4 | Documented restart procedure
+Demo display | 2 | 2 | None proposed
+total_before 21 total_after 12

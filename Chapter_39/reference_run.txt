@@ -1,0 +1,4 @@
+reader summary {'status': 'allowed', 'data': {'device': 'DEMO-01', 'temperature_c': 22, 'sample_count': 4}}
+reader diagnostic {'status': 'denied'}
+maintainer diagnostic {'status': 'allowed', 'data': {'device': 'DEMO-01', 'temperature_c': 22, 'sample_count': 4, 'fault_code': 'NONE'}}
+unknown summary {'status': 'denied'}

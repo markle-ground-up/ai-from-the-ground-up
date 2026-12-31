@@ -1,0 +1,110 @@
+# python,3.12.16,Linux-6.18.64-x86_64-with-glibc2.41,x86_64
+chapter,program,result,seconds,reference_output,note
+Chapter_02,regression.py,ok,9.2,same (environment lines ignored),
+Chapter_03,benchmark.py,ok,12.9,differs (expected: measured timings vary by computer),
+Chapter_04,temperature_predictor.py,ok,0.1,same,
+Chapter_04,unittest,ok,0.2,,Ran 5 tests in 0.001s
+Chapter_05,math_foundations.py,ok,0.1,same,
+Chapter_05,unittest,ok,0.2,,Ran 7 tests in 0.002s
+Chapter_06,explore_data.py,ok,2.1,same,
+Chapter_06,unittest,ok,1.8,,Ran 6 tests in 0.153s
+Chapter_07,visualize_data.py,ok,8.5,same,
+Chapter_07,unittest,ok,8.0,,Ran 6 tests in 2.452s
+Chapter_08,clean_data.py,ok,4.2,same,
+Chapter_08,unittest,ok,5.4,,Ran 7 tests in 0.166s
+Chapter_09,feature_project.py,ok,7.6,same,
+Chapter_09,unittest,ok,6.9,,Ran 8 tests in 0.478s
+Chapter_10,simple_regression.py,ok,5.2,same,
+Chapter_10,unittest,ok,7.2,,Ran 4 tests in 0.036s
+Chapter_11,property_models.py,ok,7.3,same,
+Chapter_11,unittest,ok,6.1,,Ran 4 tests in 0.078s
+Chapter_12,evaluate_regression.py,ok,4.6,same within floating-point tolerance,
+Chapter_12,unittest,ok,4.8,,Ran 7 tests in 0.323s
+Chapter_13,logistic_project.py,ok,4.0,same,
+Chapter_13,unittest,ok,3.8,,Ran 5 tests in 0.073s
+Chapter_14,knn_project.py,ok,3.4,same,
+Chapter_14,unittest,ok,4.2,,Ran 4 tests in 0.230s
+Chapter_15,tree_project.py,ok,6.8,same,
+Chapter_15,unittest,ok,5.5,,Ran 3 tests in 1.304s
+Chapter_16,svm_bayes_project.py,ok,3.9,same,
+Chapter_16,unittest,ok,4.5,,Ran 4 tests in 0.605s
+Chapter_17,classification_metrics.py,ok,2.9,same,
+Chapter_17,unittest,ok,4.8,,Ran 4 tests in 0.101s
+Chapter_18,pipelines_project.py,ok,6.7,same,
+Chapter_18,unittest,ok,7.0,,Ran 4 tests in 3.062s
+Chapter_19,kmeans_project.py,ok,7.1,same,
+Chapter_19,unittest,ok,11.0,,Ran 3 tests in 5.820s
+Chapter_20,density_project.py,ok,4.8,same,
+Chapter_20,unittest,ok,5.2,,Ran 3 tests in 0.982s
+Chapter_21,pca_project.py,ok,7.9,same,
+Chapter_21,unittest,ok,7.1,,Ran 3 tests in 3.431s
+Chapter_22,anomaly_project.py,ok,6.8,same,
+Chapter_22,unittest,ok,4.7,,Ran 4 tests in 0.382s
+Chapter_23,neuron_project.py,ok,0.6,same,
+Chapter_23,unittest,ok,0.9,,Ran 2 tests in 0.219s
+Chapter_24,xor_project.py,ok,3.3,same,
+Chapter_24,unittest,ok,1.0,,Ran 2 tests in 0.146s
+Chapter_25,-,skipped,,,needs separate PyTorch/TensorFlow environments
+Chapter_26,cnn_project.py,ok,6.3,same,
+Chapter_26,unittest,ok,5.0,,Ran 3 tests in 0.450s
+Chapter_27,sequence_project.py,ok,1.3,same,
+Chapter_27,unittest,ok,1.2,,Ran 3 tests in 0.779s
+Chapter_28,grid_project.py,ok,0.7,same,
+Chapter_28,unittest,ok,0.7,,Ran 2 tests in 0.316s
+Chapter_29,token_project.py,ok,0.3,same,
+Chapter_29,unittest,ok,0.6,,Ran 2 tests in 0.002s
+Chapter_30,attention_project.py,ok,0.4,same,
+Chapter_30,unittest,ok,0.4,,Ran 2 tests in 0.003s
+Chapter_31,language_project.py,ok,0.4,same,
+Chapter_31,unittest,ok,0.4,,Ran 2 tests in 0.003s
+Chapter_32,prompt_project.py,ok,0.1,same,
+Chapter_32,unittest,ok,0.1,,Ran 2 tests in 0.003s
+Chapter_33,retrieval_project.py,ok,0.1,same,
+Chapter_33,unittest,ok,0.2,,Ran 2 tests in 0.001s
+Chapter_34,agent_project.py,ok,0.0,same,
+Chapter_34,equipment_agents.py,ok,0.1,same,
+Chapter_34,parallel_agents.py,ok,1.7,differs (expected: measured timings vary by computer),
+Chapter_34,unittest,ok,0.2,,Ran 17 tests in 0.036s
+Chapter_35,iot_project.py,ok,0.1,same,
+Chapter_35,extension_project.py,ok,0.0,same,
+Chapter_35,unittest,ok,0.2,,Ran 4 tests in 0.002s
+Chapter_36,edge_project.py,ok,0.0,same,
+Chapter_36,extension_project.py,ok,0.1,same,
+Chapter_36,unittest,ok,0.2,,Ran 4 tests in 0.000s
+Chapter_37,tiny_project.py,ok,0.0,same,
+Chapter_37,extension_project.py,ok,0.4,same,
+Chapter_37,unittest,ok,0.4,,Ran 5 tests in 0.224s
+Chapter_38,deployment_project.py,ok,0.1,same,
+Chapter_38,extension_project.py,ok,0.0,same,
+Chapter_38,unittest,ok,0.2,,Ran 5 tests in 0.001s
+Chapter_39,privacy_project.py,ok,0.1,same,
+Chapter_39,extension_project.py,ok,0.1,same,
+Chapter_39,unittest,ok,0.2,,Ran 5 tests in 0.004s
+Chapter_40,risk_project.py,ok,0.1,same,
+Chapter_40,extension_project.py,ok,0.1,same,
+Chapter_40,unittest,ok,0.3,,Ran 4 tests in 0.000s
+Chapter_41,detection_project.py,ok,0.1,same,
+Chapter_41,extension_project.py,ok,0.1,same,
+Chapter_41,unittest,ok,0.2,,Ran 4 tests in 0.000s
+Chapter_42,robustness_project.py,ok,0.1,same,
+Chapter_42,extension_project.py,ok,0.1,same,
+Chapter_42,unittest,ok,0.3,,Ran 4 tests in 0.001s
+Chapter_43,guard_project.py,ok,0.1,same,
+Chapter_43,extension_project.py,ok,0.1,same,
+Chapter_43,unittest,ok,0.2,,Ran 4 tests in 0.000s
+Chapter_44,planning_project.py,ok,0.1,same,
+Chapter_44,extension_project.py,ok,0.0,same,
+Chapter_44,unittest,ok,0.2,,Ran 4 tests in 0.000s
+Chapter_45,ml_project.py,ok,37.0,same,
+Chapter_45,extension_project.py,ok,0.4,same,
+Chapter_45,unittest,ok,4.9,,Ran 4 tests in 1.002s
+Chapter_46,document_project.py,ok,0.0,same,
+Chapter_46,extension_project.py,ok,0.0,same,
+Chapter_46,unittest,ok,0.1,,Ran 3 tests in 0.000s
+Chapter_47,embedded_project.py,ok,0.1,same,
+Chapter_47,extension_project.py,ok,0.0,same,
+Chapter_47,unittest,ok,0.1,,Ran 4 tests in 0.000s
+Chapter_48,security_project.py,ok,0.1,same,
+Chapter_48,extension_project.py,ok,0.0,same,
+Chapter_48,unittest,ok,0.2,,Ran 3 tests in 0.000s
+Cumulative_Project,unittest,ok,12.0,,Ran 8 tests in 11.702s

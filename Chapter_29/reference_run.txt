@@ -1,0 +1,9 @@
+vocabulary: {'<unk>': 0, 'bearing': 1, 'current': 2, 'draws': 3, 'flow': 4, 'friction': 5, 'increases': 6, 'motor': 7, 'produces': 8, 'pump': 9, 'torque': 10, 'vibration': 11}
+tokens: ['motor', 'draws', 'current', '.']
+IDs: [7, 3, 2, 0]
+motor {'draws': 2, 'produces': 1}
+pump {'draws': 1, 'produces': 2}
+bearing {'increases': 1, 'produces': 1}
+motor pump 0.800000
+motor bearing 0.316228
+pump bearing 0.632456

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+## @file test_project.py
+# @brief AI from the Ground Up - Chapter 17.
+# @author Brian A. Markle
+# @date 30 December 2026
+# @copyright Copyright (c) 2026 Brian A. Markle. Released under the MIT License (see LICENSE).
+# @note Original and author-adapted companion project code.
+# @note Developed and adapted for the book with AI assistance.
+# @note Project attribution; preserve third-party credits and licenses.
+# @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
+
+import unittest
+from classification_metrics import dataset,measure
+from sklearn.metrics import roc_auc_score,average_precision_score
+## @brief Unit tests for classification_metrics.py.
+class TestMetrics(unittest.TestCase):
+    ## @brief Test: counts.
+    def test_counts(self):
+        d=dataset();r=measure(d.actual,d.score)
+        self.assertEqual([r[k] for k in ("TN","FP","FN","TP")],[74,6,6,14])
+    ## @brief Test: formulas.
+    def test_formulas(self):
+        d=dataset();r=measure(d.actual,d.score)
+        for k,v in dict(accuracy=.88,precision=.7,recall=.7,specificity=.925,f1=.7,balanced_accuracy=.8125,mcc=.625).items():
+            self.assertAlmostEqual(r[k],v)
+    ## @brief Test: auc.
+    def test_auc(self):
+        d=dataset()
+        self.assertAlmostEqual(roc_auc_score(d.actual,d.score),.8175)
+        self.assertAlmostEqual(average_precision_score(d.actual,d.score),.6434549674338825)
+    ## @brief Test: threshold.
+    def test_threshold(self):
+        d=dataset()
+        self.assertEqual([measure(d.actual,d.score,t)["TP"] for t in [.3,.5,.7]],[17,14,6])
+if __name__=="__main__":unittest.main()

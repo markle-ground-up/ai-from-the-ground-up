@@ -1,0 +1,4 @@
+motor_id,count,mean_load,mean_temp,mae
+A,16,62.5,44.0,1.25
+B,16,62.5,45.0,1.0
+C,16,62.5,47.0,2.0

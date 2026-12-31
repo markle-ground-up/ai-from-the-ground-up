@@ -1,0 +1,15 @@
+ threshold  TN  FP  FN  TP  accuracy  precision  recall  specificity       f1  balanced_accuracy      mcc
+       0.3  50  30   3  17      0.67   0.361702    0.85       0.6250 0.507463            0.73750 0.380686
+       0.5  74   6   6  14      0.88   0.700000    0.70       0.9250 0.700000            0.81250 0.625000
+       0.7  77   3  14   6      0.83   0.666667    0.30       0.9625 0.413793            0.63125 0.366900
+ROC AUC: 0.8175
+Average precision: 0.6434549674338825
+              precision    recall  f1-score   support
+
+           0       0.93      0.93      0.93        80
+           1       0.70      0.70      0.70        20
+
+    accuracy                           0.88       100
+   macro avg       0.81      0.81      0.81       100
+weighted avg       0.88      0.88      0.88       100
+

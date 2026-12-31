@@ -1,0 +1,4 @@
+           model  threshold  TN  FP  FN  TP  precision  recall       F1  ROC_AUC
+  Max absolute z   1.914815 174   6   4  16   0.727273     0.8 0.761905 0.977778
+Isolation forest   0.567826 174   6   0  20   0.769231     1.0 0.869565 0.981667
+     LOF novelty   1.433150 173   7   0  20   0.740741     1.0 0.851064 1.000000

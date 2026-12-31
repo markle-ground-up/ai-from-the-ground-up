@@ -1,0 +1,7 @@
+What are the hours? ['D1']
+How does booking work? ['D2']
+What is the return rule? ['D3']
+What are the hours and return rule? ['D1', 'D3']
+What is the parking charge? ABSTAIN
+correct source/abstention 5 / 5
+supported claims 5 / 5

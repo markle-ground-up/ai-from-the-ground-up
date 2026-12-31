@@ -1,0 +1,7 @@
+test_minimize (test_project.Tests.test_minimize) ... ok
+test_policy (test_project.Tests.test_policy) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

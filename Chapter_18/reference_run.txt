@@ -1,0 +1,15 @@
+                                                            params  mean_test_score  std_test_score  mean_train_score  rank_test_score
+      {'model__C': 1, 'model__gamma': 0.1, 'model__kernel': 'rbf'}         0.955884    2.532289e-02          0.962142                1
+  {'model__C': 1, 'model__gamma': 'scale', 'model__kernel': 'rbf'}         0.955629    3.333823e-02          0.962616                2
+                        {'model__C': 1, 'model__kernel': 'linear'}         0.950669    1.963417e-02          0.952557                3
+     {'model__C': 10, 'model__gamma': 0.1, 'model__kernel': 'rbf'}         0.947200    2.941969e-02          0.971409                4
+                      {'model__C': 0.1, 'model__kernel': 'linear'}         0.946525    2.183573e-02          0.949687                5
+                       {'model__C': 10, 'model__kernel': 'linear'}         0.945100    2.401056e-02          0.952224                6
+ {'model__C': 10, 'model__gamma': 'scale', 'model__kernel': 'rbf'}         0.940367    3.511741e-02          0.979488                7
+    {'model__C': 0.1, 'model__gamma': 0.1, 'model__kernel': 'rbf'}         0.921925    3.957404e-02          0.929335                8
+{'model__C': 0.1, 'model__gamma': 'scale', 'model__kernel': 'rbf'}         0.913097    5.122793e-02          0.936594                9
+        {'model__C': 1, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.895193    4.407159e-02          0.982849               10
+       {'model__C': 10, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.880227    4.059508e-02          1.000000               11
+      {'model__C': 0.1, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.222222    2.775558e-17          0.229354               12
+Best: {'model__C': 1, 'model__gamma': 0.1, 'model__kernel': 'rbf'} CV macro F1: 0.9558838349253309 Test macro F1: 0.93064497288277 Test accuracy: 0.9333333333333333
+Semi-supervised (known,pseudo-labels,baseline F1,self-training F1): (120, 306, 0.9226415712483824, 0.9000091490547363)

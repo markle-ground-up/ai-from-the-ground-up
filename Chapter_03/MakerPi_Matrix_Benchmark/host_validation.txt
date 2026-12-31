@@ -1,0 +1,5 @@
+PASS 8 int32 and float32; single and two workers
+PASS 16 int32 and float32; single and two workers
+PASS 32 int32 and float32; single and two workers
+PASS 64 int32 and float32; single and two workers
+PASS full sketch using mock host Arduino API and simulated FIFO: all eight case rows verified. Mock timings discarded; no target build or hardware timing performed.

@@ -1,0 +1,6 @@
+(0.5, 0.25) float 0.1875 acc 48 int8 score 0.1875 same True
+(0.125, 0.5) float -0.15625 acc -40 int8 score -0.15625 same True
+(0.75, 0.5) float 0.3125 acc 80 int8 score 0.3125 same True
+(0.1875, 0.0) float 0.015625 acc 4 int8 score 0.015625 same True
+(0.16, 0.0) float -0.005 acc 4 int8 score 0.015625 same False
+agreement 4 / 5

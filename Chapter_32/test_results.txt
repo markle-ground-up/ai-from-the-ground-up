@@ -1,0 +1,7 @@
+test_failures (test_project.Tests.test_failures) ... ok
+test_fixture (test_project.Tests.test_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

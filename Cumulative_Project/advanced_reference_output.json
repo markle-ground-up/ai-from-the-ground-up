@@ -1,0 +1,112 @@
+{
+  "acceptance": {
+    "artifact_parity": "pass",
+    "guidance_exact": "fail",
+    "missing_rejection": "pass",
+    "real_sensor_validation": "not run"
+  },
+  "artifact": {
+    "matched": 24,
+    "review_model": "neuron",
+    "schema": 1,
+    "total": 24
+  },
+  "budget": {
+    "cases": [
+      {
+        "case": "normal",
+        "elapsed_ms": 35,
+        "slack_ms": 65,
+        "within_budget": true
+      },
+      {
+        "case": "long_wait",
+        "elapsed_ms": 110,
+        "slack_ms": -10,
+        "within_budget": false
+      }
+    ],
+    "deadline_ms": 100
+  },
+  "guidance": {
+    "cases": [
+      {
+        "actual": [
+          "review"
+        ],
+        "expected": [
+          "review"
+        ],
+        "pass": true,
+        "question": "review"
+      },
+      {
+        "actual": [
+          "anomaly"
+        ],
+        "expected": [
+          "anomaly"
+        ],
+        "pass": true,
+        "question": "anomaly"
+      },
+      {
+        "actual": [
+          "missing"
+        ],
+        "expected": [
+          "missing"
+        ],
+        "pass": true,
+        "question": "missing"
+      },
+      {
+        "actual": [
+          "anomaly",
+          "review"
+        ],
+        "expected": [
+          "anomaly",
+          "review"
+        ],
+        "pass": true,
+        "question": "review anomaly"
+      },
+      {
+        "actual": [],
+        "expected": [],
+        "pass": true,
+        "question": "unrelated"
+      },
+      {
+        "actual": [],
+        "expected": [
+          "review"
+        ],
+        "pass": false,
+        "question": "review?"
+      }
+    ],
+    "no_source_count": 2,
+    "passed": 5,
+    "total": 6
+  },
+  "inputs": {
+    "invalid_without_prediction": 4,
+    "rejected": 4,
+    "total": 6,
+    "valid": 2
+  },
+  "minimization": {
+    "full_bytes": 88,
+    "full_fields": 6,
+    "minimum_bytes": 48,
+    "minimum_fields": 3
+  },
+  "paired_validation": {
+    "both_correct": 22,
+    "neither": 0,
+    "neuron_only": 2,
+    "threshold_only": 0
+  }
+}
