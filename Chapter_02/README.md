@@ -2,7 +2,7 @@
 
 **Target configuration:** standard CPython 3.14.11. The programs, tests and notebooks in this folder were validated on Linux (env_probe.py was not part of that run); see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
 
-This original teaching example uses a synthetic SAT/GPA dataset (not student records). It is not intended for actual admissions or decisions about students. CPU execution is sufficient.
+This original example uses a synthetic SAT/GPA dataset (not student records). It is not intended for actual admissions or decisions about students. CPU execution is sufficient.
 
 ## Files
 - sat_gpa.csv: 15 synthetic observations
