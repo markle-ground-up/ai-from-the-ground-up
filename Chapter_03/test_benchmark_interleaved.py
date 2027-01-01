@@ -31,6 +31,15 @@ class Tests(unittest.TestCase):
         self.assertIn("artefact", benchmark.speedup_warning(2, 2.82))
         self.assertEqual(benchmark.speedup_warning(2, 1.70), "")
         self.assertEqual(benchmark.speedup_warning(1, 1.0), "")
+        # Added 1 January 2027: 4 threads on 2 CPUs cannot reach 2.89x.
+        self.assertIn("logical CPUs allowed", benchmark.speedup_warning(4, 2.89, allowed=2))
+        self.assertEqual(benchmark.speedup_warning(4, 1.8, allowed=2), "")
+        self.assertEqual(benchmark.speedup_warning(4, 2.89, allowed=4), "")
+
+    ## @brief Widely spread rounds are flagged (added 1 January 2027).
+    def test_dispersion_warning(self):
+        self.assertIn("vary widely", benchmark.dispersion_warning([0.010, 0.012, 0.032]))
+        self.assertEqual(benchmark.dispersion_warning([0.010, 0.011, 0.012]), "")
 
     ## @brief Test: interleaved timing collects every round and setting.
     def test_collect_times(self):

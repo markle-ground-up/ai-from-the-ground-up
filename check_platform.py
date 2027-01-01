@@ -18,7 +18,8 @@ Usage (from the extracted companion folder, inside an environment created from r
 The chapter folders are copied to a temporary work folder first, so nothing here is modified.
 The Chapter 25 framework validation script, the optional local-LLM router and the Chapter 2
 environment probe are skipped: they need separate environments or services (see their READMEs).
-Chapter 25's own tests still run; its teaching program records absent frameworks as skipped.
+Chapter 25's unit tests still run, but no Chapter 25 program is run: its README lists only the
+framework validation script, which is skipped.
 Exit status 0 means: no program failed, no test failed, and no output differed unexpectedly.
 """
 import csv, math, os, platform, re, shutil, subprocess, sys, tempfile, time

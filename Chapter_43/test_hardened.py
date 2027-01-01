@@ -62,3 +62,25 @@ class Tests(unittest.TestCase):
         self.assertTrue(all(r == {"status": "denied"} for r in results))
         reasons = [entry[3] for entry in self.guard.audit_log]
         self.assertGreaterEqual(len(set(reasons)), 5)  # detail kept internally
+    ## @brief Test: malformed input gets the uniform denial, never a crash (added 1 January 2027).
+    def test_malformed_input_fails_closed(self):
+        authority = ApprovalAuthority(); guard = Guard(authority)
+        answer = CATALOG["D1"]["text"]
+        token = authority.issue("reviewer-ana", "read_summary", "D1", answer, now=100)
+        bad_cases = [
+            (["reviewer-ana"], "read_summary", "D1", token, answer, 100),
+            ("reviewer-ana", ["read_summary"], "D1", token, answer, 100),
+            ("reviewer-ana", "read_summary", ["D1"], token, answer, 100),
+            ("reviewer-ana", "read_summary", "D1", token, None, 100),
+            ("reviewer-ana", "read_summary", "D1", token, answer, None),
+            ("reviewer-ana", "read_summary", "D1", token, answer, True),
+            ("reviewer-ana", "read_summary", "D1", dict(token, signature=5), answer, 100),
+            ("reviewer-ana", "read_summary", "D1", dict(token, expires="200"), answer, 100),
+            ("reviewer-ana", "read_summary", "D1", dict(token, nonce=["n"]), answer, 100),
+            ("reviewer-ana", "read_summary", "D1", "token", answer, 100),
+        ]
+        for case in bad_cases:
+            self.assertEqual(guard.review(*case), {"status": "denied"})
+        # The genuine token still works afterwards.
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, 105)["status"],
+                         "released")

@@ -9,23 +9,23 @@ Logical CPUs allowed: 2
 Backend: [('openblas', '0.3.30')]
 Warning: requested limit 4 exceeds the 2 logical CPUs allowed; that setting is oversubscribed and its timing is not a scaling measurement.
 Warning: requested limit 8 exceeds the 2 logical CPUs allowed; that setting is oversubscribed and its timing is not a scaling measurement.
- 128  1  [1]         0.057 ms    1.00x
- 128  2  [2]        31.991 ms    0.00x
- 128  4  [4]        27.998 ms    0.00x
- 128  8  [8]        32.004 ms    0.00x
- 256  1  [1]         0.389 ms    1.00x
- 256  2  [2]         0.252 ms    1.54x
- 256  4  [4]        31.998 ms    0.01x
- 256  8  [8]        47.996 ms    0.01x
- 512  1  [1]         7.249 ms    1.00x
- 512  2  [2]        31.998 ms    0.23x
- 512  4  [4]         7.999 ms    0.91x
- 512  8  [8]        63.983 ms    0.11x
-1024  1  [1]        46.248 ms    1.00x
-1024  2  [2]        12.632 ms    3.66x  WARNING: speedup exceeds thread count: measurement artefact (baseline drift/contention), not a threading gain
-1024  4  [4]        15.982 ms    2.89x
-1024  8  [8]        96.004 ms    0.48x
-2048  1  [1]       187.571 ms    1.00x
-2048  2  [2]       111.827 ms    1.68x
-2048  4  [4]       104.004 ms    1.80x
-2048  8  [8]       175.996 ms    1.07x
+ 128  1  [1]         0.060 ms    1.00x
+ 128  2  [2]        27.994 ms    0.00x  WARNING: rounds vary widely (max/min 803.0): the median is not a stable estimate
+ 128  4  [4]        31.995 ms    0.00x  WARNING: rounds vary widely (max/min 5.5): the median is not a stable estimate
+ 128  8  [8]        47.995 ms    0.00x  WARNING: rounds vary widely (max/min 1.5): the median is not a stable estimate
+ 256  1  [1]         0.383 ms    1.00x
+ 256  2  [2]         0.255 ms    1.50x  WARNING: rounds vary widely (max/min 132.6): the median is not a stable estimate
+ 256  4  [4]        31.987 ms    0.01x  WARNING: rounds vary widely (max/min 2.0): the median is not a stable estimate
+ 256  8  [8]        31.996 ms    0.01x  WARNING: rounds vary widely (max/min 1.5): the median is not a stable estimate
+ 512  1  [1]        12.505 ms    1.00x  WARNING: rounds vary widely (max/min 4.7): the median is not a stable estimate
+ 512  2  [2]        43.999 ms    0.28x  WARNING: rounds vary widely (max/min 28.2): the median is not a stable estimate
+ 512  4  [4]        31.992 ms    0.39x  WARNING: rounds vary widely (max/min 2.2): the median is not a stable estimate
+ 512  8  [8]        64.002 ms    0.20x
+1024  1  [1]        44.152 ms    1.00x
+1024  2  [2]        12.848 ms    3.44x  WARNING: speedup exceeds thread count: measurement artefact (baseline drift/contention), not a threading gain; rounds vary widely (max/min 3.8): the median is not a stable estimate
+1024  4  [4]        24.002 ms    1.84x  WARNING: rounds vary widely (max/min 2.5): the median is not a stable estimate
+1024  8  [8]        96.014 ms    0.46x
+2048  1  [1]       188.459 ms    1.00x
+2048  2  [2]        96.341 ms    1.96x
+2048  4  [4]       119.997 ms    1.57x
+2048  8  [8]       176.003 ms    1.07x

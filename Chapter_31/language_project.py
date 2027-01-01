@@ -67,6 +67,8 @@ def main():
     print("training transitions",sum(1 for _ in pairs(TRAIN)),"test transitions",sum(1 for _ in pairs(TEST)))
     # Added 1 January 2027: the book's test sentences also occur in training, so score sentences
     # that do not. Only these numbers estimate performance on unseen text.
+    print("note: the four lines above are the book's Section 31.3 example; its test sentences also")
+    print("occur in training (familiar text). The lines below score held-out sentences.")
     print("held-out sentences",len(HELD_OUT),"(none appears in training) transitions",sum(1 for _ in pairs(HELD_OUT)))
     for name,v in [("unigram",u),("bigram",P)]:
         a=nll(HELD_OUT,v);print(name,"held-out NLL",round(a,6),"perplexity",round(np.exp(a),6))

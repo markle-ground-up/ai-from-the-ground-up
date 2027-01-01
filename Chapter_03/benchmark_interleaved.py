@@ -95,11 +95,28 @@ def approx_gflops(n, seconds):
 ## @brief Flag a speedup that threading alone cannot explain.
 #  @param threads  Requested thread limit.
 #  @param speedup  Baseline time divided by this setting's time.
+#  @param allowed  Logical CPUs allowed, if known (added 1 January 2027).
 #  @return Warning string, or "" if the speedup is plausible.
-def speedup_warning(threads, speedup):
+def speedup_warning(threads, speedup, allowed=None):
     if speedup > threads:
         return ("speedup exceeds thread count: measurement artefact "
                 "(baseline drift/contention), not a threading gain")
+    # Added 1 January 2027: with fewer CPUs allowed than threads requested, the
+    # achievable speedup is capped by the CPUs, not by the thread count.
+    if allowed is not None and allowed < threads and speedup > allowed:
+        return (f"speedup exceeds the {allowed} logical CPUs allowed: measurement "
+                "artefact (baseline drift/contention), not a threading gain")
+    return ""
+
+## @brief Flag a setting whose timed rounds are widely spread (added 1 January 2027).
+#  @param times  Timed rounds in seconds.
+#  @param limit  Largest acceptable max/min ratio.
+#  @return Warning text, or an empty string if the spread is acceptable.
+def dispersion_warning(times, limit=1.5):
+    low, high = min(times), max(times)
+    if low > 0 and high / low > limit:
+        return (f"rounds vary widely (max/min {high / low:.1f}): "
+                "the median is not a stable estimate")
     return ""
 
 ## @brief Time one product at each thread limit, interleaved by round.
@@ -204,9 +221,10 @@ def main(argv=None):
                 print("Requested limit not confirmed:", p, limits)
             if allowed is not None and p > allowed:
                 notes.append("requested limit exceeds logical CPUs allowed")
-            warning = speedup_warning(p, speedup)
-            if warning:
-                notes.append(warning)
+            warnings = [w for w in (speedup_warning(p, speedup, allowed),
+                                    dispersion_warning(times[p])) if w]
+            notes.extend(warnings)
+            warning = "; ".join(warnings)
             records.append((n, p, str(limits), mib, t * 1000,
                             min(times[p]) * 1000, max(times[p]) * 1000,
                             speedup, approx_gflops(n, t), "; ".join(notes)))

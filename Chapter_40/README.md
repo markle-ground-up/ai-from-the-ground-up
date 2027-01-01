@@ -36,6 +36,8 @@ permission alone never suffices). No real system is contacted.
     python authorization_project.py
     python -m unittest discover -v
 
+`check_scope` fails closed: a missing field, a day given as text, or a malformed authorization returns "malformed request" or "malformed authorization", never a crash and never "in scope" (added 1 January 2027; see test_authorization.py).
+
 ## Investigate further: impact as well as likelihood (added 1 January 2027)
 
 `extension_project.py` is unchanged and still prints the book's Section 40.5 table, including the totals 21 and 12, which the book describes as a ranking aid, not a measured reduction in harm. `extension_further.py` is a worked answer to that section's "Investigate further" prompt: a control may lower impact as well as likelihood (a restart procedure mainly lowers impact), and instead of summing ordinal scores it reports how many risks fall in each band and the highest residual priority.

@@ -60,6 +60,8 @@ class ApprovalAuthority:
                 "signature": self._sign(principal, action, source, answer, expires, nonce)}
     ## @brief Check a token's signature (constant-time comparison).
     def verify(self, token):
+        if not isinstance(token, dict) or not isinstance(token.get("signature"), str):
+            return False
         try:
             expected = self._sign(token["principal"], token["action"], token["source"],
                                   token["answer"], token["expires"], token["nonce"])
@@ -80,6 +82,12 @@ class Guard:
     ## @brief Review one request from an authenticated principal.
     #  @return {"status": "released", ...} or the uniform {"status": "denied"}.
     def review(self, principal, action, source, token, answer, now):
+        # Fail closed on malformed input: the same uniform denial, never a crash
+        # (added 1 January 2027). The audit log records safe text only.
+        if not all(isinstance(x, str) for x in (principal, action, source, answer)) \
+                or isinstance(now, bool) or not isinstance(now, (int, float)):
+            return self._deny(repr(principal)[:40], repr(action)[:40], repr(source)[:40],
+                              "malformed_request")
         if PRINCIPALS.get(principal) != "reviewer":
             return self._deny(principal, action, source, "unauthenticated_or_wrong_role")
         if action not in ALLOWED_ACTIONS:
@@ -96,6 +104,8 @@ class Guard:
         if (token["principal"], token["action"], token["source"], token["answer"]) != \
                 (principal, action, source, answer):
             return self._deny(principal, action, source, "approval_bound_to_other_request")
+        if isinstance(token["expires"], bool) or not isinstance(token["expires"], (int, float)):
+            return self._deny(principal, action, source, "invalid_approval_token")
         if now > token["expires"]:
             return self._deny(principal, action, source, "approval_expired")
         if token["nonce"] in self._used_nonces:

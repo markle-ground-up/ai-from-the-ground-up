@@ -28,5 +28,15 @@ class T(unittest.TestCase):
         self.assertFalse(check_scope(CASES[0], dict(AUTHORIZATION, written=False))[0])
         self.assertFalse(check_scope(CASES[0], dict(AUTHORIZATION, written="yes"))[0])
         self.assertFalse(check_scope(CASES[0], dict(AUTHORIZATION, approver=""))[0])
+    ## @brief Test: malformed requests and authorizations fail closed (added 1 January 2027).
+    def test_malformed_input_fails_closed(self):
+        for bad in ({}, {"target": "lab-web-01"}, None, "lab-web-01",
+                    {"target": "lab-web-01", "action": "read_logs", "day": "3"},
+                    {"target": "lab-web-01", "action": "read_logs", "day": True},
+                    {"target": ["lab-web-01"], "action": "read_logs", "day": 3}):
+            self.assertEqual(check_scope(bad), (False, "malformed request"))
+        for bad_auth in (None, dict(AUTHORIZATION, targets="lab-web-01"),
+                         dict(AUTHORIZATION, valid_days=(1,)), {k: v for k, v in AUTHORIZATION.items() if k != "actions"}):
+            self.assertFalse(check_scope(CASES[0], bad_auth)[0])
 if __name__ == "__main__":
     unittest.main()

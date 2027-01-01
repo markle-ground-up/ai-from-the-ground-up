@@ -46,16 +46,33 @@ CHECKLIST = [
 #  @param authorization  Authorization dict like AUTHORIZATION.
 #  @return (in_scope, reason) -- reason names the first failed check.
 def check_scope(request, authorization=AUTHORIZATION):
+    # Fail closed: a malformed request or authorization is refused, never a crash
+    # and never "in scope" (added 1 January 2027).
+    if not isinstance(authorization, dict):
+        return False, "malformed authorization"
     if authorization.get("written") is not True:
         return False, "no written authorization"
     if not authorization.get("approver"):
         return False, "no named approver"
-    if request["target"] not in authorization["targets"]:
+    if not isinstance(request, dict):
+        return False, "malformed request"
+    target, action, day = request.get("target"), request.get("action"), request.get("day")
+    if not isinstance(target, str) or not isinstance(action, str):
+        return False, "malformed request"
+    if isinstance(day, bool) or not isinstance(day, int):
+        return False, "malformed request"
+    targets, actions = authorization.get("targets"), authorization.get("actions")
+    window = authorization.get("valid_days")
+    if not isinstance(targets, (set, frozenset)) or not isinstance(actions, (set, frozenset)) \
+            or not (isinstance(window, tuple) and len(window) == 2
+                    and all(isinstance(d, int) and not isinstance(d, bool) for d in window)):
+        return False, "malformed authorization"
+    if target not in targets:
         return False, "target not in scope"
-    if request["action"] not in authorization["actions"]:
+    if action not in actions:
         return False, "action not in scope"
-    low, high = authorization["valid_days"]
-    if not low <= request["day"] <= high:
+    low, high = window
+    if not low <= day <= high:
         return False, "outside authorized time window"
     return True, "in scope"
 

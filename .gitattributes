@@ -1,2 +1,13 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files are stored and checked out with LF line endings on every platform,
+# so MANIFEST.sha256 (checksums of the LF form) verifies a clone on Windows too,
+# whatever core.autocrlf is set to. Updated 1 January 2027.
+* text=auto eol=lf
+# Binary files are never converted.
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.npz binary
+*.npy binary
+*.uf2 binary
+*.ico binary
