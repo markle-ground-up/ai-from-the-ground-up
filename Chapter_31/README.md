@@ -27,7 +27,7 @@ The first two lines of output are the book's worked example (Section 31.3): the 
 | Unigram | 8.885285 | 10.74666 |
 | Bigram | 3.099977 | 6.378386 |
 
-The bigram model still beats the unigram baseline on unseen sentences, but its held-out perplexity is about twice the book's figure. Only the held-out numbers estimate performance on new text; with 12 held-out transitions the estimate itself is rough.
+The bigram model still beats the unigram baseline on unseen sentences, but its held-out perplexity is about twice the book's figure. Only the held-out numbers estimate performance on new text; with 12 held-out transitions the estimate itself is rough. The held-out sentences were also written by the author of this example knowing the models, so they are a teaching exemplar of held-out evaluation, not an independent test set.
 
 ## Validation status (29 December 2026; rerun 30 December 2026)
 
