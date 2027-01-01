@@ -1,0 +1,29 @@
+Chapter 25 framework_project.py - author laptop run, 1 January 2027
+Windows 11, Python 3.14.11. Run from the companion's Chapter_25 folder (main after pull request #11)
+in the same separate environments used for the book's laptop report (.venv-torch and .venv-tensorflow).
+framework_project.py does not print library versions; the book's report recorded PyTorch 2.16.0+cpu and
+TensorFlow 2.22.1 for these environments. Default settings: 1 thread, untimed warm-up, median of 3 runs.
+Standard output below is unedited. TensorFlow's start-up log lines (oneDNN notices and the CPU-feature
+message, written to standard error) are omitted.
+
+> ~\.venv-torch\Scripts\python.exe framework_project.py --backend torch
+torch median training time seconds 1.4466365999542177 (runs: [1.3834, 1.4466, 1.4563], threads=1, warm-up excluded)
+Note: 2,410-parameter float64 full-batch eager loop; this time mostly measures per-operation dispatch overhead, not framework throughput. Do not quote it as a speed ranking.
+train (np.float64(0.11088750856575189), np.float64(0.978644382544104))
+validation (np.float64(0.15629059540382145), np.float64(0.9611111111111111))
+test (np.float64(0.14803358739199707), np.float64(0.9555555555555556))
+
+> ~\.venv-tensorflow\Scripts\python.exe framework_project.py --backend tensorflow
+tensorflow median training time seconds 5.967954100109637 (runs: [5.8216, 5.968, 6.2687], threads=1, warm-up excluded)
+Note: 2,410-parameter float64 full-batch eager loop; this time mostly measures per-operation dispatch overhead, not framework throughput. Do not quote it as a speed ranking.
+train (np.float64(0.11088750856575187), np.float64(0.978644382544104))
+validation (np.float64(0.1562905954038214), np.float64(0.9611111111111111))
+test (np.float64(0.14803358739199707), np.float64(0.9555555555555556))
+
+Notes
+- Loss and accuracy agree across NumPy (reference_run.txt), PyTorch and TensorFlow to within about 1e-16:
+  train 0.1109 / 0.9786, validation 0.1563 / 0.9611, test 0.1480 / 0.9556.
+- Medians compared with the book's laptop report (Section 25.9, AI_Chapter_25_Validation.py):
+  PyTorch 1.447 s here vs 1.428 s (about 1% higher); TensorFlow 5.968 s here vs 6.966 s (about 14% lower).
+  The two programs and runs differ, so this is run-to-run and program-to-program variation, not a change to
+  the book's result. The ordering NumPy < PyTorch < TensorFlow is the same.
