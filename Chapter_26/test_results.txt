@@ -1,9 +1,10 @@
 test_fit (test_project.Tests.test_fit) ... ok
 test_gradient (test_project.Tests.test_gradient) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_margin_interval (test_project.Tests.test_margin_interval) ... ok
 test_patches (test_project.Tests.test_patches) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.225s
+Ran 5 tests in 0.288s
 
 OK

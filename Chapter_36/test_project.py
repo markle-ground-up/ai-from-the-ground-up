@@ -22,3 +22,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(latency([5,8,2]),15)
         self.assertEqual(latency([5,30,20,30,2]),87)
         with self.assertRaises(ValueError):latency([-1])
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): latency([])
+        with self.assertRaises(ValueError): traffic(2.5,True,20,16)

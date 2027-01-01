@@ -2,12 +2,12 @@ test_correlation (test_visualize_data.TestVisuals.test_correlation) ... ok
 test_data (test_visualize_data.TestVisuals.test_data) ... ok
 test_histogram (test_visualize_data.TestVisuals.test_histogram) ... ok
 test_mae (test_visualize_data.TestVisuals.test_mae) ... ok
-test_plots (test_visualize_data.TestVisuals.test_plots) ... <site-packages>/seaborn/categorical.py:700: PendingDeprecationWarning: vert: bool will be deprecated in a future version. Use orientation: {'vertical', 'horizontal'} instead.
+test_plots (test_visualize_data.TestVisuals.test_plots) ... /home/claude/aibook/v314/lib/python3.14/site-packages/seaborn/categorical.py:700: PendingDeprecationWarning: vert: bool will be deprecated in a future version. Use orientation: {'vertical', 'horizontal'} instead.
   artists = ax.bxp(**boxplot_kws)
 ok
 test_residual (test_visualize_data.TestVisuals.test_residual) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.683s
+Ran 6 tests in 0.764s
 
 OK

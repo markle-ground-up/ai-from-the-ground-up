@@ -19,6 +19,19 @@ TASKS = {  # task: (duration_weeks, prerequisites)
 #  @param tasks  Dict of task to (duration, prerequisites).
 #  @return Tuple (finish times, critical path).
 def schedule(tasks):
+    # Input checks added 1 January 2027: unknown prerequisites, negative durations and cycles.
+    for t, (dur, pre) in tasks.items():
+        if dur < 0: raise ValueError(f"{t}: duration must be non-negative")
+        missing = [p for p in pre if p not in tasks]
+        if missing: raise ValueError(f"{t}: unknown prerequisite(s) {missing}")
+    state = {}
+    def visit(t):
+        if state.get(t) == 1: raise ValueError(f"dependency cycle through {t}")
+        if state.get(t) != 2:
+            state[t] = 1
+            for p in tasks[t][1]: visit(p)
+            state[t] = 2
+    for t in tasks: visit(t)
     finish, via = {}, {}
     ## @brief Calculate a task's earliest finish time, recursively.
     #  @param t  Task name.

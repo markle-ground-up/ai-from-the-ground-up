@@ -1,6 +1,6 @@
 # Chapter 32: extension
 
-Reproduce the scalar latent reconstruction and forward noising calculation in the extension; compare generated values and reconstruction error. These are illustrative, not a trained VAE or diffusion model.
+Work through the scalar latent reconstruction and forward noising calculation given in the book; compare generated values and reconstruction error. These are illustrative, not a trained VAE or diffusion model.
 
 Scope note: the scalar latent/noising calculations are not supplied in
 this companion, so they cannot be reproduced or checked from it; treat

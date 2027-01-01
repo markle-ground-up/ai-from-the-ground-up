@@ -26,4 +26,5 @@ Notes
 - Medians compared with the book's laptop report (Section 25.9, AI_Chapter_25_Validation.py):
   PyTorch 1.447 s here vs 1.428 s (about 1% higher); TensorFlow 5.968 s here vs 6.966 s (about 14% lower).
   The two programs and runs differ, so this is run-to-run and program-to-program variation, not a change to
-  the book's result. The ordering NumPy < PyTorch < TensorFlow is the same.
+  the book's result. PyTorch remains faster than TensorFlow. NumPy was not rerun on the laptop on
+  1 January 2027, so the NumPy comparison rests on the book's report (0.847 s) and is not re-measured here.

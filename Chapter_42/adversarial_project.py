@@ -24,6 +24,7 @@ access control and a query rate limit -- the controls that limit who can
 use or replace a model and how often it can be probed.
 """
 import hashlib
+import math
 import hmac
 
 # Toy linear classifier on two fictional features, hand-checkable:
@@ -42,8 +43,11 @@ def predict(point):
 #  which is exactly why knowing the weights matters to an attacker --
 #  and why access control and rate limits below matter to a defender.
 def evade(point, budget):
-    if budget < 0:
-        raise ValueError("budget must be non-negative")
+    if not (isinstance(budget, (int, float)) and not isinstance(budget, bool)
+            and math.isfinite(budget) and budget >= 0):  # input check added 1 January 2027
+        raise ValueError("budget must be a finite, non-negative number")
+    if len(point) != len(WEIGHTS):
+        raise ValueError(f"point must have {len(WEIGHTS)} features")
     direction = -1 if predict(point) == 1 else 1
     return tuple(x + direction * budget * (1 if w > 0 else -1)
                  for x, w in zip(point, WEIGHTS))

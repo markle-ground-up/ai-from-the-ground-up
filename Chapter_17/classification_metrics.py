@@ -39,7 +39,7 @@ def measure(y,scores,t=.5):
     tn,fp,fn,tp=confusion_matrix(y,p,labels=[0,1]).ravel()
     return dict(threshold=t,TN=tn,FP=fp,FN=fn,TP=tp,
         accuracy=accuracy_score(y,p),precision=precision_score(y,p,zero_division=0),
-        recall=recall_score(y,p,zero_division=0),specificity=tn/(tn+fp),
+        recall=recall_score(y,p,zero_division=0),specificity=tn/(tn+fp) if tn+fp else 0.0,
         f1=f1_score(y,p,zero_division=0),balanced_accuracy=balanced_accuracy_score(y,p),
         mcc=matthews_corrcoef(y,p))
 
@@ -64,7 +64,10 @@ def precision_at_prevalence(sensitivity,specificity,prevalence):
 #  @param y  Actual classes (0 or 1).
 #  @return Fraction of negatives, i.e. 1 - prevalence.
 def all_negative_accuracy(y):
-    y=np.asarray(y); return float(np.mean(y==0))
+    y=np.asarray(y)
+    if y.size==0 or not np.isin(y,(0,1)).all():  # input check added 1 January 2027
+        raise ValueError("labels must be a non-empty array of 0s and 1s")
+    return float(np.mean(y==0))
 ## @brief Compare three thresholds and print the metrics and ROC AUC.
 def main():
     d=dataset();d.to_csv(HERE/"inspection_scores.csv",index=False)
@@ -72,15 +75,16 @@ def main():
     print(results.to_string(index=False)); print("ROC AUC:",roc_auc_score(d.actual,d.score))
     print("Average precision:",average_precision_score(d.actual,d.score),
           f"(baseline at this prevalence: {d.actual.mean():.2f})")
-    print("All-negative baseline accuracy:",all_negative_accuracy(d.actual),
-          "(never alerting already scores this; compare 0.88 at threshold 0.5)")
     r=measure(d.actual,d.score,.5)
+    print("All-negative baseline accuracy:",all_negative_accuracy(d.actual),
+          f"(never alerting already scores this; compare {r['accuracy']:.2f} at threshold 0.5)")
     print("Prevalence transfer at threshold 0.5, holding sensitivity",
           round(r["recall"],3),"and specificity",round(r["specificity"],3),"fixed:")
     for prevalence in (0.20,0.05,0.01,0.001):
         prec=precision_at_prevalence(r["recall"],r["specificity"],prevalence)
         print(f"  prevalence {prevalence:.3f} precision {prec:.4f}")
-    print("Precision 0.70 here is at 20% prevalence; at 1% it would be about 0.086.")
+    print(f"Precision {r['precision']:.2f} here is at {d.actual.mean():.0%} prevalence; at 1% it would be about "
+          f"{precision_at_prevalence(r['recall'],r['specificity'],0.01):.3f}.")
     print(classification_report(d.actual,(d.score>=.5).astype(int),zero_division=0))
     results.to_csv(HERE/"threshold_metrics.csv",index=False)
     fpr,tpr,t=roc_curve(d.actual,d.score);pd.DataFrame(dict(fpr=fpr,tpr=tpr,threshold=t)).to_csv(HERE/"roc_points.csv",index=False)

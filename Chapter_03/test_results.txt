@@ -1,0 +1,10 @@
+test_collect_times (test_benchmark_interleaved.Tests.test_collect_times) ... ok
+test_dispersion_warning (test_benchmark_interleaved.Tests.test_dispersion_warning) ... ok
+test_gflops (test_benchmark_interleaved.Tests.test_gflops) ... ok
+test_reduced_run_csv (test_benchmark_interleaved.Tests.test_reduced_run_csv) ... ok
+test_speedup_warning (test_benchmark_interleaved.Tests.test_speedup_warning) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.038s
+
+OK

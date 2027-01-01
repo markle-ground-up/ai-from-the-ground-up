@@ -2,12 +2,13 @@ test_invalid_inputs (test_extension.T.test_invalid_inputs) ... ok
 test_one_percent (test_extension.T.test_one_percent) ... ok
 test_precision_rises_with_prevalence (test_extension.T.test_precision_rises_with_prevalence) ... ok
 test_baselines (test_project.Tests.test_baselines) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_metrics (test_project.Tests.test_metrics) ... ok
 test_prevalence_transfer (test_project.Tests.test_prevalence_transfer) ... ok
 test_selection (test_project.Tests.test_selection) ... ok
 test_wider_search (test_project.Tests.test_wider_search) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.001s
+Ran 9 tests in 0.001s
 
 OK

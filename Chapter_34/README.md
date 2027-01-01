@@ -31,6 +31,6 @@ Add independently authored questions and record known intended operations before
 
 Two independent monitoring jobs each include an artificial 0.10 s wait to represent a task waiting for data. Compare five sequential and concurrent runs, check identical outputs and calculate speedup from median elapsed times. This illustrates overlapping waits, not throughput of a real model, sensor or service; actual CPU-bound workloads, contention and coordination overhead can change results. No threads are created beyond a two-worker pool.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: agent_project.py matched its reference output exactly; equipment_agents.py matched its reference output exactly; parallel_agents.py differed only in timing fields only, as expected. Unit-test discovery ran 17 tests, all passed (see test_results.txt). The notebook Chapter_34_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.

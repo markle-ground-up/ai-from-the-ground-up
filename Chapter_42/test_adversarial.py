@@ -40,5 +40,9 @@ class T(unittest.TestCase):
         self.assertIsNone(gate.query("gus", "guest", POINTS[0][0]))
         # A different analyst has a separate budget.
         self.assertEqual(gate.query("ben", "analyst", POINTS[0][0]), 1)
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): evade(POINTS[0][0], float('nan'))
+        with self.assertRaises(ValueError): evade((1.0,), 0.5)
 if __name__ == "__main__":
     unittest.main()

@@ -8,3 +8,10 @@ selected LogisticRegression 0.8416
 test macro F1 0.8249
 dummy macro F1 0.3478
 confusion matrix [[48, 8], [13, 51]]
+fold variation (mean +/- SD over 4 folds):
+  LogisticRegression {'model__C': 0.1} 0.8416 +/- 0.0341
+  LogisticRegression {'model__C': 1} 0.8358 +/- 0.0200
+  LogisticRegression {'model__C': 10} 0.8338 +/- 0.0199
+  MLPClassifier {'model__alpha': 0.1} 0.7718 +/- 0.0230
+  MLPClassifier {'model__alpha': 1.0} 0.8233 +/- 0.0273
+top-two margin 0.0058 against a standard error of 0.0171 -- a near-tie: the selection is nominal.

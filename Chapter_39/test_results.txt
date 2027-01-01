@@ -1,7 +1,10 @@
+test_band (test_extension.T.test_band) ... ok
+test_coarse (test_extension.T.test_coarse) ... ok
+test_exact_unique (test_extension.T.test_exact_unique) ... ok
 test_minimization (test_project.Tests.test_minimization) ... ok
 test_permissions (test_project.Tests.test_permissions) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 5 tests in 0.001s
 
 OK

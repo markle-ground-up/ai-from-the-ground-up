@@ -6,6 +6,6 @@ test_nonfinite (test_explore_data.TestExploration.test_nonfinite) ... ok
 test_validation (test_explore_data.TestExploration.test_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.054s
+Ran 6 tests in 0.025s
 
 OK

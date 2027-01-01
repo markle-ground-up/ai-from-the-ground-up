@@ -7,7 +7,7 @@ forest 100 trees          1.0000        0.9750          351
  tree depth None          1.0000        0.8333          300
     tree depth 5          0.7084        0.6667          240
     tree depth 2          0.3240        0.3139          113
-Margin: forest 50 trees leads forest 100 trees by 1 validation image(s) (352/360 vs 351/360) -- forest size has plateaued; this is seed/split noise, not a meaningful win. On a tie the cheaper forest would be preferred.
+Margin: forest 50 trees leads forest 100 trees by 1 validation image(s) (352/360 vs 351/360) -- within the seed-to-seed spread of the forests (SD up to 2.5 images), so this is noise, not a meaningful win; on an exact tie the stated preference order would choose forest 50 trees.
 forest 50 trees, validation correct across seeds 0-2: [351, 346, 349] (mean 348.7, SD 2.5)
 forest 100 trees, validation correct across seeds 0-2: [349, 352, 351] (mean 350.7, SD 1.5)
 Winner: forest 50 trees test accuracy 0.9694444444444444 (349/360)

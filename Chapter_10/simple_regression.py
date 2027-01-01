@@ -25,6 +25,8 @@ def fit_manual(x,y):
     x,y=np.asarray(x,dtype=float),np.asarray(y,dtype=float)
     if x.ndim!=1 or y.ndim!=1 or x.shape!=y.shape or len(x)<2:
         raise ValueError("Paired one-dimensional arrays required")
+    if not (np.isfinite(x).all() and np.isfinite(y).all()):  # input check added 1 January 2027
+        raise ValueError("Finite values required")
     dx=x-x.mean()
     if np.dot(dx,dx)==0: raise ValueError("Slope not identifiable")
     w=np.dot(dx,y-y.mean())/np.dot(dx,dx)

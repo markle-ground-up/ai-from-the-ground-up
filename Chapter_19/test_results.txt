@@ -3,6 +3,6 @@ test_inertia (test_project.Tests.test_inertia) ... ok
 test_step (test_project.Tests.test_step) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.680s
+Ran 3 tests in 0.199s
 
 OK

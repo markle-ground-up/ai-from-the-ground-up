@@ -1,6 +1,6 @@
 # Chapter 2 companion — Same problem, different tools
 
-**Target configuration:** standard CPython 3.14.11. The programs, tests and notebooks in this folder were validated on Linux (env_probe.py was not part of that run); see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
+**Target configuration:** standard CPython 3.14.11. This folder was validated on Linux (env_probe.py was not part of that run); see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
 
 This original example uses a synthetic SAT/GPA dataset (not student records). It is not intended for actual admissions or decisions about students. CPU execution is sufficient.
 
@@ -36,6 +36,6 @@ Tested: original Python script and the notebook code cells executed sequentially
 ## Virtual environment exercise
 Run env_probe.py with two fresh environments, installing NumPy in only one. Compare interpreter paths and import results. See Chapter 2. The script was tested with the available Python 3.12 base and a fresh empty venv; Windows 3.14.11 has not been tested here.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: regression.py matched its reference output apart from environment lines or floating-point rounding. This folder has no unit tests. The notebook regression.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn, Matplotlib; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.

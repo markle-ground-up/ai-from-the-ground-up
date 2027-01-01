@@ -4,3 +4,4 @@ Environment: Python 3.14.11 (CPython, 64-bit, Linux x86_64); NumPy 2.3.5; pandas
 
 No runnable program in this folder (worksheet only).
 
+Round 3 revalidation, 1 January 2027: On 1 January 2027 this folder was checked again. It holds no programs, tests or notebooks; the worksheet is used with the book's Chapter 1. The package list near the top of this file describes the whole test environment, not what this chapter needs. This note supersedes any earlier test count or 'not yet rerun' statement above.

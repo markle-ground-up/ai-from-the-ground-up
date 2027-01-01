@@ -4,6 +4,6 @@ test_gradient (test_project.Tests.test_gradient) ... ok
 test_split (test_project.Tests.test_split) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.333s
+Ran 4 tests in 0.411s
 
 OK

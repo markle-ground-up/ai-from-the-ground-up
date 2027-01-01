@@ -1,6 +1,6 @@
 # Chapter 17: Confusion Matrices and Classification Metrics
 
-**Target configuration:** standard CPython 3.14.11. The programs, tests and notebooks in this folder were validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
+**Target configuration:** standard CPython 3.14.11. This folder was validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
 
 Use Python 3.14.11 in a virtual environment. Install with `python -m pip install -r requirements.txt`. Run `python classification_metrics.py` in this directory. Run `python -m unittest discover -v` for automated checks. Open the notebook in Jupyter or VS Code in the same folder. Record your software versions. Reference outputs use the pinned versions listed in requirements.txt.
 Data: original synthetic teaching examples; not actual inspection measurements.
@@ -26,6 +26,8 @@ definitions; that is not how to choose an operating threshold. Choose it on
 validation data with an explicit cost for false alarms versus misses, then
 report it once on test data (Chapter 41 does this).
 
-## Validation status (29 December 2026; rerun 30 December 2026; corrected 1 January 2027)
+## Validation status (revalidated 1 January 2027)
+
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: classification_metrics.py matched its reference output exactly. Unit-test discovery ran 7 tests, all passed (see test_results.txt). The notebook chapter_17.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
 
 This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. On 1 January 2027 the all-negative baseline and prevalence transfer were added, the reference output was regenerated, and test discovery now runs 6 tests; see the correction in validation_python_3.14.11.txt.

@@ -75,18 +75,27 @@ def compare():
 ## @brief Run the Chapter 22 anomaly project, print the results and save the CSV files.
 def main():
     r,p=compare();print(r.to_string(index=False))
-    print("Average precision baseline at this prevalence (20/200): 0.10.")
-    print("ROC AUC is near 1 for every method, but average precision shows the")
-    print("isolation forest ranking is the weakest; its F1 edge is one fewer FP.")
+    # Computed from the results (1 January 2027) rather than written in advance.
+    pos=int(r.TP.iloc[0]+r.FN.iloc[0]);n=int(r[["TN","FP","FN","TP"]].iloc[0].sum())
+    print(f"Average precision baseline at this prevalence ({pos}/{n}): {pos/n:.2f}.")
+    weakest=r.loc[r.average_precision.idxmin()];ranked=r.sort_values("F1",ascending=False)
+    lead,runner=ranked.iloc[0],ranked.iloc[1]
+    dfp,dfn=int(runner.FP-lead.FP),int(runner.FN-lead.FN)
+    edge=", ".join(f"{k} fewer {w}" for k,w in ((dfp,"FP"),(dfn,"FN")) if k>0) or "no fewer errors"
+    print(f"ROC AUC ranges {r.ROC_AUC.min():.3f}-{r.ROC_AUC.max():.3f}, but average precision shows the")
+    print(f"{weakest.model} ranking is the weakest; the F1 leader ({lead.model}) "
+          f"has {edge} than {runner.model}.")
     print("Prevalence transfer, holding each method's sensitivity/specificity fixed:")
+    worst=[]
     for row in r.itertuples():
         specificity=row.TN/(row.TN+row.FP)
         cells=[]
         for prevalence in (0.10,0.01,0.001):
             prec=precision_at_prevalence(row.recall,specificity,prevalence)
             cells.append(f"p={prevalence:.3f} precision {prec:.4f} ({1/prec:.1f} alerts/true)")
+            if prevalence==0.001: worst.append(1/prec)
         print(" ",row.model,":","; ".join(cells))
-    print("At 0.1% prevalence expect roughly 34-43 alerts per true anomaly.")
+    print(f"At 0.1% prevalence expect roughly {min(worst):.0f}-{max(worst):.0f} alerts per true anomaly.")
     r.to_csv(HERE/"anomaly_comparison.csv",index=False);p.to_csv(HERE/"synthetic_test.csv",index=False)
     tr,cal,_,_=data();pd.DataFrame(tr,columns=["sensor_a","sensor_b"]).to_csv(HERE/"normal_training.csv",index=False)
     pd.DataFrame(cal,columns=["sensor_a","sensor_b"]).to_csv(HERE/"normal_calibration.csv",index=False)

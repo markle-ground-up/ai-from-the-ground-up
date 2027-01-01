@@ -18,9 +18,9 @@ For Jupyter, install ipykernel in the environment and select it as the kernel. O
 
 Chapters 32–34 use authored output fixtures, deterministic retrieval and a deterministic workflow respectively; they do not run an LLM.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: prompt_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook Chapter_32_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
 
 ## Scope statement (audit fix, issue #9)
 
@@ -42,3 +42,5 @@ Reference output regenerated with the separated columns.
 
     python prompt_project.py
     python -m unittest discover -v
+
+Note (added 1 January 2027): `stated_status()` is printed in the book, so it is left as printed. It expects text: a non-string such as 123 raises `TypeError`. Its prose fallback is deliberately simple: it does not handle capitalisation or negation ("Not above." is read as "above").

@@ -28,6 +28,8 @@ def fit(data):
 #  @param t     Threshold.
 #  @return Dict of results.
 def evaluate(data,t):
+    if not data or any(y not in (0,1) for _,y in data):  # input check added 1 January 2027
+        raise ValueError("evaluate needs at least one (score, label) row with labels 0 or 1")
     tp=tn=fp=fn=0
     for s,y in data:
         p=int(s>=t)
@@ -84,9 +86,12 @@ def precision_at_prevalence(sensitivity,spec,prevalence):
 #  @param selected  The threshold chosen by the book's three-candidate search.
 def further_checks(selected):
     print("further checks (added after the book's worked example):")
+    print("  note: the test-set figures below describe the methods after the choice was made;")
+    print("  they must not be used to change the chosen threshold.")
     for name,t in (("alert-all",float("-inf")),("alert-none",float("inf"))):
         print(" ",name,"baseline cost: validation",evaluate(VALID,t)["cost"],"test",evaluate(TEST,t)["cost"])
-    print("  every distinct validation score as a candidate:")
+    print("  every distinct validation score as a candidate (a threshold between two scores")
+    print("  behaves like the next score up; alert-none is the baseline above):")
     for t in candidate_thresholds(VALID):
         x=evaluate(VALID,t);print("   validation",t,"FP",x["FP"],"FN",x["FN"],"cost",x["cost"])
     dense=select_threshold(VALID)

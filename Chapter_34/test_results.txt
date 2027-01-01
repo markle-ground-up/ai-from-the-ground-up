@@ -17,6 +17,6 @@ test_budget (test_project.Tests.test_budget) ... ok
 test_permissions (test_project.Tests.test_permissions) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.084s
+Ran 17 tests in 0.019s
 
 OK

@@ -39,6 +39,8 @@ def cosine(a,b):
 #  @param k  Number of documents.
 #  @return List of (score, document ID).
 def retrieve(q,k=2):
+    if isinstance(k,bool) or not isinstance(k,int) or k<1:  # input check added 1 January 2027
+        raise ValueError("k must be a positive integer")
     return sorted(((cosine(q,v),d) for d,v in DOCS.items()),key=lambda x:(-x[0],x[1]))[:k]
 ## @brief Answer from the best document, or abstain below the threshold.
 #  @param q          Question.

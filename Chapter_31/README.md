@@ -31,6 +31,6 @@ The first two lines of output are the book's worked example (Section 31.3): the 
 
 The bigram model still beats the unigram baseline on unseen sentences, but its held-out perplexity is about twice the book's figure. Only the held-out numbers estimate performance on new text; with 12 held-out transitions the estimate itself is rough. The held-out sentences were also written by the author of this example knowing the models, so they are a teaching exemplar of held-out evaluation, not an independent test set.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: language_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook Chapter_31_Experiment.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.

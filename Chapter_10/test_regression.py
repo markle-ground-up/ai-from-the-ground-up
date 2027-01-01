@@ -38,4 +38,7 @@ class TestOLS(unittest.TestCase):
         b,w=fit_manual(train.load_percent,train.observed_temp_c)
         m=LinearRegression().fit(train[["load_percent"]],train.observed_temp_c)
         np.testing.assert_allclose([b,w],[m.intercept_,m.coef_[0]])
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): fit_manual([1,2,float('nan')],[1,2,3])
 if __name__=="__main__": unittest.main()

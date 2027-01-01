@@ -58,5 +58,35 @@ def main():
     print(results.to_string(index=False,float_format=lambda x:f"{x:.4f}"))
     print("Selected scaled,k:",key,"test accuracy:",acc)
     print("Confusion matrix:",confusion_matrix(p.component_class,p.predicted_class,labels=["A","B","C"]).tolist())
+    margin_note(d,results,key)
+## @brief Print how wide the validation margin is and how much the final refit moved the test score
+#  (added 1 January 2027).
+#  @param d        Full dataset.
+#  @param results  Sorted validation table.
+#  @param key      Selected (scaled, k).
+def margin_note(d,results,key):
+    tr,val,test=split(d);n=len(val)
+    first,second=results.iloc[0],results.iloc[1]
+    a,b=int(round(first.val_accuracy*n)),int(round(second.val_accuracy*n))
+    lo,hi=wilson(a,n)
+    print(f"Margin: scaled={bool(first.scaled)} k={int(first.k)} leads scaled={bool(second.scaled)} k={int(second.k)} "
+          f"by {a-b} of {n} validation rows ({a} vs {b}); one row is {100/n:.1f} percentage points and the "
+          f"95% Wilson interval for {a}/{n} is {lo:.3f}-{hi:.3f}, so the choice of k is not settled by this split. "
+          f"Exact ties go to the smaller k.")
+    m=KNeighborsClassifier(n_neighbors=key[1])
+    if key[0]:m=make_pipeline(StandardScaler(),m)
+    m.fit(tr[FEATURES],tr.component_class)
+    print(f"Test accuracy fitted on training rows only: {m.score(test[FEATURES],test.component_class):.4f}; "
+          f"after refitting on training + validation rows: see above. Part of the difference is which rows were used, not k.")
+## @brief 95% Wilson score interval for a proportion (added 1 January 2027).
+#  @param k  Successes.
+#  @param n  Trials (must be positive).
+#  @return Tuple (low, high).
+#  @throws ValueError if n is not positive or k is outside 0..n.
+def wilson(k,n,z=1.959963984540054):
+    if n<=0 or not 0<=k<=n: raise ValueError("need 0 <= k <= n and n > 0")
+    phat=k/n;den=1+z*z/n;centre=(phat+z*z/(2*n))/den
+    half=z*((phat*(1-phat)/n+z*z/(4*n*n))**.5)/den
+    return centre-half,centre+half
     results.to_csv(HERE/"validation_results.csv",index=False);p.to_csv(HERE/"test_predictions.csv",index=False)
 if __name__=="__main__":main()

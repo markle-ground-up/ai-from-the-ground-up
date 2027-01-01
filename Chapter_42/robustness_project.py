@@ -20,6 +20,7 @@ CONDITIONS={"reference":(0,0,0,0,0,0,0,0),
 #  @param review   True to use the review band.
 #  @return 0, 1 or None.
 def classify(reading,review=False):
+    if isinstance(reading,bool) or not isinstance(reading,(int,float)): return None  # input check added 1 January 2027
     if not 0<=reading<=40: return None
     if review and 21<=reading<=23:return None
     return int(reading>=22)

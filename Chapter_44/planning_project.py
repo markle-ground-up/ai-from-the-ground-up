@@ -22,7 +22,8 @@ def review(criteria,evidence):
     result={}
     for key in criteria:
         status=evidence.get(key,"pending")
-        if status not in ("pass","fail","pending"):raise ValueError("invalid status")
+        # "blocked" (the worksheet's example) and "waived" added 1 January 2027; only "pass" counts as passed.
+        if status not in ("pass","fail","pending","blocked","waived"):raise ValueError("invalid status")
         result[key]=status
     return result
 ## @brief Print the status of each criterion and the number met.

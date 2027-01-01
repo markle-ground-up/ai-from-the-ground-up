@@ -47,6 +47,7 @@ ENV_LINES = [
 NUM = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
 TIMING_ROW = re.compile(r"\s*(\d+)\s+(\d+)\s+(\[[^]]*\])\s+([0-9]+\.[0-9]+) ms\s+([0-9]+\.[0-9]+)x(?:\s+WARNING:.*)?")
 MLP_ROW = re.compile(r"(MLPClassifier \{'model__alpha': [0-9.]+\}) ([0-9]+(?:\.[0-9]+)?)")
+MLP_FOLD_ROW = re.compile(r"(  MLPClassifier \{'model__alpha': [0-9.]+\}) ([0-9]+\.[0-9]+) \+/- ([0-9]+\.[0-9]+)")
 PARALLEL_ROW = re.compile(r"(Median sequential seconds:|Median parallel seconds:|Observed speedup:) ([0-9]+(?:\.[0-9]+)?)")
 
 ## @brief Remove only explicitly identified environment lines from generic output.
@@ -108,6 +109,9 @@ def variable_fields(output,chapter,script):
             m=MLP_ROW.fullmatch(line)
             if m and 0<=float(m[2])<=1:
                 line=m[1]+" <MLP validation score>"
+            m=MLP_FOLD_ROW.fullmatch(line)
+            if m and 0<=float(m[2])<=1 and 0<=float(m[3])<=1:
+                line=m[1]+" <MLP validation score and SD>"
         lines.append(line)
     return lines
 

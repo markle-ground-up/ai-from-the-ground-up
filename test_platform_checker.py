@@ -88,4 +88,12 @@ class TestComparison(unittest.TestCase):
         b=fixture("Chapter_03/interleaved_repeat_run.txt")
         self.assertTrue(compare_program(a,b,"Chapter_03","benchmark_interleaved.py").startswith("differs"))
         self.assertTrue(compare_program(a,b.replace("2048  8  [8]","2048  4  [8]"),"Chapter_03","benchmark_interleaved.py").startswith("UNEXPECTED"))
+    ## @brief Chapter 45's MLP fold lines may vary; the logistic-regression lines may not (added 1 January 2027).
+    def test_mlp_fold_rows(self):
+        a=fixture("Chapter_45/reference_run.txt")
+        b=a.replace("  MLPClassifier {'model__alpha': 0.1} 0.7718 +/- 0.0230","  MLPClassifier {'model__alpha': 0.1} 0.7797 +/- 0.0241")
+        self.assertNotEqual(a,b)
+        self.assertTrue(compare_program(a,b,"Chapter_45","ml_project.py").startswith("differs"))
+        c=a.replace("  LogisticRegression {'model__C': 0.1} 0.8416 +/- 0.0341","  LogisticRegression {'model__C': 0.1} 0.9416 +/- 0.0341")
+        self.assertTrue(compare_program(a,c,"Chapter_45","ml_project.py").startswith("UNEXPECTED"))
 if __name__=="__main__":unittest.main(verbosity=2)

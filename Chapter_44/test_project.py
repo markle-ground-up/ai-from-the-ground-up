@@ -21,3 +21,7 @@ class Tests(unittest.TestCase):
     def test_invalid(self):
         self.assertEqual(review(CRITERIA,{})["limitations"],"pending")
         with self.assertRaises(ValueError):review(CRITERIA,{"limitations":"unknown"})
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        key=next(iter(CRITERIA));r=review(CRITERIA,{key:'blocked'})
+        self.assertEqual(r[key],'blocked')

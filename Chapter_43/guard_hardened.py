@@ -30,6 +30,7 @@ can relabel a restricted document as public defeats the guard.
 """
 import hashlib
 import hmac
+import json
 
 CATALOG = {
     "D1": {"classification": "public_demo", "text": "The lab opens at 9 am."},
@@ -48,7 +49,11 @@ class ApprovalAuthority:
         self._key = key
         self._counter = 0
     def _sign(self, principal, action, source, answer, expires, nonce):
-        msg = "|".join([principal, action, source, answer, str(expires), nonce])
+        # JSON encoding keeps field boundaries unambiguous even if a field contains "|"
+        # (changed from a "|" join on 1 January 2027).
+        if not all(isinstance(x, str) for x in (principal, action, source, answer, nonce)):
+            raise TypeError("token text fields must be strings")
+        msg = json.dumps([principal, action, source, answer, str(expires), nonce])
         return hmac.new(self._key, msg.encode(), hashlib.sha256).hexdigest()
     ## @brief Mint a token bound to principal+action+source+answer+expiry.
     def issue(self, principal, action, source, answer, now, ttl=10):

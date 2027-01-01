@@ -36,3 +36,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(345-MLP_TEST_CORRECT,1)
         self.assertLess(lo,345/360);self.assertGreater(hi,345/360)
         self.assertLess(max(lo,mlo),min(hi,mhi))
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ((0,0),(361,360),(-1,10)):
+            with self.assertRaises(ValueError): wilson(*bad)

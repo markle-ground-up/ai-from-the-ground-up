@@ -3,6 +3,6 @@ test_moons (test_project.Tests.test_moons) ... ok
 test_shapes (test_project.Tests.test_shapes) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.160s
+Ran 3 tests in 0.121s
 
 OK
