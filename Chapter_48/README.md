@@ -27,3 +27,7 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
 
 Note (added 1 January 2027): `request()` is printed in the book, so it is left as printed. It trusts the caller's role string (no authentication or audit log), matches roles and actions exactly and case-sensitively, and raises `TypeError` for an unhashable role such as a list. extension_project.py now tests this real `request()` rather than a copy of the policy, so changing the policy changes the extension's result.
+
+## Reading the results (added 1 January 2027)
+
+- The extension reports one mismatch count; it does not separate false allows (unauthorised releases) from false denies, which the worksheet says should be reported separately and weighted differently.

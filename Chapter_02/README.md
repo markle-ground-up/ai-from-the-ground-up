@@ -39,3 +39,11 @@ Run env_probe.py with two fresh environments, installing NumPy in only one. Comp
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: regression.py matched its reference output apart from environment lines or floating-point rounding. This folder has no unit tests. The notebook regression.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn, Matplotlib; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The test set is 3 rows (a 12/3 split of 15 rows), so the printed RMSE 0.0442 and R² 0.9956 are one favourable draw. Over 200 different 12/3 splits the median test RMSE is about 0.091 (range about 0.013–0.181), and leave-one-out cross-validation gives RMSE about 0.089. Quote a cross-validated figure, not one 3-row test.
+- The fitted line is only meaningful inside the SAT range of the data (900–1600 here). Just beyond it, it would predict a GPA of 4.0 at a SAT of about 1628 and a negative GPA below about 141: a straight line does not know that GPA is capped.
+- There is no unit-test file in this folder; the checks are the printed values in expected_results.txt. The script prints an `Interpreter:` line that expected_results.txt does not contain; it is an environment line and is ignored when comparing.
+- The simulator shows the held-out error while you move the sliders. Use it to see how the error responds, not to tune the line to the test points: that is fitting to the test set.
+- Running regression.py rewrites these tracked files with freshly computed values: regression_result.png. Treat them as outputs, not inputs.

@@ -11,3 +11,8 @@ Compare reference_run.txt and generated CSVs. Other environments and graphical n
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: simple_regression.py matched its reference output exactly. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook worked_project.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The data follow temperature = 20 + 0.4 × load + motor offset + fixed repeat noise, so the fitted slope is exactly 0.4 and the residuals are structured by motor and repeat, not random. Grouping the residuals by motor shows the omitted motor variable. Train and test share every motor and load and differ only by repeat, so the test MAE 2.00 (train 1.26) measures a new repeat, not new conditions.
+- Running simple_regression.py rewrites these tracked files with freshly computed values: test_predictions.csv, train_predictions.csv. Treat them as outputs, not inputs.

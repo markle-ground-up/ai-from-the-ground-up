@@ -30,4 +30,7 @@ class Tests(unittest.TestCase):
         self.assertTrue((np.diff(r.test_pixel_MSE)<=0).all())
         self.assertAlmostEqual(r.train_variance_ratio.iloc[2],.849352,places=5)
         np.testing.assert_allclose(rec[64],X,atol=1e-10)
+    ## @brief Test: malformed input is refused (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): manual(np.zeros((1,3)))
 if __name__=="__main__":unittest.main()

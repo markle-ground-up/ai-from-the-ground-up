@@ -12,3 +12,8 @@ Grid search always returns a best row, but here the nominal winner (RBF, C=1, ga
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: pipelines_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook chapter_18.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Self-training lowers test macro F1 from 0.923 to 0.900 even though the pseudo-labels are mostly correct. Pseudo-labels inherit the base model's mistakes and add confident errors, and the refit also changes the preprocessing fitted inside the pipeline; a few hundred extra labels from the same model are not new information.
+- Running pipelines_project.py rewrites these tracked files with freshly computed values: grid_results.csv, synthetic_components.csv. Treat them as outputs, not inputs.

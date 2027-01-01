@@ -24,3 +24,8 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+## Reading the results (added 1 January 2027)
+
+- Traffic is payload only (devices × rate × payload × seconds); real messages add protocol and transport overhead per message, which can be several times a small payload.
+- The worksheet's Hybrid latency of 35 ms is an illustrative value; edge_project.py computes only the Local (15 ms) and Remote (87 ms) cases. The extension uses a 100 ms deadline, while the worksheet's requirement is 50 ms: no simulated request in the extension meets 50 ms, because its latency floor is above 50 ms.

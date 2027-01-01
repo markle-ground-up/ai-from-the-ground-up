@@ -13,4 +13,8 @@ Original educational example developed for this book, using the documented publi
 
 ## Validation status (revalidated 1 January 2027)
 
-On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: grid_project.py matched its reference output exactly. Unit-test discovery ran 2 tests, all passed (see test_results.txt). The notebook chapter_28.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: grid_project.py matched its reference output exactly. Unit-test discovery ran 3 tests, all passed (see test_results.txt). The notebook chapter_28.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Running grid_project.py rewrites these tracked files with freshly computed values: grid_results.npz. Treat them as outputs, not inputs.

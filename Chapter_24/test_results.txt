@@ -1,7 +1,8 @@
 test_gradient (test_project.TestXOR.test_gradient) ... ok
+test_input_checks_2027 (test_project.TestXOR.test_input_checks_2027) ... ok
 test_training (test_project.TestXOR.test_training) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.072s
+Ran 3 tests in 0.067s
 
 OK

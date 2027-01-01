@@ -1,8 +1,9 @@
 test_compare (test_project.Tests.test_compare) ... ok
 test_inertia (test_project.Tests.test_inertia) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_step (test_project.Tests.test_step) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.199s
+Ran 4 tests in 0.248s
 
 OK

@@ -9,3 +9,8 @@ Dataset: synthetic original data, not actual equipment readings.
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: knn_project.py matched its reference output exactly. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook chapter_14.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Resistance is pure noise (the same distribution for every class); only width carries information. Standardizing gives the noise feature the same weight as width, which hurts: width alone scores higher on validation at most k (for example k = 9: 0.850 with width alone vs 0.750 with both). With class means 10, 13 and 16 mm and SD 1.4, no classifier can exceed about 0.81 expected accuracy on width.
+- Running knn_project.py rewrites these tracked files with freshly computed values: synthetic_components.csv, test_predictions.csv, validation_results.csv. Treat them as outputs, not inputs.

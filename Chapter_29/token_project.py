@@ -11,6 +11,7 @@
 
 """Original synthetic corpus: token IDs and co-occurrence context vectors."""
 import re
+import warnings
 from collections import Counter
 import numpy as np
 CORPUS=["motor draws current","motor produces torque","pump draws current","pump produces flow",
@@ -19,6 +20,8 @@ CORPUS=["motor draws current","motor produces torque","pump draws current","pump
 #  @param text  Input text.
 #  @return List of tokens.
 def tokenize(text):
+    if any(ord(ch)>127 for ch in text):  # added 1 January 2027: this tokenizer is ASCII-only
+        warnings.warn("non-ASCII characters are dropped by this ASCII-only tokenizer",stacklevel=2)
     return re.findall(r"[a-z]+|[0-9]+|[^\w\s]",text.lower())
 ## @brief Build a vocabulary with an unknown-word token.
 #  @param sentences  Training sentences.
@@ -37,6 +40,8 @@ def encode(text,v):
 #  @param window     Words on each side.
 #  @return Co-occurrence count matrix.
 def contexts(sentences,v,window=1):
+    if isinstance(window,bool) or not isinstance(window,int) or window<1:  # input check added 1 January 2027
+        raise ValueError("window must be a positive integer")
     C=np.zeros((len(v),len(v)),dtype=int)
     for s in sentences:
         ids=encode(s,v)

@@ -14,3 +14,8 @@ Original educational example developed for this book, using the documented publi
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: neuron_project.py matched its reference output exactly. Unit-test discovery ran 3 tests, all passed (see test_results.txt). The notebook chapter_23.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- For XOR, the "errors per epoch" count mistakes made while the weights are being updated during the epoch. It settles at 4, but with the final weights [−1, 0] and bias 0 the rule gets 2 of the 4 points wrong; the final weights depend on stopping after exactly 20 epochs.
+- The AND and OR solutions sit exactly on the decision boundary: for AND, input (1, 1) has z = 0, and for OR, inputs (0, 1) and (1, 0) have z = 0. They are classified correctly only because the rule uses z ≥ 0; there is no margin.

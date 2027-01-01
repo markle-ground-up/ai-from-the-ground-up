@@ -33,3 +33,7 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+## Reading the results (added 1 January 2027)
+
+- In the quantization example, four of the five test values are exact multiples of the scale, so they round-trip with no error; most real values would not. Saturation at the ends of the int8 range and negative values are not exercised.

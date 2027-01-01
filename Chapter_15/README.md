@@ -12,3 +12,7 @@ The 50-tree forest is the nominal winner with 352/360 validation images correct,
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: tree_project.py matched its reference output exactly. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook chapter_15.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Running tree_project.py rewrites these tracked files with freshly computed values: test_predictions.csv, validation_results.csv. Treat them as outputs, not inputs.

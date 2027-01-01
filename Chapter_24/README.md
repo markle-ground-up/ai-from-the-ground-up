@@ -13,4 +13,9 @@ Original educational example developed for this book, using the documented publi
 
 ## Validation status (revalidated 1 January 2027)
 
-On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: xor_project.py matched its reference output exactly. Unit-test discovery ran 2 tests, all passed (see test_results.txt). The notebook chapter_24.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: xor_project.py matched its reference output exactly. Unit-test discovery ran 3 tests, all passed (see test_results.txt). The notebook chapter_24.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The network is trained with one seed, learning rate 0.2 and 3,000 full-batch steps on the four XOR points (each step uses all four points, so steps equal epochs). Other seeds or learning rates may train differently (a network this small can stall, and a large learning rate can diverge), and training and evaluation use the same four points, so there is no test of generalization.
+- Running xor_project.py rewrites these tracked files with freshly computed values: loss_history.csv. Treat them as outputs, not inputs.

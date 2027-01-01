@@ -25,3 +25,7 @@ class TestXOR(unittest.TestCase):
     def test_training(self):
         p,r=train();np.testing.assert_array_equal(forward(p)[2]>=.5,Y)
         self.assertLess(loss(p),.005)
+    ## @brief Test: malformed input is refused (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ({'steps':-1},{'lr':0},{'steps':True}):
+            with self.assertRaises(ValueError): train(**bad)

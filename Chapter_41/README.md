@@ -34,3 +34,7 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
 
 Note (added 1 January 2027): `fit()` is printed in the book, so it is left as printed; with only one class in the data, `mean()` raises `StatisticsError`. `evaluate()` (not printed) now refuses empty data and labels other than 0 and 1.
+
+## Reading the results (added 1 January 2027)
+
+- This chapter evaluates a fixed threshold rule on one invented score; it does not build features from logs or flows, train a model, split by time or entity, or plan for analyst capacity. Read it as an exercise in evaluation, not in building a detector.

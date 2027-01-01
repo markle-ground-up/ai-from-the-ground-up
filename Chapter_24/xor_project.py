@@ -42,6 +42,8 @@ def grads(p):
 #  @param lr     Learning rate.
 #  @return Tuple (trained parameters, loss history DataFrame).
 def train(steps=3000,lr=.2):
+    if isinstance(steps,bool) or not isinstance(steps,int) or steps<0 or not lr>0:  # input check added 1 January 2027
+        raise ValueError("steps must be a non-negative integer and lr positive")
     p=init();records=[]
     for i in range(steps+1):
         if i%100==0 or i==steps:records.append((i,loss(p)))

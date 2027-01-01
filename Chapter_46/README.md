@@ -38,3 +38,7 @@ Earlier record, superseded by the paragraph above: The reference run and test re
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
 
 Notes (added 1 January 2027): `evaluate()` requires at least one answerable question, so a held-out set made only of unanswerable questions cannot pass, whatever the system does. The held-out "supported claims 6/6" includes the claim for "This is not a booking question, what are the hours?", which cites D2 because the question contains the word "booking"; the claim is supported by its source, but the source choice is wrong. Supported is not the same as correct.
+
+## Reading the results (added 1 January 2027)
+
+- Multi_Agent_Capstone.md asks for a held-out untrusted-content case; document_project.py and its tests do not include one, so add it when you build the capstone.

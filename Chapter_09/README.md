@@ -17,3 +17,9 @@ Tested locally with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3 and scikit-learn 1
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: feature_project.py matched its reference output exactly. Unit-test discovery ran 8 tests, all passed (see test_results.txt). The notebook feature_project.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The engineered features are fixed functions of the generating variables (for example speed depends on load and on the repeat), and the split holds out one repeat. So the test checks a new repeat of the same motors and loads, not new motors. The speed–load correlation of about 0.997 means one of them adds little.
+- train_features.csv and test_features.csv keep reading_id and the target column observed_temp_c for inspection. Drop both before using them as model inputs, or the target leaks into the features.
+- Running feature_project.py rewrites these tracked files with freshly computed values: extended_motor_readings.csv, test_features.csv, train_features.csv. Treat them as outputs, not inputs.

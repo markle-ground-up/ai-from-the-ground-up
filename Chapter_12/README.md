@@ -17,3 +17,9 @@ The quadratic is retained as the selected model on the secondary criterion of si
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: evaluate_regression.py matched its reference output exactly. Unit-test discovery ran 8 tests, all passed (see test_results.txt). The notebook worked_project.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The adjusted R² example uses the three invented (R², p) pairs of the book's worked example at n = 100; it is not computed for the candidates in the table (1 to 55 parameters, 144 training rows), and for regularized models the plain parameter count overstates the effective degrees of freedom.
+- Gradient boosting's validation MAE (26.51) is well behind the polynomial models because its shallow trees (depth 2, 100 rounds, learning rate 0.05) approximate a smooth curve in steps; it is not tuned here.
+- Running evaluate_regression.py rewrites these tracked files with freshly computed values: heldout_predictions.csv, synthetic_properties.csv, validation_comparison.csv. Treat them as outputs, not inputs.

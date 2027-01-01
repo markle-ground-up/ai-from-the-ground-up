@@ -31,4 +31,8 @@ class Tests(unittest.TestCase):
     def test_inertia(self):
         r,*_=compare()
         self.assertTrue((np.diff(r.inertia)<=0).all())
+    ## @brief Test: malformed input is refused (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): lloyd_step(np.zeros((3,2)),np.zeros((2,3)))
+        with self.assertRaises(ValueError): lloyd_step(np.array([[np.nan,0.]]),np.zeros((1,2)))
 if __name__=="__main__":unittest.main()

@@ -34,3 +34,8 @@ Two independent monitoring jobs each include an artificial 0.10 s wait to repres
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: agent_project.py matched its reference output exactly; equipment_agents.py matched its reference output exactly; parallel_agents.py differed only in timing fields only, as expected. Unit-test discovery ran 17 tests, all passed (see test_results.txt). The notebook Chapter_34_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- In agent_project.py the approval check accepts any truthy value, so approved="yes" releases the action; it shows the baseline pattern, not a safe one. equipment_agents.py accepts only a real boolean, but the approval is still a caller-supplied value, not bound to a person, a report or a time (Chapter 43's hardened guard shows a bound approval).
+- The routing benchmark (learned 12/12 vs keyword 7/12) uses 12 requests written by the same author as the training phrases, with high word overlap; it is a demonstration, not a measure of routing accuracy.

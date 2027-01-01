@@ -31,3 +31,10 @@ report it once on test data (Chapter 41 does this).
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: classification_metrics.py matched its reference output exactly. Unit-test discovery ran 7 tests, all passed (see test_results.txt). The notebook chapter_17.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
 
 Earlier record, superseded by the paragraph above: This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. On 1 January 2027 the all-negative baseline and prevalence transfer were added, the reference output was regenerated, and test discovery now runs 6 tests; see the correction in validation_python_3.14.11.txt.
+
+## Reading the results (added 1 January 2027)
+
+- At threshold 0.5, precision and recall are both 14/20; their 95% Wilson intervals are about 0.48–0.86, so with 20 positives they are rough estimates.
+- In the classification report, "macro avg" is the unweighted mean over the two classes (0.81) and "weighted avg" weights by class size (0.88); for a single-label problem the micro average equals accuracy. The same averages apply to the 10-class matrices of Chapters 15 and 16.
+- Precision is not monotonic in the threshold here (0.362 at 0.3, 0.700 at 0.5, 0.667 at 0.7). The scores are ranking scores, not calibrated probabilities; check calibration (for example with a reliability plot or Brier score) before reading a score of 0.7 as a 70% chance.
+- Running classification_metrics.py rewrites these tracked files with freshly computed values: inspection_scores.csv, pr_points.csv, roc_points.csv, threshold_metrics.csv. Treat them as outputs, not inputs.

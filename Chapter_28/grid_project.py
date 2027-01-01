@@ -19,6 +19,8 @@ START=0;GOAL=15;WALLS={5,9};MOVES=[(-1,0),(0,1),(1,0),(0,-1)]
 #  @param a  Action index.
 #  @return Tuple (next state, reward, episode finished).
 def step(s,a):
+    if not 0<=s<16 or s in WALLS or not 0<=a<len(MOVES):  # input check added 1 January 2027
+        raise ValueError("state must be an open cell 0-15 and action 0-3")
     if s==GOAL:return s,0.,True
     r,c=divmod(s,4);dr,dc=MOVES[a];rr,cc=r+dr,c+dc
     n=rr*4+cc if 0<=rr<4 and 0<=cc<4 else s

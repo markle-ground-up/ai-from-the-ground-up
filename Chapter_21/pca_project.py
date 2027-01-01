@@ -27,6 +27,7 @@ def split():
 #  @param X  Data matrix.
 #  @return Tuple (mean, eigenvalues in descending order, eigenvectors as columns).
 def manual(X):
+    if len(X)<2: raise ValueError("at least two rows are needed to estimate a covariance")  # input check added 1 January 2027
     mean=X.mean(axis=0);Z=X-mean
     values,V=np.linalg.eigh(Z.T@Z/(len(Z)-1))
     return mean,values[::-1],V[:,::-1]

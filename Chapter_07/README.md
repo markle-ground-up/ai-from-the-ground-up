@@ -16,3 +16,9 @@ Tested with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, Matplotlib 3.10.8 and Sea
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: visualize_data.py matched its reference output exactly. Unit-test discovery ran 6 tests, all passed (see test_results.txt). The notebook visualize_data.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, Matplotlib, seaborn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- The correlations in the heatmap are largely by construction: the predicted temperature is an exact linear function of load (correlation 1.000), and the residual is the motor offset plus fixed noise, so it is uncorrelated with the prediction (−0.0000). Observed–load 0.989 and observed–residual 0.148 follow from the same formula. Read the plots as a demonstration of the plotting code, not as evidence about real motors.
+- Load takes only four values (25, 50, 75, 100 %), so scatter points stack in four columns and histograms of load have four bars. Jitter or error bars would show the spread better.
+- Running visualize_data.py rewrites these tracked files with freshly computed values: figures/bar.png, figures/boxplot.png, figures/correlation.png, figures/histogram.png, figures/means.png, figures/nonlinear.png, figures/residuals.png, figures/scatter.png. Treat them as outputs, not inputs.

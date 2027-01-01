@@ -32,3 +32,7 @@ The author uploaded the sketch to a Cytron Maker Pi RP2040 and ran it twice on 3
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: benchmark.py differed only in timing fields and machine metadata, as expected; benchmark_interleaved.py differed only in timing fields and machine metadata, as expected. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook benchmark.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, threadpoolctl; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
 
 Note (added 1 January 2027): benchmark_interleaved.py reads a CPU quota from cgroup v2 (`cpu.max`) or v1 (`cpu.cfs_quota_us`). Its physical-core count comes from /proc/cpuinfo and ignores CPU affinity and quotas, so on a container or restricted machine compare it with the 'Logical CPUs allowed' line.
+
+## Reading the results (added 1 January 2027)
+
+- MakerPi sketch: the multiply loops use the plain i-j-k order, which is not cache-friendly; float32 times are about 10 times the int32 times because the RP2040's Cortex-M0+ cores have no floating-point unit; the sketch waits for the Serial Monitor (`while(!Serial)`), so with no monitor open it appears to hang; and the printed header does not state the compiler optimisation level (the board log records Optimize: Small (-Os)).
