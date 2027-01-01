@@ -2,15 +2,11 @@ test_auc (test_project.TestMetrics.test_auc) ... ok
 test_baseline (test_project.TestMetrics.test_baseline) ... ok
 test_counts (test_project.TestMetrics.test_counts) ... ok
 test_formulas (test_project.TestMetrics.test_formulas) ... ok
-test_input_checks_2027 (test_project.TestMetrics.test_input_checks_2027) ... /home/claude/aibook/v314/lib/python3.14/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
-  warnings.warn(
-/home/claude/aibook/v314/lib/python3.14/site-packages/sklearn/metrics/_classification.py:620: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
-  warnings.warn(
-ok
+test_input_checks_2027 (test_project.TestMetrics.test_input_checks_2027) ... ok
 test_prevalence_transfer (test_project.TestMetrics.test_prevalence_transfer) ... ok
 test_threshold (test_project.TestMetrics.test_threshold) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.052s
+Ran 7 tests in 0.060s
 
 OK

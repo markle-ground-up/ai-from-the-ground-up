@@ -1,9 +1,10 @@
 test_comparison (test_knn.TestKNN.test_comparison) ... ok
 test_groups (test_knn.TestKNN.test_groups) ... ok
+test_main_writes_outputs (test_knn.TestKNN.test_main_writes_outputs) ... ok
 test_manual_vote (test_knn.TestKNN.test_manual_vote) ... ok
 test_scale_distance (test_knn.TestKNN.test_scale_distance) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.099s
+Ran 5 tests in 0.216s
 
 OK

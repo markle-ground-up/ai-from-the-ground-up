@@ -69,8 +69,9 @@ def compare(d):
 #  @details The nominal winner can lead by far less than split-to-split noise.
 #           This refits only the top two candidates: on the original split it
 #           reports the validation-MAE margin and the paired standard error of
-#           the per-row absolute-error difference, and across repeated 60/20/20
-#           splits (seeds 0-19) each model's mean/SD validation MAE and how
+#           the per-row absolute-error difference, and across 20 repeated
+#           training/validation splits of the development rows only (seeds 0-19;
+#           the reserved test rows are never used) each model's mean/SD validation MAE and how
 #           often the nominal winner actually has the lower validation MAE.
 #  @param d      Property DataFrame.
 #  @param table  Results table from compare(), sorted by validation MAE.

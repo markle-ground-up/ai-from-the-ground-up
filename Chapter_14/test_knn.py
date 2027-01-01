@@ -35,4 +35,16 @@ class TestKNN(unittest.TestCase):
         table,key,accuracy,p=compare(generate());self.assertEqual(len(table),10);self.assertEqual(len(p),60)
         self.assertEqual(key,(bool(table.iloc[0].scaled),int(table.iloc[0].k)))
         self.assertTrue(0<=accuracy<=1)
+    ## @brief Test: main() still writes its two output CSVs (added 1 January 2027 after a regression).
+    def test_main_writes_outputs(self):
+        import tempfile, io, contextlib, pathlib, knn_project
+        saved=knn_project.HERE
+        with tempfile.TemporaryDirectory() as tmp:
+            knn_project.HERE=pathlib.Path(tmp)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()): knn_project.main()
+            finally:
+                knn_project.HERE=saved
+            for name in ("validation_results.csv","test_predictions.csv","synthetic_components.csv"):
+                self.assertTrue((pathlib.Path(tmp)/name).exists(),name)
 if __name__=="__main__":unittest.main()

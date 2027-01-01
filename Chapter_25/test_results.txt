@@ -5,6 +5,6 @@ test_split (test_project.Tests.test_split) ... ok
 test_timed_train_repeats (test_project.Tests.test_timed_train_repeats) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.182s
+Ran 5 tests in 0.964s
 
 OK

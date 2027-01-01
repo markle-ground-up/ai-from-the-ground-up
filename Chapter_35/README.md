@@ -48,3 +48,5 @@ Run (any platform, standard library only):
     python iot_project.py
     python extension_project.py
     python -m unittest discover -v
+
+Note (added 1 January 2027): `#` in this simulation matches every topic, including ones that begin with `$` (such as `$SYS/...`). A real MQTT broker keeps `$` topics out of wildcard matches at the first level; that rule is left out here to keep the router small.

@@ -26,3 +26,6 @@ class Tests(unittest.TestCase):
     def test_input_checks_2027(self):
         with self.assertRaises(ValueError): latency([])
         with self.assertRaises(ValueError): traffic(2.5,True,20,16)
+        for bad in ((2.5,1,20,16),(float('inf'),1,20,16)):
+            with self.assertRaises(ValueError): traffic(*bad)
+        with self.assertRaises(ValueError): latency([float('nan')])

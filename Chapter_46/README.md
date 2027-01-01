@@ -28,7 +28,7 @@ Activation is optional when using the explicit interpreter path. For Jupyter, in
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: document_project.py matched its reference output exactly; extension_project.py matched its reference output exactly. Unit-test discovery ran 6 tests, all passed (see test_results.txt). The notebook Chapter_46_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
 
-The reference run and test results were regenerated after adding the held-out evaluation, using Python 3.12.3, and rerun on Python 3.14.11 with identical results; see validation_python_3.14.11.txt. Test discovery now finds 5 tests (4 in test_project.py, 1 in test_extension.py), all passing. This folder was previously run on the book target, Python 3.14.11 (29–30 December 2026), but that run predated the held-out evaluation; the revalidation on Python 3.14.11 on 1 January 2027 covers the current version.
+Earlier record, superseded by the paragraph above: The reference run and test results were regenerated after adding the held-out evaluation, using Python 3.12.3, and rerun on Python 3.14.11 with identical results; see validation_python_3.14.11.txt. Test discovery now finds 5 tests (4 in test_project.py, 1 in test_extension.py), all passing. This folder was previously run on the book target, Python 3.14.11 (29–30 December 2026), but that run predated the held-out evaluation; the revalidation on Python 3.14.11 on 1 January 2027 covers the current version.
 
 ## Investigate with code (Section 46.7)
 

@@ -31,6 +31,7 @@ can relabel a restricted document as public defeats the guard.
 import hashlib
 import hmac
 import json
+import math
 
 CATALOG = {
     "D1": {"classification": "public_demo", "text": "The lab opens at 9 am."},
@@ -65,7 +66,8 @@ class ApprovalAuthority:
                 "signature": self._sign(principal, action, source, answer, expires, nonce)}
     ## @brief Check a token's signature (constant-time comparison).
     def verify(self, token):
-        if not isinstance(token, dict) or not isinstance(token.get("signature"), str):
+        if not isinstance(token, dict) or not isinstance(token.get("signature"), str) \
+                or not token["signature"].isascii():
             return False
         try:
             expected = self._sign(token["principal"], token["action"], token["source"],
@@ -90,7 +92,7 @@ class Guard:
         # Fail closed on malformed input: the same uniform denial, never a crash
         # (added 1 January 2027). The audit log records safe text only.
         if not all(isinstance(x, str) for x in (principal, action, source, answer)) \
-                or isinstance(now, bool) or not isinstance(now, (int, float)):
+                or isinstance(now, bool) or not isinstance(now, (int, float)) or not math.isfinite(now):
             return self._deny(repr(principal)[:40], repr(action)[:40], repr(source)[:40],
                               "malformed_request")
         if PRINCIPALS.get(principal) != "reviewer":
@@ -109,7 +111,8 @@ class Guard:
         if (token["principal"], token["action"], token["source"], token["answer"]) != \
                 (principal, action, source, answer):
             return self._deny(principal, action, source, "approval_bound_to_other_request")
-        if isinstance(token["expires"], bool) or not isinstance(token["expires"], (int, float)):
+        if isinstance(token["expires"], bool) or not isinstance(token["expires"], (int, float)) \
+                or not math.isfinite(token["expires"]):
             return self._deny(principal, action, source, "invalid_approval_token")
         if now > token["expires"]:
             return self._deny(principal, action, source, "approval_expired")

@@ -16,7 +16,7 @@ Activation is optional when using the explicit interpreter path. For Jupyter, in
 
 ## Validation status (revalidated 1 January 2027)
 
-On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: guard_project.py matched its reference output exactly; extension_project.py matched its reference output exactly; guard_hardened.py matched its reference output exactly; extension_hardened.py matched its reference output exactly. Unit-test discovery ran 12 tests, all passed (see test_results.txt). The notebook Chapter_43_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: guard_project.py matched its reference output exactly; extension_project.py matched its reference output exactly; guard_hardened.py matched its reference output exactly; extension_hardened.py matched its reference output exactly. Unit-test discovery ran 13 tests, all passed (see test_results.txt). The notebook Chapter_43_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
 
 ## Investigate with code (Section 43.7)
 

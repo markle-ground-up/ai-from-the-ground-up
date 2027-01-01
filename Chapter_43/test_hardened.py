@@ -84,3 +84,13 @@ class Tests(unittest.TestCase):
         # The genuine token still works afterwards.
         self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, 105)["status"],
                          "released")
+    ## @brief Test: NaN time, an infinite expiry and a non-ASCII signature are denied (added 1 January 2027).
+    def test_nonfinite_and_nonascii_denied(self):
+        authority = ApprovalAuthority(); guard = Guard(authority)
+        answer = CATALOG["D1"]["text"]
+        token = authority.issue("reviewer-ana", "read_summary", "D1", answer, now=100)
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, float("nan")), {"status": "denied"})
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", dict(token, expires=float("inf")), answer, 105), {"status": "denied"})
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", dict(token, signature="é"), answer, 105), {"status": "denied"})
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, 105)["status"], "released")
+
