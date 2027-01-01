@@ -26,3 +26,5 @@ class Tests(unittest.TestCase):
             warnings.simplefilter('always'); self.assertEqual(tokenize('café'),['caf'])
         self.assertTrue(any('ASCII' in str(x.message) for x in w))
         with self.assertRaises(ValueError): contexts(['a b'],vocab(['a b']),window=0)
+        with warnings.catch_warnings():
+            warnings.simplefilter('error'); self.assertEqual(tokenize('a — b'),['a','—','b'])  # kept punctuation: no warning

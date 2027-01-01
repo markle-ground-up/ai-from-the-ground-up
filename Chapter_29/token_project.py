@@ -20,8 +20,8 @@ CORPUS=["motor draws current","motor produces torque","pump draws current","pump
 #  @param text  Input text.
 #  @return List of tokens.
 def tokenize(text):
-    if any(ord(ch)>127 for ch in text):  # added 1 January 2027: this tokenizer is ASCII-only
-        warnings.warn("non-ASCII characters are dropped by this ASCII-only tokenizer",stacklevel=2)
+    if any(ord(ch)>127 and ch.isalnum() for ch in text):  # added 1 January 2027: non-ASCII letters and digits are dropped
+        warnings.warn("non-ASCII letters and digits are dropped by this ASCII-only tokenizer",stacklevel=2)
     return re.findall(r"[a-z]+|[0-9]+|[^\w\s]",text.lower())
 ## @brief Build a vocabulary with an unknown-word token.
 #  @param sentences  Training sentences.

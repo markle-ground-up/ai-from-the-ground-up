@@ -93,4 +93,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", dict(token, expires=float("inf")), answer, 105), {"status": "denied"})
         self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", dict(token, signature="é"), answer, 105), {"status": "denied"})
         self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, 105)["status"], "released")
+    ## @brief Test: huge integer times do not crash the fail-closed path (added 1 January 2027).
+    def test_huge_int_time(self):
+        authority = ApprovalAuthority(); guard = Guard(authority)
+        answer = CATALOG["D1"]["text"]
+        token = authority.issue("reviewer-ana", "read_summary", "D1", answer, now=100)
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", token, answer, 10**400), {"status": "denied"})
+        big = authority.issue("reviewer-ana", "read_summary", "D1", answer, now=10**400)
+        self.assertEqual(guard.review("reviewer-ana", "read_summary", "D1", big, answer, 10**400)["status"], "released")
 

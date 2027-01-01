@@ -6,6 +6,6 @@ test_latency (test_project.Tests.test_latency) ... ok
 test_traffic (test_project.Tests.test_traffic) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.001s
+Ran 6 tests in 0.000s
 
 OK
