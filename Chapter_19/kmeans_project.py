@@ -31,6 +31,10 @@ def data():
 #  @param centers  Current centers.
 #  @return Tuple (labels, new centers).
 def lloyd_step(X,centers):
+    X,centers=np.asarray(X,dtype=float),np.asarray(centers,dtype=float)
+    if X.ndim!=2 or centers.ndim!=2 or X.shape[1]!=centers.shape[1] or len(centers)==0 \
+            or not (np.isfinite(X).all() and np.isfinite(centers).all()):  # input check added 1 January 2027
+        raise ValueError("finite 2-D X and centers with the same number of columns required")
     d=((X[:,None,:]-centers[None,:,:])**2).sum(axis=2)
     labels=d.argmin(axis=1)
     new=np.array([X[labels==j].mean(axis=0) if np.any(labels==j) else old

@@ -36,3 +36,8 @@ showing why positions matter. Reference output:
     python -m unittest discover -v
 
 Note (added 1 January 2027): `attention()` is printed in the book, so it is left as printed; it does not check that the query and key widths match, so a mismatch surfaces as NumPy's own matrix-size error.
+
+## Reading the results (added 1 January 2027)
+
+- The feed-forward block is hand-set so that it returns relu(x) exactly (the 4 → 8 → 4 layers duplicate and then average the inputs); it shows the shapes, not learned mixing.
+- With a causal mask the attention weights are asymmetric whatever the query and key weights are, because later positions are hidden; the unmasked weights show the effect of different query and key matrices.

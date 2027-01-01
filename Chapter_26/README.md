@@ -18,3 +18,7 @@ On the same split as Chapter 25, this CNN gets 348/360 validation and 345/360 te
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: cnn_project.py matched its reference output exactly. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook chapter_26.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Running cnn_project.py rewrites these tracked files with freshly computed values: trained_weights.npz. Treat them as outputs, not inputs.

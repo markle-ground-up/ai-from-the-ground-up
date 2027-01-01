@@ -24,3 +24,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(route[-1],GOAL);self.assertEqual(len(route)-1,6)
         self.assertFalse(set(route)&WALLS);self.assertAlmostEqual(reward,.8)
         self.assertGreater(r[-100:].mean(),r[:100].mean())
+    ## @brief Test: malformed input is refused (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for s,a in ((next(iter(WALLS)),0),(0,-1),(0,4),(16,0)):
+            with self.assertRaises(ValueError): step(s,a)

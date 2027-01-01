@@ -41,3 +41,8 @@ The extension sweep now runs from -6 to +6 so the review band's failure
 under larger shift is visible: coverage rises again while decided
 accuracy falls, because wrong readings leave the band (confident
 errors). Reference extension output regenerated.
+
+## Reading the results (added 1 January 2027)
+
+- ModelGate trusts the principal and role strings it is given, so a caller who changes names gets new query budgets, and the limit never resets. The checksum is computed on the same artifact that main() then checks, so it shows the mechanism, not provenance from a trusted source; a denied query returns None with no log entry.
+- There is no poisoning, backdoor, model-extraction or membership-inference exercise; those attacks are described in the book only.

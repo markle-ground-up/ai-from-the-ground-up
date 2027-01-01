@@ -31,3 +31,8 @@ habit. See Chapters 17 and 41 for the same base-rate arithmetic.
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: anomaly_project.py matched its reference output exactly. Unit-test discovery ran 6 tests, all passed (see test_results.txt). The notebook chapter_22.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
 
 Earlier record, superseded by the paragraph above: This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. On 1 January 2027 average precision and the prevalence transfer were added, the reference output and anomaly_comparison.csv were regenerated, and test discovery now runs 6 tests; see the correction in validation_python_3.14.11.txt.
+
+## Reading the results (added 1 January 2027)
+
+- The thresholds come from 100 calibration points, so the 95th percentile rests on about five points in the tail. The rates are small-sample estimates: isolation-forest false-positive rate 6/180 (95% Wilson interval about 0.015–0.071), its recall 20/20 (about 0.84–1.00), and max-|z| recall 16/20 (about 0.58–0.92). The test anomalies are one easy type (a shifted sensor_b).
+- Running anomaly_project.py rewrites these tracked files with freshly computed values: anomaly_comparison.csv, normal_calibration.csv, normal_training.csv, synthetic_test.csv. Treat them as outputs, not inputs.

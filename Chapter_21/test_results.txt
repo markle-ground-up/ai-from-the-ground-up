@@ -1,8 +1,9 @@
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_manual (test_project.Tests.test_manual) ... ok
 test_reconstruction (test_project.Tests.test_reconstruction) ... ok
 test_split (test_project.Tests.test_split) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.076s
+Ran 4 tests in 0.073s
 
 OK

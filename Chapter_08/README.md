@@ -17,3 +17,10 @@ The threshold for unusual temperatures is a teaching rule, not a real equipment 
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: clean_data.py matched its reference output exactly. Unit-test discovery ran 7 tests, all passed (see test_results.txt). The notebook clean_data.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Every injected problem is in motor A's rows, so the cleaned (complete-case) data keep only 8 of motor A's 16 readings but all 16 of B and C. Dropping rows changes which motors the results describe; report this kind of selection effect.
+- Only one value is imputed, so the imputation lesson rests on a single row: imputing the median load (75.0) gives a prediction of 50.0 and moves the MAE from 1.375 to 1.646. Real missing data need a view on why values are missing (completely at random, at random, or not at random), an indicator column, and a sensitivity check.
+- `main()` rewrites the output CSVs listed below, and generate_dirty_data.py rewrites dirty_motor_readings.csv. "Without modifying original data" means the pristine Chapter 6 CSV is untouched; run the generator in a copy of the folder.
+- Running clean_data.py rewrites these tracked files with freshly computed values: audit.csv, complete_cases.csv, imputed_cases.csv, quarantine.csv. Treat them as outputs, not inputs.

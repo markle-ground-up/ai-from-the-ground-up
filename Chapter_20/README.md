@@ -12,3 +12,8 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Reading the comparison (added 1 January 2027)
 
 In reference_run.txt the highest silhouette (K-means, 0.4835) belongs to a clustering that does not recover the simulated groups (ARI 0.2343), while single linkage and DBSCAN at ε = 0.15 and 0.30 recover them exactly (ARI 1.0) with a lower silhouette. This is the lesson of Section 20.6, not an error: silhouette rewards compact, well-separated groups, so on non-convex shapes such as these moons it can rank the wrong partition first. Check an internal score against known structure whenever you have it. Complete linkage (silhouette 0.4833, ARI 0.2750) shows the same trap as K-means. The silhouette column is also not comparable across every row: for DBSCAN ε = 0.10 it is computed only on the 294 non-noise points, while the other rows use all 300.
+
+## Reading the results (added 1 January 2027)
+
+- The ε sweep {0.10, 0.15, 0.30} shows fragmentation at 0.10 (8 clusters) but never reaches the merging failure at large ε, where the two moons become one cluster; min_samples is fixed at 5. A k-distance plot is the usual way to choose ε. The hierarchical methods are given the true number of clusters (2); in practice you would read it from a dendrogram or a distance cut.
+- Running density_project.py rewrites these tracked files with freshly computed values: comparison.csv, synthetic_moons.csv. Treat them as outputs, not inputs.
