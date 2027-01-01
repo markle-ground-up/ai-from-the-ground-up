@@ -1,7 +1,9 @@
+test_interval_contains_estimate (test_extension.T.test_interval_contains_estimate) ... ok
+test_larger_sample_narrower (test_extension.T.test_larger_sample_narrower) ... ok
 test_data (test_project.Tests.test_data) ... ok
 test_pipeline (test_project.Tests.test_pipeline) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.026s
+Ran 4 tests in 0.255s
 
 OK

@@ -17,7 +17,7 @@ import csv
 #  @param path  Output CSV path.
 def generate(path):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")  # LF on every platform (1 January 2027)
         w.writerow(["reading_id", "motor_id", "load_percent", "observed_temp_c"])
         i = 0
         for motor, offset in [("A", -1), ("B", 0), ("C", 2)]:

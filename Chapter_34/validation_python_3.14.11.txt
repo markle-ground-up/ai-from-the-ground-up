@@ -10,3 +10,5 @@ Notebook Chapter_34_Experiment.ipynb: executed top to bottom, no errors
 Program output: agent_project.py matches baseline_run.txt; equipment_agents.py matches reference_run.txt; parallel_agents.py timings differ slightly, as expected.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Round 3 revalidation, 1 January 2027: On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: agent_project.py matched its reference output exactly; equipment_agents.py matched its reference output exactly; parallel_agents.py differed only in timing fields only, as expected. Unit-test discovery ran 17 tests, all passed (see test_results.txt). The notebook Chapter_34_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. The package list near the top of this file describes the whole test environment, not what this chapter needs. This note supersedes any earlier test count or 'not yet rerun' statement above.

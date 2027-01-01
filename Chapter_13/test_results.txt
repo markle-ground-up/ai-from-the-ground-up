@@ -5,6 +5,6 @@ test_split (test_logistic.TestLogistic.test_split) ... ok
 test_stability (test_logistic.TestLogistic.test_stability) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.220s
+Ran 5 tests in 0.024s
 
 OK

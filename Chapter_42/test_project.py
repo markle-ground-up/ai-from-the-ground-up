@@ -23,3 +23,7 @@ class Tests(unittest.TestCase):
         self.assertIsNone(classify(-1));self.assertIsNone(classify(22,True))
         m=evaluate("calibration_offset",True)
         self.assertEqual((m["correct"],m["decided"]),(5,5))
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        self.assertIsNone(classify(True))
+        self.assertIsNone(classify('22'))

@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below; confirm your intended platform before publication.
+Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -15,9 +15,9 @@ py -3.14 -m venv .venv
 
 Activation is optional when using the explicit interpreter path. For Jupyter, install ipykernel into your environment and select the correct kernel before opening the companion notebook. Compare the output with reference_run.txt.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: security_project.py matched its reference output exactly; extension_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook Chapter_48_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
 
 ## Investigate with code (Section 48.5)
 
@@ -25,3 +25,5 @@ This folder was run on the book target, Python 3.14.11, with the pinned packages
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+Note (added 1 January 2027): `request()` is printed in the book, so it is left as printed. It trusts the caller's role string (no authentication or audit log), matches roles and actions exactly and case-sensitively, and raises `TypeError` for an unhashable role such as a list. extension_project.py now tests this real `request()` rather than a copy of the policy, so changing the policy changes the extension's result.

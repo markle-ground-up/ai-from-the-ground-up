@@ -7,6 +7,6 @@ test_matrix (test_math_foundations.TestMath.test_matrix) ... ok
 test_zscore (test_math_foundations.TestMath.test_zscore) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.002s
+Ran 7 tests in 0.001s
 
 OK

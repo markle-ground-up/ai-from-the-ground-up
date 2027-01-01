@@ -21,4 +21,8 @@ class T(unittest.TestCase):
     def test_floor(self):
         rng = random.Random(1)
         self.assertTrue(all(remote_latency(rng) >= 57 for _ in range(100)))
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ([],[1,float('nan')],[-1]):
+            with self.assertRaises(ValueError): summarize(bad,100)
 if __name__ == "__main__": unittest.main()

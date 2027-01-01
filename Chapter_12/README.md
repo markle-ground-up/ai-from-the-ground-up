@@ -1,6 +1,6 @@
 # Chapter 12 companion
 
-**Target configuration:** standard CPython 3.14.11. The programs, tests and notebooks in this folder were validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
+**Target configuration:** standard CPython 3.14.11. This folder was validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
 
 Synthetic teaching data only. Python 3.12.16 with NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 tested locally.
 
@@ -14,6 +14,6 @@ The quadratic model is the nominal winner, but its validation MAE (15.3831) lead
 
 The quadratic is retained as the selected model on the secondary criterion of simplicity — degree 2 (9 polynomial terms) rather than degree 5 (55 terms) for the same validation performance — and is then refit on train+validation and evaluated once on the reserved test set, as before. When two models tie within noise, preferring the simpler, cheaper or more stable one, and saying so, is the defensible choice; crowning a winner by 0.006 MAE is not.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: evaluate_regression.py matched its reference output exactly. Unit-test discovery ran 8 tests, all passed (see test_results.txt). The notebook worked_project.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.

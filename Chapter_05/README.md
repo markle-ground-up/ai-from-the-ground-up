@@ -1,6 +1,6 @@
 # Chapter 5 companion: Mathematical Foundations for AI
 
-**Target configuration:** standard CPython 3.14.11. The programs, tests and notebooks in this folder were validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
+**Target configuration:** standard CPython 3.14.11. This folder was validated on Linux; see the dated validation record below. Original results and test logs refer to the historical configuration stated below. If requirements_reference_3.12.txt is present, it preserves the original pins; requirements.txt is the target configuration. See the collection README for setup and verification.
 
 No third-party Python packages are needed. The examples use synthetic teaching observations, not real equipment readings.
 
@@ -12,6 +12,10 @@ No third-party Python packages are needed. The examples use synthetic teaching o
 
 The three-row teaching dataset is represented directly in the Python file and is intentionally different from Chapter 4's larger CSV. The z-score simulator uses a separate illustrative reference mean and standard deviation.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: math_foundations.py matched its reference output exactly. Unit-test discovery ran 7 tests, all passed (see test_results.txt). The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
+
+## Known limits of the printed functions (added 1 January 2027)
+
+`dot`, `zscore` and `loss_and_gradient` are printed in the book, so they are left as printed. `loss_and_gradient([])` raises `StatisticsError` rather than `ValueError`, a NaN standard deviation passes the `zscore` guard, and an empty `dot` returns 0. The program reports population variance and covariance (dividing by n); the sample versions divide by n - 1, which is pandas' default. Adding the checks and the sample versions is a good exercise. This chapter has no requirements.txt and no notebook; it uses only the Python standard library.

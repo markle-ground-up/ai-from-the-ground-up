@@ -60,6 +60,9 @@ Skip the installation line when no requirements file exists or when it specifies
 MANIFEST.sha256 lists a SHA-256 checksum for every file tracked in this repository except itself,
 so it verifies a fresh git clone (or an archive of one): run `sha256sum -c MANIFEST.sha256` from the
 repository root before running any chapter program, since several programs rewrite their output files
-in place. It does not cover untracked or ignored files (for example platform-check reports). Line
+in place (often CSV files that look like inputs; see each chapter's README). After a run, `git status` shows
+which tracked files changed and `git restore <file>` puts a file back; on Windows, programs that write CSVs
+with pandas or the csv module use Windows line endings, so those files differ from the LF copies even when the
+values are identical (note added 1 January 2027). It does not cover untracked or ignored files (for example platform-check reports). Line
 endings are normalized to LF by .gitattributes, and the checksums are of the LF form. Original
 reference outputs and test logs are retained.

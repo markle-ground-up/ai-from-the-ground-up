@@ -23,7 +23,10 @@ HERE=Path(__file__).resolve().parent
 #  @param counts  Number of examples in each class.
 #  @return Gini impurity.
 def gini(counts):
-    p=np.asarray(counts,dtype=float)/sum(counts)
+    c=np.asarray(counts,dtype=float)
+    if c.ndim!=1 or c.size==0 or (c<0).any() or not np.isfinite(c).all() or c.sum()==0:  # input check added 1 January 2027
+        raise ValueError("gini needs non-negative finite counts with a positive total")
+    p=c/c.sum()
     return 1-np.dot(p,p)
 ## @brief Load the digits dataset and split its indices 60/20/20 with stratification.
 #  @return Tuple (dataset, train indices, validation indices, test indices).
@@ -77,11 +80,17 @@ def main():
     d,tr,val,test=split();print(d.data.shape,d.images.shape,"Split",len(tr),len(val),len(test))
     results,winner,acc,cm,p=compare();print(results.to_string(index=False,float_format=lambda v:f"{v:.4f}"))
     top,second=results.iloc[0],results.iloc[1]
-    print(f"Margin: {top.model} leads {second.model} by {int(top.val_correct-second.val_correct)} "
+    gap=int(top.val_correct-second.val_correct);checks=forest_seed_check()
+    noise=max(np.std(c,ddof=1) for c in checks.values())
+    # The verdict is computed from the results (1 January 2027), not written in advance.
+    verdict=(f"within the seed-to-seed spread of the forests (SD up to {noise:.1f} images), so this is "
+             f"noise, not a meaningful win; on an exact tie the stated preference order would choose "
+             f"{min((top.model,second.model),key=PREFERENCE.index)}"
+             if gap<=2*noise else "larger than twice the seed-to-seed spread of the forests")
+    print(f"Margin: {top.model} leads {second.model} by {gap} "
           f"validation image(s) ({int(top.val_correct)}/{len(val)} vs {int(second.val_correct)}/{len(val)}) "
-          f"-- forest size has plateaued; this is seed/split noise, not a meaningful win. "
-          f"On a tie the cheaper forest would be preferred.")
-    for n,counts in forest_seed_check().items():
+          f"-- {verdict}.")
+    for n,counts in checks.items():
         print(f"forest {n} trees, validation correct across seeds 0-2: {counts} "
               f"(mean {np.mean(counts):.1f}, SD {np.std(counts,ddof=1):.1f})")
     print("Winner:",winner,"test accuracy",acc,f"({int(round(acc*len(test)))}/{len(test)})");print(cm)

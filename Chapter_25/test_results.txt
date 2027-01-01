@@ -1,11 +1,10 @@
-test_missing_backend_skipped (test_project.Tests.test_missing_backend_skipped) ... torch not available in this environment (torch); skipped, no timing recorded. Install it in its own environment to measure it.
-tensorflow not available in this environment (tensorflow); skipped, no timing recorded. Install it in its own environment to measure it.
-ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
+test_missing_backend_skipped (test_project.Tests.test_missing_backend_skipped) ... ok
 test_numpy (test_project.Tests.test_numpy) ... ok
 test_split (test_project.Tests.test_split) ... ok
 test_timed_train_repeats (test_project.Tests.test_timed_train_repeats) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.943s
+Ran 5 tests in 1.182s
 
 OK

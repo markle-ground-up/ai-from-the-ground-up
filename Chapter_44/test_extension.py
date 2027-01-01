@@ -19,4 +19,9 @@ class T(unittest.TestCase):
     ## @brief Test: tests slack.
     def test_tests_slack(self):
         f, _ = schedule(TASKS); self.assertEqual(f["Tests"], 5)
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): schedule({'a':(1,['b']),'b':(1,['a'])})
+        with self.assertRaises(ValueError): schedule({'a':(1,['missing'])})
+        with self.assertRaises(ValueError): schedule({'a':(-1,[])})
 if __name__ == "__main__": unittest.main()

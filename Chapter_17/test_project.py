@@ -46,4 +46,9 @@ class TestMetrics(unittest.TestCase):
         self.assertAlmostEqual(precision_at_prevalence(.70,.925,.001),.0007/.075625)
         with self.assertRaises(ValueError):
             precision_at_prevalence(.70,.925,1.1)
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ([],[0,2,2]):
+            with self.assertRaises(ValueError): all_negative_accuracy(bad)
+        self.assertEqual(measure([1,1],[0.9,0.8])['specificity'],0.0)
 if __name__=="__main__":unittest.main()

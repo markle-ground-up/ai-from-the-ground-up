@@ -3,6 +3,6 @@
   Linear SVM        1.000000             0.991667                 357
  RBF SVM C=1        0.996286             0.988889                 356
 RBF SVM C=10        1.000000             0.991667                 357
-Tie: Linear SVM and RBF SVM C=10 each get 357/360 validation images correct; the top three span one image, so validation cannot distinguish them. Selected Linear SVM on the secondary criterion of simplicity (linear boundary before RBF kernel), not because it scored higher.
+Tie: Linear SVM and RBF SVM C=10 each get 357/360 validation images correct; the top three span 1 image, so validation cannot distinguish them. Selected Linear SVM because it comes first in the stated preference order (Gaussian NB, Linear SVM, RBF SVM C=1, RBF SVM C=10), not because it scored higher.
 Test accuracy: 0.975 (351/360)
 Test macro F1: 0.9748031409041428

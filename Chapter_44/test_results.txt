@@ -1,7 +1,11 @@
+test_input_checks_2027 (test_extension.T.test_input_checks_2027) ... ok
+test_tests_slack (test_extension.T.test_tests_slack) ... ok
+test_total (test_extension.T.test_total) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_invalid (test_project.Tests.test_invalid) ... ok
 test_pending (test_project.Tests.test_pending) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 6 tests in 0.000s
 
 OK

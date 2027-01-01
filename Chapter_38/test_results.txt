@@ -1,7 +1,10 @@
+test_identical_is_zero (test_extension.T.test_identical_is_zero) ... ok
+test_proportions_sum (test_extension.T.test_proportions_sum) ... ok
+test_shift_detected (test_extension.T.test_shift_detected) ... ok
 test_inputs (test_project.Tests.test_inputs) ... ok
 test_predictions (test_project.Tests.test_predictions) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 5 tests in 0.001s
 
 OK

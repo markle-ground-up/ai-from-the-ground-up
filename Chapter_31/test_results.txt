@@ -1,8 +1,9 @@
 test_distribution (test_project.Tests.test_distribution) ... ok
 test_held_out (test_project.Tests.test_held_out) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_loss (test_project.Tests.test_loss) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.001s
+Ran 4 tests in 0.001s
 
 OK

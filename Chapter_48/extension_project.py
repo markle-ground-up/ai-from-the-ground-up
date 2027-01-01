@@ -11,10 +11,14 @@
 
 """Chapter 48 extension: test every role-action combination of a small fictional policy, not just a few."""
 from itertools import product
-POLICY = {"viewer": {"summary"}, "maintainer": {"summary", "diagnostic"}}
+# Corrected 1 January 2027: test the real policy in security_project.py, not a copy,
+# so a change to that policy shows up here as mismatches.
+from security_project import POLICY, request
 ROLES = ["viewer", "maintainer", "unknown"]
 ACTIONS = ["summary", "diagnostic", "delete_record"]
 EXPECTED_ALLOWED = {("viewer", "summary"), ("maintainer", "summary"), ("maintainer", "diagnostic")}
+# The five authored cases of Section 48.3, placed in this 3 x 3 grid; the book's fifth case,
+# maintainer/unknown action, is represented by maintainer/delete_record (an action outside the policy).
 AUTHORED = {("viewer", "summary"), ("viewer", "diagnostic"), ("maintainer", "diagnostic"),
             ("unknown", "summary"), ("maintainer", "delete_record")}
 
@@ -23,7 +27,7 @@ AUTHORED = {("viewer", "summary"), ("viewer", "diagnostic"), ("maintainer", "dia
 #  @param action  Action.
 #  @return True if allowed.
 def allowed(role, action):
-    return action in POLICY.get(role, set())
+    return request(role, action) is not None
 
 if __name__ == "__main__":
     combos = list(product(ROLES, ACTIONS))

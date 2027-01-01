@@ -27,3 +27,7 @@ class Tests(unittest.TestCase):
         self.assertIn((I["reads"],I["<unk>"]),list(pairs(HELD_OUT)))
         self.assertLess(nll(HELD_OUT,p),nll(HELD_OUT,u))   # bigram still beats unigram
         self.assertLess(nll(TEST,p),nll(HELD_OUT,p))       # familiar text scores better than unseen text
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in (0,-0.1):
+            with self.assertRaises(ValueError): fit(TRAIN,alpha=bad)

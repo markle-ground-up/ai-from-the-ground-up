@@ -18,4 +18,14 @@ class T(unittest.TestCase):
     def test_exhaustive(self):
         for r, a in product(ROLES, ACTIONS):
             self.assertEqual(allowed(r, a), (r, a) in EXPECTED_ALLOWED, (r, a))
+    ## @brief Test: a change to the real policy is detected (added 1 January 2027).
+    def test_uses_real_policy(self):
+        import security_project
+        saved = {k: set(v) for k, v in security_project.POLICY.items()}
+        try:
+            security_project.POLICY["viewer"].add("delete_record")
+            self.assertTrue(allowed("viewer", "delete_record"))
+            self.assertNotEqual(allowed("viewer", "delete_record"), ("viewer", "delete_record") in EXPECTED_ALLOWED)
+        finally:
+            security_project.POLICY.clear(); security_project.POLICY.update(saved)
 if __name__ == "__main__": unittest.main()

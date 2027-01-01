@@ -21,13 +21,19 @@ def sigmoid(z):return np.exp(-np.logaddexp(0,-np.asarray(z)))
 #  @param z  Array of scores.
 #  @return Probabilities that sum to 1.
 def softmax(z):
-    z=np.asarray(z);e=np.exp(z-z.max(axis=-1,keepdims=True));return e/e.sum(axis=-1,keepdims=True)
+    z=np.asarray(z,dtype=float)
+    if z.size==0 or not np.isfinite(z).all():  # input check added 1 January 2027
+        raise ValueError("softmax needs a non-empty array of finite scores")
+    e=np.exp(z-z.max(axis=-1,keepdims=True));return e/e.sum(axis=-1,keepdims=True)
 ## @brief Train a perceptron on the four two-input logic cases.
 #  @param y       Target outputs for inputs 00, 01, 10 and 11.
 #  @param epochs  Number of passes.
 #  @param eta     Learning rate.
 #  @return Tuple (weights, bias, errors per epoch).
 def perceptron(y,epochs=20,eta=1.):
+    if len(y)!=len(X) or any(t not in (0,1) for t in y):  # input check added 1 January 2027
+        raise ValueError(f"need {len(X)} labels, each 0 or 1")
+    if epochs<0 or not eta>0: raise ValueError("epochs must be >= 0 and eta > 0")
     w=np.zeros(2);b=0.;history=[]
     for _ in range(epochs):
         errors=0

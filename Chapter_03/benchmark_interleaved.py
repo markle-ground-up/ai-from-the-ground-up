@@ -83,6 +83,16 @@ def cpu_quota():
                 return int(quota) / int(period)
         except (OSError, ValueError):
             pass
+    # cgroup v1 fallback (added 1 January 2027).
+    try:
+        with open("/sys/fs/cgroup/cpu/cpu.cfs_quota_us", encoding="utf-8") as f:
+            quota = int(f.read())
+        with open("/sys/fs/cgroup/cpu/cpu.cfs_period_us", encoding="utf-8") as f:
+            period = int(f.read())
+        if quota > 0 and period > 0:
+            return quota / period
+    except (OSError, ValueError):
+        pass
     return None
 
 ## @brief Approximate floating-point rate of an n-by-n product.
@@ -169,6 +179,12 @@ def main(argv=None):
     # parse_known_args so the same code cell runs inside a notebook,
     # whose kernel passes its own arguments.
     args, _ = parser.parse_known_args(argv)
+    # Checks added 1 January 2027: the first setting is the 1-thread baseline and
+    # each setting must be distinct, or results would silently overwrite each other.
+    if args.threads[0] != 1 or len(set(args.threads)) != len(args.threads) or min(args.threads) < 1:
+        parser.error("--threads must start with 1 and list distinct positive values")
+    if args.repeats < 1 or min(args.sizes) < 1:
+        parser.error("--repeats and --sizes must be positive")
 
     allowed = (len(os.sched_getaffinity(0))
                if hasattr(os, "sched_getaffinity") else os.cpu_count())

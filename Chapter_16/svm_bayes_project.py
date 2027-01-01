@@ -74,14 +74,17 @@ def compare():
 def main():
     results,best,p=compare()
     print(results.to_string(index=False))
-    _,tied=choose_best(results);top=int(results.validation_correct.max())
+    _,tied=choose_best(results);top=int(results.validation_correct.max());n_val=len(split()[3])
+    # Computed from the results (1 January 2027) rather than written in advance.
+    top3=sorted(results.validation_correct,reverse=True)[:3];span=int(top3[0]-top3[-1])
     if len(tied)>1:
-        print(f"Tie: {' and '.join(tied)} each get {top}/360 validation images correct; "
-              f"the top three span one image, so validation cannot distinguish them. "
-              f"Selected {best} on the secondary criterion of simplicity "
-              f"(linear boundary before RBF kernel), not because it scored higher.")
+        print(f"Tie: {' and '.join(tied)} each get {top}/{n_val} validation images correct; "
+              f"the top three span {span} image{'s' if span!=1 else ''}, so validation cannot distinguish them. "
+              f"Selected {best} because it comes first in the stated preference order "
+              f"({', '.join(PREFERENCE)}), not because it scored higher.")
     else:
-        print(f"Selected {best} with {top}/360 validation images correct.")
+        print(f"Selected {best} with {top}/{n_val} validation images correct "
+              f"(the top three span {span} image{'s' if span!=1 else ''}).")
     print("Test accuracy:",accuracy_score(p.actual,p.predicted),
           f"({int((p.actual==p.predicted).sum())}/{len(p)})")
     print("Test macro F1:",f1_score(p.actual,p.predicted,average="macro"))

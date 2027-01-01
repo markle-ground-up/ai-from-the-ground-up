@@ -83,9 +83,11 @@ def margin_report(d,table):
         errors[name]=np.abs(val[TARGET].to_numpy()-m.predict(val[FEATURES]))
     diff=errors[first]-errors[second]
     repeated={first:[],second:[]}
+    # Resample only the training and validation rows: the reserved test rows never
+    # enter model comparison (corrected 1 January 2027).
+    dev=pd.concat([train,val])
     for seed in range(20):
-        dev,_=train_test_split(d,test_size=.2,random_state=seed)
-        tr,va=train_test_split(dev,test_size=.25,random_state=seed)
+        tr,va=train_test_split(dev,test_size=len(val)/len(dev),random_state=seed)
         for name in (first,second):
             m=candidates()[name].fit(tr[FEATURES],tr[TARGET])
             repeated[name].append(mean_absolute_error(va[TARGET],m.predict(va[FEATURES])))
@@ -95,7 +97,15 @@ def margin_report(d,table):
             "repeated_mean":{k:float(np.mean(v)) for k,v in repeated.items()},
             "repeated_sd":{k:float(np.std(v,ddof=1)) for k,v in repeated.items()},
             "first_wins":int(sum(a<b for a,b in zip(repeated[first],repeated[second]))),
-            "splits":20}
+            "splits":20,"terms":{name:n_terms(name,train) for name in (first,second)}}
+## @brief Count the fitted coefficients of a candidate (added 1 January 2027).
+#  @param name   Candidate name.
+#  @param train  Training rows.
+#  @return Number of coefficients (including any a lasso sets to zero), or None without coef_.
+def n_terms(name,train):
+    m=candidates()[name].fit(train[FEATURES],train[TARGET])
+    coef=getattr(m[-1] if hasattr(m,"steps") else m,"coef_",None)
+    return None if coef is None else int(np.size(coef))
 ## @brief Fit a line by gradient descent on the centered toy data.
 #  @param steps  Number of updates.
 #  @param eta    Learning rate.
@@ -114,13 +124,19 @@ def main():
     print(table[["model","train_mae","val_mae","val_rmse","val_r2"]].to_string(index=False,float_format=lambda x:f"{x:.4f}"))
     r=margin_report(d,table)
     print(f"Margin: {r['first']} leads {r['second']} by {r['margin']:.4f} validation MAE on "
-          f"{r['val_rows']} rows (paired SE {r['paired_se']:.4f}) -- a tie, not a clear win.")
+          f"{r['val_rows']} rows (paired SE {r['paired_se']:.4f}) -- "
+          + ("a tie, not a clear win." if r['margin']<2*r['paired_se'] else "larger than twice its standard error."))
     print(f"Repeated splits ({r['splits']} seeds): " + "; ".join(
         f"{name} MAE {r['repeated_mean'][name]:.4f} +/- {r['repeated_sd'][name]:.4f}"
         for name in (r['first'],r['second'])) +
         f"; {r['first']} is lower in {r['first_wins']}/{r['splits']} splits.")
-    print("Selected:",winner,"(nominal winner; also the simpler of the tied pair -- degree 2, "
-          "9 polynomial terms, versus degree 5, 55 terms) Test:",result)
+    t=r["terms"];tied=r['margin']<2*r['paired_se']
+    note="nominal winner"
+    if tied and None not in t.values():
+        simpler=min(t,key=t.get)
+        note+=(f"; also the simpler of the tied pair -- {t[r['first']]} versus {t[r['second']]} polynomial coefficients"
+               if simpler==r['first'] else f"; but {r['second']} is within noise and simpler ({t[r['second']]} versus {t[r['first']]} polynomial coefficients)")
+    print("Selected:",winner,f"({note}) Test:",result)
     for label, r2, p_count in [("A",.85,2),("B",.855,5),("C",.86,15)]:
         print(label, "adjusted R2:", round(adjusted_r2(r2,100,p_count),6))
     b,w,h=descent();print("Gradient descent:",b,w,"Initial/final MSE:",h[0],h[-1])

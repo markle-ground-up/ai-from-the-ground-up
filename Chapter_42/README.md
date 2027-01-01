@@ -14,9 +14,9 @@ py -3.14 -m venv .venv
 
 Activation is optional when using the explicit interpreter path. For Jupyter, install ipykernel into your environment and select the correct kernel before opening the companion notebook. Compare the output with reference_run.txt.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Validation status (revalidated 1 January 2027)
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: robustness_project.py matched its reference output exactly; extension_project.py matched its reference output exactly; adversarial_project.py matched its reference output exactly. Unit-test discovery ran 12 tests, all passed (see test_results.txt). The notebook Chapter_42_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. See validation_python_3.14.11.txt for the dated history.
 
 ## Investigate with code (Section 42.5)
 

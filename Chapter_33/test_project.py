@@ -19,3 +19,7 @@ class Tests(unittest.TestCase):
     ## @brief Test: abstain.
     def test_abstain(self):
         self.assertEqual(answer("Parking fee")[0],None);self.assertEqual(sum(answer(q)[0]==d for q,d in QUESTIONS),5)
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in (0,-1,True,1.5):
+            with self.assertRaises(ValueError): retrieve('pump',k=bad)

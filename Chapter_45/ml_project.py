@@ -67,4 +67,19 @@ def main():
     print("test macro F1",round(f1_score(y[te],pred,average="macro"),4))
     print("dummy macro F1",round(f1_score(y[te],base,average="macro"),4))
     print("confusion matrix",confusion_matrix(y[te],pred).tolist())
+    fold_note(s)
+## @brief Print fold-to-fold variation and the top-two margin (added 1 January 2027).
+#  The worksheet asks for fold variation; a mean alone can crown a near-tie.
+#  @param s  Fitted GridSearchCV.
+def fold_note(s):
+    r=s.cv_results_;order=np.argsort(-r["mean_test_score"])
+    print("fold variation (mean +/- SD over 4 folds):")
+    for i in range(len(r["params"])):
+        m=r["params"][i]
+        print(f"  {type(m['model']).__name__} {dict((k,v) for k,v in m.items() if k!='model')} "
+              f"{r['mean_test_score'][i]:.4f} +/- {r['std_test_score'][i]:.4f}")
+    a,b=order[0],order[1];margin=r["mean_test_score"][a]-r["mean_test_score"][b]
+    tied=margin<r["std_test_score"][a]/np.sqrt(4)
+    print(f"top-two margin {margin:.4f} against a standard error of {r['std_test_score'][a]/np.sqrt(4):.4f} -- "
+          + ("a near-tie: the selection is nominal." if tied else "larger than one standard error."))
 if __name__=="__main__":main()

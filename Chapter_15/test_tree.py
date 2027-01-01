@@ -33,4 +33,8 @@ class TestTree(unittest.TestCase):
         tied=pd.DataFrame({"model":["forest 100 trees","forest 50 trees"],"val_accuracy":[.975,.975]})
         self.assertEqual(choose_winner(tied),"forest 50 trees")
         self.assertEqual(choose_winner(tied.iloc[::-1]),"forest 50 trees")
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ([],[0,0],[2,-1],[1,float('nan')]):
+            with self.assertRaises(ValueError): gini(bad)
 if __name__=="__main__":unittest.main()

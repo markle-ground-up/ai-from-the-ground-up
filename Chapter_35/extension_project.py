@@ -40,7 +40,8 @@ def apparent_frequency(samples, rate_hz):
 def alias_frequency(freq_hz, rate_hz):
     return abs(freq_hz - rate_hz * round(freq_hz / rate_hz))
 
-if __name__ == "__main__":
+## @brief Print the aliasing demonstration (one entry point added 1 January 2027).
+def aliasing_demo():
     print("signal_hz rate_hz samples apparent_hz predicted_alias_hz")
     for rate in (10, 40):
         s = sample(9, rate)
@@ -50,7 +51,7 @@ if __name__ == "__main__":
 
 # --- MQTT-style QoS and retained-message simulation (fictional, in-process) ---
 # This models delivery *semantics* only; no broker or network is involved.
-from iot_project import topic_matches, validate_filter
+from iot_project import topic_matches, validate_filter, validate_topic
 
 ## @brief Simulate how many times one message is delivered at a QoS level.
 #  @param qos       0 (at most once), 1 (at least once) or 2 (exactly once).
@@ -61,7 +62,7 @@ from iot_project import topic_matches, validate_filter
 #  receiver must deduplicate (e.g. by sequence number). QoS 2 uses a
 #  two-step handshake so the retry does not deliver a second copy.
 def simulate_delivery(qos, ack_lost=False, dropped=False):
-    if qos not in (0, 1, 2):
+    if isinstance(qos, bool) or type(qos) is not int or qos not in (0, 1, 2):  # no True or 1.0 (1 January 2027)
         raise ValueError("qos must be 0, 1 or 2")
     if qos == 0:
         return 0 if dropped else 1
@@ -76,6 +77,7 @@ class RetainedStore:
         self.retained = {}
     ## @brief Store (or, with payload None, clear) a retained message.
     def retain(self, topic, payload):
+        validate_topic(topic)  # a retained message needs a concrete topic, not a filter (1 January 2027)
         if payload is None:
             self.retained.pop(topic, None)
         else:
@@ -99,4 +101,5 @@ def mqtt_demo():
     print("late subscriber lab/# receives:", len(store.for_new_subscriber("lab/#")), "retained messages")
 
 if __name__ == "__main__":
+    aliasing_demo()
     mqtt_demo()

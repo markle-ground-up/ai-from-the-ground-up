@@ -41,3 +41,7 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(precision_at_prevalence(0.75,0.5,0.01),0.0075/0.5025)
         with self.assertRaises(ValueError):
             precision_at_prevalence(0.75,0.5,1.1)
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        with self.assertRaises(ValueError): evaluate([],3.5)
+        with self.assertRaises(ValueError): evaluate([(1,2)],3.5)

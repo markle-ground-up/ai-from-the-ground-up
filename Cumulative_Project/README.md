@@ -21,3 +21,5 @@ Read that selection margin honestly. The same 24 validation rows do three jobs i
 
 ## Advanced project studies
 Run `python advanced_studies.py` and `python test_advanced_studies.py` in this folder. Six tests cover guidance evaluation, synthetic latency budgeting, input validation, local artifact parity, paired validation and acceptance evidence. Record-size minimization is an additional reported study, not a separate test. The fixture includes an intentional guidance miss. See STUDENT_PROJECT_LOG.md.
+
+Note (added 1 January 2027): each milestone folder is a complete snapshot of the code, but every milestone reads the shared ../readings.csv in this folder, so run milestones from inside the Cumulative_Project folder tree. make_readings.py regenerates only the review column of readings.csv from the stored features; the features themselves are the supplied synthetic data.

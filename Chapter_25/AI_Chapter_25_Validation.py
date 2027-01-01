@@ -346,5 +346,6 @@ def main():
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(f"\nReport saved: {args.output}")
     print(f"{len(report['runs'])} runs, {len(report['errors'])} errors. Share the report for interpretation.")
+    return 1 if report["errors"] else 0  # non-zero exit when any check failed (added 1 January 2027)
 if __name__=="__main__":
-    main()
+    sys.exit(main())

@@ -240,6 +240,9 @@ def train_tf(steps=300, lr=.25, threads=1, repeats=3, dataset=None):
 #  @param dataset  Optional tuple from data().
 #  @return Trained parameters, or None if the backend is unavailable.
 def run(which="numpy", threads=1, repeats=3, dataset=None):
+    for name, value in (("threads", threads), ("repeats", repeats)):  # checks added 1 January 2027
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            raise ValueError(f"{name} must be a positive integer")
     if dataset is None:
         dataset = data()
     X, y, tr, va, te = dataset

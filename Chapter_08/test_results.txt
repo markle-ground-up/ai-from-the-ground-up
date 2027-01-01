@@ -7,6 +7,6 @@ test_unique (test_clean_data.TestCleaning.test_unique) ... ok
 test_valid (test_clean_data.TestCleaning.test_valid) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.238s
+Ran 7 tests in 0.051s
 
 OK

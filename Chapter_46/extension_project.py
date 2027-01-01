@@ -21,6 +21,8 @@ QUESTIONS = {  # question: (ranked document IDs returned, relevant IDs)
 #  @param k         Cutoff.
 #  @return Tuple (precision at k, recall at k).
 def at_k(ranked, relevant, k):
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1 or not relevant:  # input check added 1 January 2027
+        raise ValueError("k must be a positive integer and relevant must be non-empty")
     hits = len(set(ranked[:k]) & relevant)
     return hits / k, hits / len(relevant)
 

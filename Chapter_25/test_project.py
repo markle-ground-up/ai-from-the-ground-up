@@ -37,3 +37,7 @@ class Tests(unittest.TestCase):
         for which,module in [("torch","torch"),("tensorflow","tensorflow")]:
             if importlib.util.find_spec(module) is None:
                 self.assertIsNone(run(which,dataset=data()))
+    ## @brief Test: malformed input is refused with ValueError (added 1 January 2027).
+    def test_input_checks_2027(self):
+        for bad in ({'threads':0},{'repeats':0},{'threads':True}):
+            with self.assertRaises(ValueError): run('numpy',dataset=data(),**bad)

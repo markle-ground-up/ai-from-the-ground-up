@@ -100,10 +100,13 @@ def main():
     print(r.sort_values("rank_test_score").to_string(index=False))
     m=margin_report(r)
     print(f"Margin: the nominal best leads {m['second_params']} by {m['margin']:.6f} CV macro F1, "
-          f"against fold SDs of {m['best_std']:.4f} and {m['second_std']:.4f} -- effectively tied. "
-          f"{len(m['tied_params'])} configurations lie within one standard error of the best "
-          f"(>= {m['one_se_threshold']:.4f}), including simpler linear-kernel models; "
-          f"a one-standard-error rule would prefer one of those on simplicity grounds.")
+          f"against fold SDs of {m['best_std']:.4f} and {m['second_std']:.4f} -- "
+          + ("effectively tied. " if m['margin']<min(m['best_std'],m['second_std']) else "a lead larger than the fold spread. ")
+          + f"{len(m['tied_params'])} configuration{'s lie' if len(m['tied_params'])!=1 else ' lies'} within one standard error of the best "
+          f"(>= {m['one_se_threshold']:.4f})"
+          # Computed from the results (1 January 2027) rather than written in advance.
+          + (", including simpler linear-kernel models; a one-standard-error rule would prefer one of those on simplicity grounds."
+             if any(p.get('model__kernel')=='linear' for p in m['tied_params']) else "."))
     print("Best (nominal):",b,"CV macro F1:",cv,"Test macro F1:",f,"Test accuracy:",a,
           f"({int(round(a*120))}/120)")
     print("Semi-supervised (known,pseudo-labels,baseline F1,self-training F1):",semi_supervised())

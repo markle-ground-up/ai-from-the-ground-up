@@ -67,6 +67,8 @@ def train(epochs=40,lr=.12,seed=26):
 #  @param n        Number of examples.
 #  @return Tuple (lower, upper) bounds for the accuracy.
 def wilson(correct,n):
+    if n<=0 or not 0<=correct<=n:  # input check added 1 January 2027
+        raise ValueError("need 0 <= correct <= n and n > 0")
     z=1.959964;p=correct/n;d=1+z*z/n
     centre=(p+z*z/(2*n))/d;half=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/d
     return float(centre-half),float(centre+half)

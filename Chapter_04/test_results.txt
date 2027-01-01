@@ -5,6 +5,6 @@ test_mean_absolute_error (test_temperature_predictor.PredictorTests.test_mean_ab
 test_zero_and_full_load (test_temperature_predictor.PredictorTests.test_zero_and_full_load) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.001s
+Ran 5 tests in 0.000s
 
 OK

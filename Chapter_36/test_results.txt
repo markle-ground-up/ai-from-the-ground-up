@@ -1,7 +1,11 @@
+test_floor (test_extension.T.test_floor) ... ok
+test_input_checks_2027 (test_extension.T.test_input_checks_2027) ... ok
+test_summary (test_extension.T.test_summary) ... ok
+test_input_checks_2027 (test_project.Tests.test_input_checks_2027) ... ok
 test_latency (test_project.Tests.test_latency) ... ok
 test_traffic (test_project.Tests.test_traffic) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 6 tests in 0.001s
 
 OK

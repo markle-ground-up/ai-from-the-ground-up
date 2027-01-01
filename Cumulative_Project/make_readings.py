@@ -22,5 +22,6 @@ for r in rows:
     noise = 0.35 * math.sqrt(-2 * math.log(1 - u)) * math.cos(2 * math.pi * v)
     r["review"] = str(int(float(r["vibration"]) + 0.06 * (float(r["temperature"]) - 45) + noise >= 3.0))
 with DATA.open("w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")  # LF on every platform (1 January 2027)
+    w.writeheader(); w.writerows(rows)
 print("labels written:", sum(int(r["review"]) for r in rows), "of", len(rows), "are review = 1")

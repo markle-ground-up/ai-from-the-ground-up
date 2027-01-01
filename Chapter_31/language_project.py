@@ -35,6 +35,8 @@ def pairs(sentences):
 #  @param alpha      Additive smoothing.
 #  @return Tuple (bigram matrix, unigram probabilities).
 def fit(sentences,alpha=0.5):
+    if not alpha>0:  # input check added 1 January 2027
+        raise ValueError("alpha must be positive; alpha=0 gives zero probabilities for unseen pairs")
     C=np.zeros((len(V),len(V)))
     for a,b in pairs(sentences): C[a,b]+=1
     P=C.copy();P[:,TARGET]+=alpha;P/=P.sum(1,keepdims=True)
