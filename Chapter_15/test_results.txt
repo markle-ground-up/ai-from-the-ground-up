@@ -4,6 +4,6 @@ test_gini (test_tree.TestTree.test_gini) ... ok
 test_tie_break (test_tree.TestTree.test_tie_break) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.623s
+Ran 4 tests in 0.560s
 
 OK

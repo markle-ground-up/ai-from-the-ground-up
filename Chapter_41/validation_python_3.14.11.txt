@@ -9,16 +9,4 @@ Program output: identical to reference_run.txt.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
 
-Correction and rerun (1 January 2027, audit issues #3 and #8):
-The 2-test count above was wrong for discovery and omitted the extension
-program; this chapter is standard-library only, so the package list above is
-not required to run it. Changes: candidate thresholds are now every distinct
-validation score (selected 3, validation cost 3, vs alert-all 4 and
-alert-none 12; previously 3.5/4.5/5.5 selected 3.5 at cost 6), trivial
-baselines are printed beside the selected policy, a prevalence transfer for
-the selected detector was added (precision about 0.011 at 1% prevalence), and
-rates() now rejects inputs outside [0, 1]. reference_run.txt was regenerated;
-reference_extension_run.txt is unchanged. Rerun on Python 3.12.3 (Linux):
-detection_project.py and extension_project.py exit code 0, outputs identical
-to the reference files; unit tests (python -m unittest discover -v): 7 run,
-all passed. See test_results.txt.
+Revalidation on the book target, 1 January 2027 (audit fixes, issues #1-#10): Python 3.14.11 (CPython, Linux x86_64), NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, threadpoolctl 3.6.0. Every program in the README exit code 0 and matched its reference file (check_platform.py, no unexpected differences); unit-test discovery ran 8 tests, all passed (test_results.txt regenerated). The notebook in this folder executed top to bottom without errors. detection_project.py: the first six lines are identical to the book's worked example 41.1 (selected threshold 3.5, validation cost 6); the further checks were added after them. This supersedes any earlier note in this file that says a rerun on Python 3.14.11 is still owed.

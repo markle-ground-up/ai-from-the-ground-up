@@ -5,8 +5,9 @@ test_baselines (test_project.Tests.test_baselines) ... ok
 test_metrics (test_project.Tests.test_metrics) ... ok
 test_prevalence_transfer (test_project.Tests.test_prevalence_transfer) ... ok
 test_selection (test_project.Tests.test_selection) ... ok
+test_wider_search (test_project.Tests.test_wider_search) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.002s
+Ran 8 tests in 0.001s
 
 OK

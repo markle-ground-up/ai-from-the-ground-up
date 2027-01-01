@@ -8,6 +8,6 @@ test_wildcard_delivery (test_project.Tests.test_wildcard_delivery) ... ok
 test_windows (test_project.Tests.test_windows) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.005s
+Ran 8 tests in 0.001s
 
 OK

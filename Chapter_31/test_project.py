@@ -19,11 +19,11 @@ class Tests(unittest.TestCase):
     ## @brief Test: loss.
     def test_loss(self):
         p,u=fit(TRAIN);self.assertLess(nll(TEST,p),nll(TEST,u));self.assertEqual(len(list(pairs(TEST))),12)
-        # Held-out loss is worse than in-sample loss: training fit is optimistic.
-        self.assertLess(nll(TRAIN,p),nll(TEST,p))
-    ## @brief Test: the test set is genuinely held out.
+    ## @brief Test: the added held-out sentences are genuinely held out (added 1 January 2027).
     def test_held_out(self):
-        self.assertTrue(set(TEST).isdisjoint(TRAIN))
-        # The unseen word "voltage" must map to <unk>, not leak into the vocabulary.
-        self.assertNotIn("voltage",I)
-        self.assertIn((I["reads"],I["<unk>"]),list(pairs(TEST)))
+        p,u=fit(TRAIN)
+        self.assertTrue(set(HELD_OUT).isdisjoint(TRAIN))
+        self.assertNotIn("voltage",I)                      # the unseen word maps to <unk>
+        self.assertIn((I["reads"],I["<unk>"]),list(pairs(HELD_OUT)))
+        self.assertLess(nll(HELD_OUT,p),nll(HELD_OUT,u))   # bigram still beats unigram
+        self.assertLess(nll(TEST,p),nll(HELD_OUT,p))       # familiar text scores better than unseen text

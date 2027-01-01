@@ -2,7 +2,7 @@
 
 Original educational project; no paid service, API key or network access required after installation.
 
-Book target: Python 3.14.11. The included reference run and unit tests were regenerated on 1 January 2027 using Python 3.12.3 (see the validation record below); re-run for your own platform, and revalidate on Python 3.14.11 before publication.
+Book target: Python 3.14.11. The included reference run and unit tests were executed using Python 3.12.16. See the dated Linux validation record below; re-run for your own platform.
 
 Extract this ZIP to a new folder. Open that folder in VS Code or PowerShell. On Windows:
 
@@ -18,17 +18,17 @@ For Jupyter, install ipykernel in the environment and select it as the kernel. O
 
 Chapters 32–34 use authored output fixtures, deterministic retrieval and a deterministic workflow respectively; they do not run an LLM.
 
-## Held-out evaluation
+## Held-out evaluation (added 1 January 2027)
 
-The 3 test sentences are genuinely held out: none of them appears among the 10 training sentences (a unit test asserts this). Two recombine known words in unseen orders ("sensor produces flow", "pump reads temperature") and one contains the unseen word "voltage", which maps to `<unk>`. The program prints both scores so the contrast is visible:
+The first two lines of output are the book's worked example (Section 31.3): the three reserved test sentences also occur among the training sentences, so, as the book says, their scores show the probability calculation on familiar text, not generalization. The program now also scores three held-out sentences that do not occur in training (a unit test checks this): two recombine known words in unseen orders and one contains the unseen word "voltage", which maps to `<unk>`.
 
-| Model | Training (in-sample) perplexity | Held-out test perplexity |
+| Model | Book test perplexity (sentences also in training) | Held-out perplexity |
 | --- | --- | --- |
-| Unigram | 8.897904 | 10.74666 |
-| Bigram | 3.139199 | 6.378386 |
+| Unigram | 8.885285 | 10.74666 |
+| Bigram | 3.099977 | 6.378386 |
 
-The bigram model still beats the unigram baseline on unseen sentences, but its held-out perplexity (6.38) is about double its in-sample value (3.14). Scoring a model on sentences it was trained on flatters it; only the held-out numbers estimate performance on new text. With 3 test sentences (12 transitions) the held-out estimate itself is rough — treat it as a teaching miniature, not a precise measurement.
+The bigram model still beats the unigram baseline on unseen sentences, but its held-out perplexity is about twice the book's figure. Only the held-out numbers estimate performance on new text; with 12 held-out transitions the estimate itself is rough.
 
-## Validation status (audit fix rerun, 1 January 2027)
+## Validation status (29 December 2026; rerun 30 December 2026)
 
-The reference run and test results were regenerated after replacing the test set with held-out sentences, using Python 3.12.3 with the pinned NumPy in requirements.txt; see validation_python_3.14.11.txt. This folder was previously run on the book target, Python 3.14.11 (29–30 December 2026), but that run predates the held-out test set, so the chapter still needs revalidation on Python 3.14.11 before publication.
+This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.

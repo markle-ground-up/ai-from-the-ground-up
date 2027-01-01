@@ -1,13 +1,15 @@
 test_in_scope (test_authorization.T.test_in_scope) ... ok
 test_out_of_scope_reasons (test_authorization.T.test_out_of_scope_reasons) ... ok
 test_written_permission_required (test_authorization.T.test_written_permission_required) ... ok
-test_band_counts_not_totals (test_extension.T.test_band_counts_not_totals) ... ok
-test_controls_do_not_raise_risk (test_extension.T.test_controls_do_not_raise_risk) ... ok
-test_recovery_control_reduces_impact (test_extension.T.test_recovery_control_reduces_impact) ... ok
+test_controls_do_not_raise (test_extension.T.test_controls_do_not_raise) ... ok
+test_totals (test_extension.T.test_totals) ... ok
+test_band_counts_not_totals (test_extension_further.T.test_band_counts_not_totals) ... ok
+test_controls_do_not_raise_risk (test_extension_further.T.test_controls_do_not_raise_risk) ... ok
+test_recovery_control_reduces_impact (test_extension_further.T.test_recovery_control_reduces_impact) ... ok
 test_bounds (test_project.Tests.test_bounds) ... ok
 test_rank (test_project.Tests.test_rank) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.002s
+Ran 10 tests in 0.001s
 
 OK

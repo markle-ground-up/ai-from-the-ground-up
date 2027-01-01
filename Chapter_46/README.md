@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. The reference run and unit tests were regenerated on 1 January 2027 using Python 3.12.3 (see the validation record below); revalidate on Python 3.14.11 before publication. This chapter is standard library only, so requirements.txt installs nothing.
+Book target: Python 3.14.11. The reference run and unit tests were regenerated on 1 January 2027 using Python 3.12.3 and revalidated the same day on Python 3.14.11 (see the validation record below). This chapter is standard library only, so requirements.txt installs nothing.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -26,7 +26,7 @@ Activation is optional when using the explicit interpreter path. For Jupyter, in
 
 ## Validation status (audit fix rerun, 1 January 2027)
 
-The reference run and test results were regenerated after adding the held-out evaluation, using Python 3.12.3; see validation_python_3.14.11.txt. Test discovery now finds 5 tests (4 in test_project.py, 1 in test_extension.py), all passing. This folder was previously run on the book target, Python 3.14.11 (29–30 December 2026), but that run predates the held-out evaluation, so the chapter still needs revalidation on Python 3.14.11 before publication.
+The reference run and test results were regenerated after adding the held-out evaluation, using Python 3.12.3, and rerun on Python 3.14.11 with identical results; see validation_python_3.14.11.txt. Test discovery now finds 5 tests (4 in test_project.py, 1 in test_extension.py), all passing. This folder was previously run on the book target, Python 3.14.11 (29–30 December 2026), but that run predates the held-out evaluation, so the chapter still needs revalidation on Python 3.14.11 before publication.
 
 ## Investigate with code (Section 46.7)
 

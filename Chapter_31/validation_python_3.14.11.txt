@@ -1,11 +1,12 @@
-Chapter 31 - validation record
-Original validation: 29 December 2026 (author review of first complete draft), rerun 30 December 2026
-Original environment: Python 3.14.11 (CPython, 64-bit, Linux x86_64); NumPy 2.3.5
+Chapter 31 - validation on the book target runtime
+Date: 29 December 2026 (author review of first complete draft)
+Environment: Python 3.14.11 (CPython, 64-bit, Linux x86_64); NumPy 2.3.5; pandas 2.3.3; scikit-learn 1.8.0; Matplotlib 3.10.8; threadpoolctl 3.6.0; seaborn 0.13.2
 
-Audit-fix rerun: 1 January 2027 (held-out test set; see README)
-Rerun environment: Python 3.12.3 (CPython, Linux x86_64); NumPy 2.3.5 (the only third-party package this chapter uses)
-language_project.py: exit code 0; output regenerated as reference_run.txt
-Unit tests (python -m unittest discover -v): 3 run, all passed (see test_results.txt)
-Notebook Chapter_31_Experiment.ipynb: code cell (from language_project import main; main()) executed with the rerun interpreter, no errors; not re-executed inside Jupyter in this rerun
+language_project.py: exit code 0
+Unit tests (python -m unittest discover -v): 2 run, all passed
+Notebook Chapter_31_Experiment.ipynb: executed top to bottom, no errors
+Program output: identical to reference_run.txt.
 
-Not yet done: revalidation of the held-out version on the book target, Python 3.14.11. The 29-30 December 2026 Python 3.14.11 run predates the held-out test set and its output no longer matches reference_run.txt.
+Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Revalidation on the book target, 1 January 2027 (audit fixes, issues #1-#10): Python 3.14.11 (CPython, Linux x86_64), NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, threadpoolctl 3.6.0. Every program in the README exit code 0 and matched its reference file (check_platform.py, no unexpected differences); unit-test discovery ran 3 tests, all passed (test_results.txt regenerated). The notebook in this folder executed top to bottom without errors. language_project.py output: the first four lines are identical to the book (Section 31.3); the held-out evaluation lines were added after them. This supersedes any earlier note in this file that says a rerun on Python 3.14.11 is still owed.

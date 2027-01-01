@@ -52,7 +52,7 @@ Skip the installation line when no requirements file exists or when it specifies
 - history/: dated development and validation records from the drafts of the book. They describe what was tested at the time and are kept as evidence; you do not need them to use the companion.
 
 ## Measured, simulated and untested
-- Measured: program outputs, unit tests and notebook runs on Linux with CPython 3.14.11 (RELEASE_1_0_VALIDATION.md); the author's Windows 11 run of check_platform.py; the Maker Pi RP2040 sketches in Chapters 37 and 47 on the author's board (the Chapter 3 sketch is compile-checked only: not uploaded, not timed — see Chapter_03/README.md); Chapter 3 timings in shared cloud workspaces; the Chapter 25 laptop report.
+- Measured: program outputs, unit tests and notebook runs on Linux with CPython 3.14.11 (RELEASE_1_0_VALIDATION.md); the author's Windows 11 run of check_platform.py; all four sketches on the author's Maker Pi RP2040 (Chapters 3, 37 and 47; the Chapter 3 sketch was run again on 1 January 2027, see Chapter_03/MakerPi_Matrix_Benchmark/MakerPi_board_runs_2027-01-01.txt); Chapter 3 timings in shared cloud workspaces; the Chapter 25 laptop report.
 - Simulated: synthetic datasets, mock sensors, fictional records and mock-LLM adapters. They show that the code works as described, not how a real system performs.
 - Not yet tested: macOS; board timing jitter and stress; hosted notebook services; live local LLMs.
 

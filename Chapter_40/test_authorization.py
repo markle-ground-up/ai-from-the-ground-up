@@ -2,7 +2,7 @@
 ## @file test_authorization.py
 # @brief AI from the Ground Up - Chapter 40.
 # @author Brian A. Markle
-# @date 30 December 2026
+# @date 1 January 2027
 # @copyright Copyright (c) 2026 Brian A. Markle. Released under the MIT License (see LICENSE).
 # @note Original and author-adapted companion project code.
 # @note Developed and adapted for the book with AI assistance.

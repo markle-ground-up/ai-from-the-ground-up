@@ -8,6 +8,6 @@ test_negative_r2 (test_evaluation.TestEvaluation.test_negative_r2) ... ok
 test_selection (test_evaluation.TestEvaluation.test_selection) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 1.497s
+Ran 8 tests in 0.389s
 
 OK

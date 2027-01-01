@@ -10,55 +10,14 @@
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
 import unittest
-from guard_project import ApprovalAuthority, Guard, CATALOG
-
-## @brief Unit tests for guard_project.py (fictional principals/documents).
+from guard_project import *
+## @brief Unit tests for this chapter's programs.
 class Tests(unittest.TestCase):
-    def setUp(self):
-        self.authority = ApprovalAuthority()
-        self.guard = Guard(self.authority)
-        self.answer = CATALOG["D1"]["text"]
-    def token(self, **kw):
-        args = dict(principal="reviewer-ana", action="read_summary", source="D1",
-                    answer=self.answer, now=100)
-        args.update(kw)
-        return self.authority.issue(**args)
-    ## @brief Test: bound approval releases exactly the approved answer.
+    ## @brief Test: release.
     def test_release(self):
-        result = self.guard.review("reviewer-ana", "read_summary", "D1",
-                                   self.token(), self.answer, 105)
-        self.assertEqual(result["status"], "released")
-    ## @brief Test: replay, wrong action/principal/answer and expiry are denied.
-    def test_approval_binding_and_replay(self):
-        token = self.token()
-        self.guard.review("reviewer-ana", "read_summary", "D1", token, self.answer, 105)
-        self.assertEqual(self.guard.review("reviewer-ana", "read_summary", "D1",
-                                           token, self.answer, 105), {"status": "denied"})
-        self.assertEqual(self.guard.audit_log[-1][3], "approval_replayed")
-        wrong_action = self.token(action="other")
-        self.assertEqual(self.guard.review("reviewer-ana", "read_summary", "D1",
-                                           wrong_action, self.answer, 105), {"status": "denied"})
-        self.assertEqual(self.guard.review("reviewer-ana", "read_summary", "D1",
-                                           self.token(principal="viewer-ben"),
-                                           self.answer, 105), {"status": "denied"})
-        self.assertEqual(self.guard.review("reviewer-ana", "read_summary", "D1",
-                                           self.token(), self.answer, 999), {"status": "denied"})
-        self.assertEqual(self.guard.audit_log[-1][3], "approval_expired")
-        forged = dict(self.token(), signature="0" * 64)
-        self.assertEqual(self.guard.review("reviewer-ana", "read_summary", "D1",
-                                           forged, self.answer, 105), {"status": "denied"})
-    ## @brief Test: every refusal looks identical externally (no oracle).
-    def test_uniform_denial_no_oracle(self):
-        cases = [
-            ("viewer-ben", "read_summary", "D1", self.token(), self.answer),
-            ("reviewer-ana", "other", "D1", self.token(), self.answer),
-            ("reviewer-ana", "read_summary", "D2", self.token(), CATALOG["D2"]["text"]),
-            ("reviewer-ana", "read_summary", "D9", self.token(), "Unknown"),
-            ("reviewer-ana", "read_summary", "D1", self.token(), "Wrong guess"),
-            ("reviewer-ana", "read_summary", "D1", True, self.answer),
-            ("reviewer-ana", "read_summary", "D1", "yes", self.answer),
-        ]
-        results = [self.guard.review(p, a, s, t, ans, 105) for p, a, s, t, ans in cases]
-        self.assertTrue(all(r == {"status": "denied"} for r in results))
-        reasons = [entry[3] for entry in self.guard.audit_log]
-        self.assertGreaterEqual(len(set(reasons)), 5)  # detail kept internally
+        self.assertEqual(review("read_summary","D1",True,CATALOG["D1"]["text"])["status"],"released")
+        self.assertEqual(review("read_summary","D1",False,CATALOG["D1"]["text"])["status"],"awaiting_review")
+    ## @brief Test: deny.
+    def test_deny(self):
+        for args,expected in [(("other","D1",True,""),"denied_action"),(("read_summary","D2",True,""),"restricted_source"),(("read_summary","D9",True,""),"unknown_source"),(("read_summary","D1",True,"Wrong"),"unsupported")]:
+            self.assertEqual(review(*args),{"status":expected})

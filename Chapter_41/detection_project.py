@@ -23,12 +23,10 @@ def fit(data):
     m1=mean(s for s,y in data if y==1)
     if m0>=m1: raise ValueError("demo assumes ordered class means")
     return (m0+m1)/2
-## @brief Calculate counts, precision, recall, specificity and cost at a threshold.
-#  Precision/recall/specificity are 0 when their denominator is 0 (the
-#  alert-none policy therefore has precision 0 by convention).
+## @brief Calculate counts, precision, recall and cost at a threshold.
 #  @param data  List of (score, label).
-#  @param t     Threshold; alert when score >= t.
-#  @return Dict of results. Cost is FP + 3*FN.
+#  @param t     Threshold.
+#  @return Dict of results.
 def evaluate(data,t):
     tp=tn=fp=fn=0
     for s,y in data:
@@ -39,58 +37,66 @@ def evaluate(data,t):
         else:fn+=1
     precision=tp/(tp+fp) if tp+fp else 0
     recall=tp/(tp+fn) if tp+fn else 0
-    specificity=tn/(tn+fp) if tn+fp else 0
     f1=2*precision*recall/(precision+recall) if precision+recall else 0
     return dict(TP=tp,TN=tn,FP=fp,FN=fn,precision=precision,recall=recall,
-                specificity=specificity,f1=f1,accuracy=(tp+tn)/len(data),
-                alert_rate=(tp+fp)/len(data),cost=fp+3*fn)
-## @brief Candidate thresholds: every distinct score observed in the data.
-#  Searching only a few values around a guessed centre can miss the
-#  lowest-cost threshold entirely, so sweep the observed scores instead.
+                f1=f1,accuracy=(tp+tn)/len(data),cost=fp+3*fn)
+## @brief Choose the lowest-cost threshold on validation data, test it once and print the no-alert baseline.
+def main():
+    base=fit(TRAIN);candidates=[base-1,base,base+1]
+    for t in candidates:
+        x=evaluate(VALID,t);print("validation",t,"FP",x["FP"],"FN",x["FN"],"cost",x["cost"])
+    selected=min(candidates,key=lambda t:(evaluate(VALID,t)["cost"],t))
+    print("selected",selected)
+    print("test",evaluate(TEST,selected))
+    print("no-alert baseline accuracy",evaluate(TEST,float("inf"))["accuracy"])
+    further_checks(selected)
+## @brief Specificity at a threshold (added 1 January 2027).
+#  @param data  List of (score, label).
+#  @param t     Threshold; alert when score >= t.
+#  @return TN / (TN + FP), or 0 if there are no normal rows.
+def specificity(data,t):
+    x=evaluate(data,t);return x["TN"]/(x["TN"]+x["FP"]) if x["TN"]+x["FP"] else 0
+## @brief Candidate thresholds: every distinct validation score (added 1 January 2027).
 #  @param data  List of (score, label).
 #  @return Sorted list of distinct scores.
 def candidate_thresholds(data):
     return sorted({s for s,y in data})
-## @brief Choose the lowest-cost candidate threshold on validation data.
-#  Ties go to the lower threshold, which alerts more and so favours recall.
+## @brief Lowest-cost threshold among all distinct scores; ties go to the lower threshold.
 #  @param data  Validation list of (score, label).
 #  @return Selected threshold.
 def select_threshold(data):
     return min(candidate_thresholds(data),key=lambda t:(evaluate(data,t)["cost"],t))
-## @brief Precision if sensitivity/specificity stayed fixed at a new prevalence.
-#  precision = sens*p / (sens*p + (1-spec)*(1-p)). This bridges the main
-#  experiment (40-50% events) to the rare-event extension: the same detector
-#  produces mostly false alerts when events are uncommon.
+## @brief Precision if sensitivity and specificity stayed fixed at another prevalence.
+#  precision = sens*p / (sens*p + (1-spec)*(1-p)).
 #  @param sensitivity  True-positive rate, 0 to 1.
-#  @param specificity  True-negative rate, 0 to 1.
+#  @param spec         True-negative rate, 0 to 1.
 #  @param prevalence   Fraction of events, 0 to 1.
 #  @return Precision at that prevalence.
 #  @throws ValueError for inputs outside [0, 1] or if no alerts would occur.
-def precision_at_prevalence(sensitivity,specificity,prevalence):
-    for name,value in (("sensitivity",sensitivity),("specificity",specificity),
-                       ("prevalence",prevalence)):
+def precision_at_prevalence(sensitivity,spec,prevalence):
+    for name,value in (("sensitivity",sensitivity),("specificity",spec),("prevalence",prevalence)):
         if not 0<=value<=1: raise ValueError(name+" must be between 0 and 1")
-    alerts=sensitivity*prevalence+(1-specificity)*(1-prevalence)
+    alerts=sensitivity*prevalence+(1-spec)*(1-prevalence)
     if alerts==0: raise ValueError("precision is undefined when there are no alerts")
     return sensitivity*prevalence/alerts
-## @brief Sweep thresholds on validation data, test the winner once, and
-#  report the trivial alert-all / alert-none baselines beside it on cost.
-def main():
-    print("training midpoint",fit(TRAIN),"(for comparison; candidates come from validation scores)")
+## @brief Further checks added 1 January 2027, after the book's worked example: the trivial
+#  baselines on the same cost, a search over every validation score, and prevalence transfer.
+#  @param selected  The threshold chosen by the book's three-candidate search.
+def further_checks(selected):
+    print("further checks (added after the book's worked example):")
+    for name,t in (("alert-all",float("-inf")),("alert-none",float("inf"))):
+        print(" ",name,"baseline cost: validation",evaluate(VALID,t)["cost"],"test",evaluate(TEST,t)["cost"])
+    print("  every distinct validation score as a candidate:")
     for t in candidate_thresholds(VALID):
-        x=evaluate(VALID,t);print("validation",t,"FP",x["FP"],"FN",x["FN"],"cost",x["cost"])
-    selected=select_threshold(VALID)
-    print("selected",selected,"validation cost",evaluate(VALID,selected)["cost"])
-    for name,t in (("alert-all",float("-inf")),("alert-none",float("inf"))):
-        print("validation",name,"baseline cost",evaluate(VALID,t)["cost"])
-    test=evaluate(TEST,selected);print("test",test)
-    for name,t in (("alert-all",float("-inf")),("alert-none",float("inf"))):
-        print("test",name,"baseline",evaluate(TEST,t))
-    print("prevalence transfer, holding test sensitivity",round(test["recall"],3),
-          "and specificity",round(test["specificity"],3),"fixed:")
+        x=evaluate(VALID,t);print("   validation",t,"FP",x["FP"],"FN",x["FN"],"cost",x["cost"])
+    dense=select_threshold(VALID)
+    print("  wider search selects",dense,"validation cost",evaluate(VALID,dense)["cost"],
+          "test cost",evaluate(TEST,dense)["cost"],"| book selection",selected,
+          "validation cost",evaluate(VALID,selected)["cost"],"test cost",evaluate(TEST,selected)["cost"])
+    print("  with 8 validation rows the wider search fits the validation set more closely, but it",
+          "does not do better on the test set: treat small-sample threshold choices as provisional")
+    sens=evaluate(TEST,selected)["recall"];spec=specificity(TEST,selected)
+    print(f"  prevalence transfer at threshold {selected}, holding test sensitivity {sens:.2f} and specificity {spec:.2f} fixed:")
     for prevalence in (0.40,0.05,0.01,0.001):
-        prec=precision_at_prevalence(test["recall"],test["specificity"],prevalence)
-        print(f"  prevalence {prevalence:.3f} precision {prec:.4f}")
-    print("At 1% prevalence only about 1 alert in 89 would be a true event;")
-    print("compare the extension, where a better detector still collapses.")
+        print(f"    prevalence {prevalence:.3f} precision {precision_at_prevalence(sens,spec,prevalence):.4f}")
 if __name__=="__main__":main()

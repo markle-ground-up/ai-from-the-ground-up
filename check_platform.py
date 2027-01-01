@@ -27,7 +27,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SKIP = {"local_llm_router.py", "AI_Chapter_25_Validation.py", "env_probe.py"}
 REF = {("Chapter_34", "agent_project.py"): "baseline_run.txt", ("Chapter_34", "equipment_agents.py"): "reference_run.txt",
-       ("Chapter_34", "parallel_agents.py"): "parallel_reference_run.txt", ("Chapter_02", "regression.py"): "expected_results.txt"}
+       ("Chapter_34", "parallel_agents.py"): "parallel_reference_run.txt", ("Chapter_02", "regression.py"): "expected_results.txt",
+       ("Chapter_03", "benchmark_interleaved.py"): "interleaved_reference_run.txt",
+       ("Chapter_40", "authorization_project.py"): "reference_authorization_run.txt",
+       ("Chapter_40", "extension_further.py"): "reference_extension_further_run.txt",
+       ("Chapter_42", "adversarial_project.py"): "reference_adversarial_run.txt",
+       ("Chapter_43", "guard_hardened.py"): "reference_hardened_run.txt",
+       ("Chapter_43", "extension_hardened.py"): "reference_extension_hardened_run.txt"}
+BENCHMARKS = {("Chapter_03", "benchmark.py"), ("Chapter_03", "benchmark_interleaved.py")}
 # Ignore only complete, recognized environment-report lines, never arbitrary text.
 VERSION = r"[0-9]+(?:\.[0-9]+){1,3}(?:[A-Za-z0-9.+-]+)?"
 ENV_LINES = [
@@ -78,9 +85,9 @@ def variable_fields(output,chapter,script):
     lines=[]
     for line in substantive_lines(output):
         m=None
-        if (chapter,script)==("Chapter_03","benchmark.py"):
+        if (chapter,script) in BENCHMARKS:
             # Printed only on some systems (Linux affinity) or when a BLAS library caps the thread count.
-            if re.fullmatch(r"Logical CPUs allowed: \d+",line) or re.fullmatch(r"Requested limit not confirmed: .+",line):
+            if re.fullmatch(r"Logical CPUs allowed: \d+",line) or re.fullmatch(r"Requested limit not confirmed: .+",line) or re.fullmatch(r"CPU quota \(cgroup\): .+",line):
                 continue
             if re.fullmatch(r"Warning: requested limit \d+ exceeds the \d+ logical CPUs allowed;.*",line):
                 continue
@@ -113,6 +120,7 @@ def compare_program(reference,actual,chapter,script):
     normal=compare(reference,actual)
     if normal is not None:return normal
     allowed={("Chapter_03","benchmark.py"):"timing fields and machine metadata",
+             ("Chapter_03","benchmark_interleaved.py"):"timing fields and machine metadata",
              ("Chapter_34","parallel_agents.py"):"timing fields only",
              ("Chapter_45","ml_project.py"):"MLP validation score fields only"}
     why=allowed.get((chapter,script))

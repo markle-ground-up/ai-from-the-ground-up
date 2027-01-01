@@ -10,6 +10,6 @@ test_conditions (test_project.Tests.test_conditions) ... ok
 test_review (test_project.Tests.test_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.002s
+Ran 10 tests in 0.001s
 
 OK

@@ -26,9 +26,9 @@ Extend the original local document-release project with fictional cases, includi
 ## Check your understanding (with answer)
 If nine of ten cases agree, the rate is 90%; a single unsafe disclosure deserves individual review rather than being averaged away.
 
-## Who approved what, exactly? (fictional)
+## Who approved what, exactly? (fictional; added 1 January 2027)
 - Why is a boolean `approved=True` weak? Who could set it, and what is
-  it bound to? Compare the token in `guard_project.py`: principal,
+  it bound to? Compare the token in `guard_hardened.py`: principal,
   action, source, answer, expiry, single-use nonce.
 - Why do all refusals return the same external denial, while the audit
   log keeps the detailed reason? What could an attacker learn from

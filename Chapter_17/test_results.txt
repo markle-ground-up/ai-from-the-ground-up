@@ -6,6 +6,6 @@ test_prevalence_transfer (test_project.TestMetrics.test_prevalence_transfer) ...
 test_threshold (test_project.TestMetrics.test_threshold) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.222s
+Ran 6 tests in 0.040s
 
 OK

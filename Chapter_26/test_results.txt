@@ -4,6 +4,6 @@ test_margin_interval (test_project.Tests.test_margin_interval) ... ok
 test_patches (test_project.Tests.test_patches) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.583s
+Ran 4 tests in 0.225s
 
 OK

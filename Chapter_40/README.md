@@ -36,7 +36,11 @@ permission alone never suffices). No real system is contacted.
     python authorization_project.py
     python -m unittest discover -v
 
-The extension no longer sums ordinal risk scores into a total. It
-reports band counts and the highest residual priority, and controls may
-reduce impact as well as likelihood (a restart procedure mainly reduces
-impact). Reference output regenerated accordingly.
+## Investigate further: impact as well as likelihood (added 1 January 2027)
+
+`extension_project.py` is unchanged and still prints the book's Section 40.5 table, including the totals 21 and 12, which the book describes as a ranking aid, not a measured reduction in harm. `extension_further.py` is a worked answer to that section's "Investigate further" prompt: a control may lower impact as well as likelihood (a restart procedure mainly lowers impact), and instead of summing ordinal scores it reports how many risks fall in each band and the highest residual priority.
+
+    python extension_further.py
+    python -m unittest test_extension_further -v
+
+Compare the output with reference_extension_further_run.txt.

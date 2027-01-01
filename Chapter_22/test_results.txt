@@ -6,6 +6,6 @@ test_results (test_project.Tests.test_results) ... ok
 test_split (test_project.Tests.test_split) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.674s
+Ran 6 tests in 0.311s
 
 OK

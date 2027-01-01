@@ -1,20 +1,23 @@
-training midpoint 4.5 (for comparison; candidates come from validation scores)
-validation 2 FP 4 FN 0 cost 4
-validation 3 FP 3 FN 0 cost 3
-validation 4 FP 3 FN 1 cost 6
-validation 5 FP 2 FN 2 cost 8
-validation 6 FP 1 FN 2 cost 7
-validation 8 FP 0 FN 3 cost 9
-selected 3 validation cost 3
-validation alert-all baseline cost 4
-validation alert-none baseline cost 12
-test {'TP': 3, 'TN': 2, 'FP': 4, 'FN': 1, 'precision': 0.42857142857142855, 'recall': 0.75, 'specificity': 0.3333333333333333, 'f1': 0.5454545454545454, 'accuracy': 0.5, 'alert_rate': 0.7, 'cost': 7}
-test alert-all baseline {'TP': 4, 'TN': 0, 'FP': 6, 'FN': 0, 'precision': 0.4, 'recall': 1.0, 'specificity': 0.0, 'f1': 0.5714285714285715, 'accuracy': 0.4, 'alert_rate': 1.0, 'cost': 6}
-test alert-none baseline {'TP': 0, 'TN': 6, 'FP': 0, 'FN': 4, 'precision': 0, 'recall': 0.0, 'specificity': 1.0, 'f1': 0, 'accuracy': 0.6, 'alert_rate': 0.0, 'cost': 12}
-prevalence transfer, holding test sensitivity 0.75 and specificity 0.333 fixed:
-  prevalence 0.400 precision 0.4286
-  prevalence 0.050 precision 0.0559
-  prevalence 0.010 precision 0.0112
-  prevalence 0.001 precision 0.0011
-At 1% prevalence only about 1 alert in 89 would be a true event;
-compare the extension, where a better detector still collapses.
+validation 3.5 FP 3 FN 1 cost 6
+validation 4.5 FP 2 FN 2 cost 8
+validation 5.5 FP 1 FN 2 cost 7
+selected 3.5
+test {'TP': 3, 'TN': 3, 'FP': 3, 'FN': 1, 'precision': 0.5, 'recall': 0.75, 'f1': 0.6, 'accuracy': 0.6, 'cost': 6}
+no-alert baseline accuracy 0.6
+further checks (added after the book's worked example):
+  alert-all baseline cost: validation 4 test 6
+  alert-none baseline cost: validation 12 test 12
+  every distinct validation score as a candidate:
+   validation 2 FP 4 FN 0 cost 4
+   validation 3 FP 3 FN 0 cost 3
+   validation 4 FP 3 FN 1 cost 6
+   validation 5 FP 2 FN 2 cost 8
+   validation 6 FP 1 FN 2 cost 7
+   validation 8 FP 0 FN 3 cost 9
+  wider search selects 3 validation cost 3 test cost 7 | book selection 3.5 validation cost 6 test cost 6
+  with 8 validation rows the wider search fits the validation set more closely, but it does not do better on the test set: treat small-sample threshold choices as provisional
+  prevalence transfer at threshold 3.5, holding test sensitivity 0.75 and specificity 0.50 fixed:
+    prevalence 0.400 precision 0.5000
+    prevalence 0.050 precision 0.0732
+    prevalence 0.010 precision 0.0149
+    prevalence 0.001 precision 0.0015

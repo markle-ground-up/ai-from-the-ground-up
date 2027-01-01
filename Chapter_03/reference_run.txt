@@ -1,30 +1,27 @@
-Python: 3.12.3
+Python: 3.12.16
 NumPy: 2.3.5
 threadpoolctl: 3.6.0
-System: Linux-7.0.0-58-generic-x86_64-with-glibc2.39
-Processor: Intel(R) Xeon(R) Platinum 8321HC CPU @ 1.40GHz
-Physical cores: 4
-Logical CPUs reported: 4
-Logical CPUs allowed: 4
+System: Linux-6.18.64-x86_64-with-glibc2.41
+Logical CPUs reported: 9
+Logical CPUs allowed: 9
 Backend: [('openblas', '0.3.30')]
-Warning: requested limit 8 exceeds the 4 logical CPUs allowed; that setting is oversubscribed and its timing is not a scaling measurement.
- 128  1  [1]         0.158 ms    1.00x
- 128  2  [2]         0.102 ms    1.56x
- 128  4  [4]         6.050 ms    0.03x
- 128  8  [8]        80.111 ms    0.00x
- 256  1  [1]        65.048 ms    1.00x
- 256  2  [2]         0.664 ms   97.90x  WARNING: speedup exceeds thread count: measurement artefact (baseline drift/contention), not a threading gain
- 256  4  [4]        12.825 ms    5.07x  WARNING: speedup exceeds thread count: measurement artefact (baseline drift/contention), not a threading gain
- 256  8  [8]        22.007 ms    2.96x
- 512  1  [1]        26.540 ms    1.00x
- 512  2  [2]         7.126 ms    3.72x  WARNING: speedup exceeds thread count: measurement artefact (baseline drift/contention), not a threading gain
- 512  4  [4]        71.792 ms    0.37x
- 512  8  [8]       102.116 ms    0.26x
-1024  1  [1]        84.589 ms    1.00x
-1024  2  [2]        83.431 ms    1.01x
-1024  4  [4]        98.163 ms    0.86x
-1024  8  [8]       120.235 ms    0.70x
-2048  1  [1]       456.689 ms    1.00x
-2048  2  [2]       487.289 ms    0.94x
-2048  4  [4]       608.969 ms    0.75x
-2048  8  [8]       796.976 ms    0.57x
+ 128  1  [1]         0.084 ms    1.00x
+ 128  2  [2]         0.048 ms    1.74x
+ 128  4  [4]         0.730 ms    0.12x
+ 128  8  [8]        85.142 ms    0.00x
+ 256  1  [1]         0.366 ms    1.00x
+ 256  2  [2]         0.316 ms    1.16x
+ 256  4  [4]         0.265 ms    1.38x
+ 256  8  [8]        26.327 ms    0.01x
+ 512  1  [1]         4.635 ms    1.00x
+ 512  2  [2]         2.922 ms    1.59x
+ 512  4  [4]         4.465 ms    1.04x
+ 512  8  [8]        18.648 ms    0.25x
+1024  1  [1]        31.112 ms    1.00x
+1024  2  [2]        22.188 ms    1.40x
+1024  4  [4]        35.067 ms    0.89x
+1024  8  [8]        58.332 ms    0.53x
+2048  1  [1]       325.599 ms    1.00x
+2048  2  [2]       190.635 ms    1.71x
+2048  4  [4]       179.156 ms    1.82x
+2048  8  [8]       150.259 ms    2.17x

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-## @file test_benchmark.py
+## @file test_benchmark_interleaved.py
 # @brief AI from the Ground Up - Chapter 3.
 # @author Brian A. Markle
 # @date 1 January 2027
@@ -16,10 +16,10 @@ import unittest
 
 import numpy as np
 
-import benchmark
+import benchmark_interleaved as benchmark
 
 ## @brief Quick tests for the benchmark arithmetic and artefact flags.
-#  These do not time large matrices; the full sweep is benchmark.py itself.
+#  These do not time large matrices; the full sweep is benchmark_interleaved.py itself.
 class Tests(unittest.TestCase):
     ## @brief Test: GFLOPs arithmetic.
     def test_gflops(self):

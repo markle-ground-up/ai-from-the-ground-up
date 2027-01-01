@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. Standard library only; no third-party packages are required. See the dated validation record below.
+Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below; confirm your intended platform before publication.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -14,41 +14,17 @@ py -3.14 -m venv .venv
 
 Activation is optional when using the explicit interpreter path. For Jupyter, install ipykernel into your environment and select the correct kernel before opening the companion notebook. Compare the output with reference_run.txt.
 
-## What the main experiment shows
+## Further checks (added 1 January 2027)
 
-`detection_project.py` sweeps every distinct validation score as a candidate
-threshold (2, 3, 4, 5, 6, 8) and selects the lowest-cost one, where cost is
-FP + 3*FN. Threshold 3 wins on validation (cost 3), ahead of the trivial
-alert-all baseline (cost 4) and alert-none (cost 12), which are printed beside
-the selected policy on both validation and test data. An earlier version tried
-only 3.5/4.5/5.5 around the training midpoint; that grid missed threshold 3,
-and its winner (3.5, validation cost 6) was worse than alerting on everything.
-Always sweep the observed scores, and always check trivial baselines.
+The first six lines of output are the book's worked example 41.1 and are unchanged. The program then prints further checks from a companion audit:
 
-Treat the numbers as a hand-checkable illustration, not a stable estimate:
-train and validation have 8 rows each and test has 10, training scores are
-perfectly separable while validation/test overlap, and on the tiny test set
-the selected threshold (cost 7) does not beat alert-all (cost 6). One
-relabelled row can change the selected threshold.
+- **Baselines on the same cost.** Alerting on every row costs 4 on validation and 6 on test; never alerting costs 12 on both. The book's threshold 3.5 costs 6 on validation and 6 on test, so on this tiny example it does not beat alert-everything. A threshold should always be compared with these trivial policies.
+- **A wider search.** The book searches three candidates around the training midpoint. Trying every distinct validation score finds threshold 3 with validation cost 3, but it costs 7 on the test set, no better than 3.5. With 8 validation rows, a closer fit to the validation set is not evidence of a better rule.
+- **Prevalence transfer.** Holding the test sensitivity (0.75) and specificity (0.50) fixed, precision falls from 50% at the test prevalence of 40% to about 1.5% at 1% prevalence. This links the main experiment to the rare-event extension below.
 
-The main experiment's prevalence is 50% (train/validation) and 40% (test), far
-above rare-event settings. The program therefore ends with a prevalence
-transfer: holding the selected detector's test sensitivity (0.75) and
-specificity (1/3) fixed, precision falls from 0.429 at 40% prevalence to
-0.056 at 5%, 0.011 at 1% and 0.001 at 0.1% — about 1 true event per 89 alerts
-at 1%. That is the bridge to the base-rate extension below, where a much
-better detector (sensitivity 0.90, specificity 0.95) still falls to 0.154
-precision at 1% prevalence. Choose thresholds at a stated operational
-prevalence and alert-review capacity, not only at the sample prevalence.
+## Validation status (29 December 2026; rerun 30 December 2026)
 
-## Validation status (29 December 2026; rerun 30 December 2026; corrected 1 January 2027)
-
-This folder was run on the book target, Python 3.14.11. See
-validation_python_3.14.11.txt for the exact results, including the
-1 January 2027 correction: threshold sweep, baselines and prevalence transfer
-added, `rates()` input validation added, reference output regenerated, and
-test discovery now runs 7 tests (the earlier record said 2 and omitted the
-extension tests).
+This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
 
 ## Investigate with code (Section 41.5)
 
