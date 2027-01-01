@@ -577,6 +577,7 @@
     "Matrix timings exclude setup, warm-up and conversion back to NumPy; eager CPU operations are synchronous.",
     "Training timings include 300 (or 10 quick-mode) full-batch SGD steps, excluding data and parameter creation; first-step optimizer setup may be included.",
     "Parameter bytes and three-array bytes are lower bounds, not peak process RAM.",
-    "The held-out digit split is a reused educational benchmark, not a new independent external test."
+    "The held-out digit split is a reused educational benchmark, not a new independent external test.",
+    "Added 1 January 2027 (audit issue #5), numbers unchanged: training time is not a framework speed ranking. The 2,410-parameter float64 full-batch eager loop mostly prices per-operation dispatch overhead, so the TensorFlow/NumPy training-time ratio of about 8.2x must not be quoted as 'TensorFlow is 8.2x slower'; compare the 1024x1024 matrix timings. Training was timed at 1 thread only, in fixed backend order, with different NumPy/OpenBLAS versions per environment. PyTorch/TensorFlow timings need re-measurement with the revised teaching script on the laptop environments before any updated ratio is quoted."
   ]
 }

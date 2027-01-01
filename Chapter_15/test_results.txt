@@ -1,8 +1,9 @@
 test_compare (test_tree.TestTree.test_compare) ... ok
 test_dataset (test_tree.TestTree.test_dataset) ... ok
 test_gini (test_tree.TestTree.test_gini) ... ok
+test_tie_break (test_tree.TestTree.test_tie_break) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.155s
+Ran 4 tests in 1.623s
 
 OK

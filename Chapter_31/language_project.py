@@ -14,7 +14,9 @@ import numpy as np
 TRAIN=["sensor reads temperature","sensor reads pressure","sensor reads temperature",
        "motor produces torque","motor produces torque","pump produces flow","pump produces flow",
        "pump reads pressure","sensor reads pressure","motor produces torque"]
-TEST=["sensor reads pressure","pump produces flow","motor produces torque"]
+# Held-out test sentences: none appears in TRAIN. The first two recombine known
+# words in unseen orders; the third adds the unseen word "voltage" (<unk>).
+TEST=["sensor produces flow","pump reads temperature","motor reads voltage"]
 V=["<bos>","<eos>","<unk>"]+sorted(set(w for s in TRAIN for w in s.split()))
 I={w:i for i,w in enumerate(V)}
 TARGET=[i for i,w in enumerate(V) if w!="<bos>"]
@@ -53,11 +55,17 @@ def generate(P,seed=4,max_tokens=10):
         if cur==I["<eos>"]:break
         out.append(V[cur])
     return " ".join(out)
-## @brief Compare the unigram and bigram models and print a generated sentence.
+## @brief Compare the models in-sample and on held-out sentences; print a sample.
 def main():
     P,u=fit(TRAIN)
-    for name,v in [("unigram",u),("bigram",P)]:
-        a=nll(TEST,v);print(name,"test NLL",round(a,6),"perplexity",round(np.exp(a),6))
+    print(f"training sentences {len(TRAIN)}; held-out test sentences {len(TEST)}"
+          " (no test sentence appears in training)")
+    # In-sample scores flatter the model: it was fitted on those sentences.
+    # Only the held-out scores estimate performance on unseen text.
+    for label,sentences in [("training (in-sample)",TRAIN),("held-out test",TEST)]:
+        for name,v in [("unigram",u),("bigram",P)]:
+            a=nll(sentences,v)
+            print(name,label,"NLL",round(a,6),"perplexity",round(np.exp(a),6))
     print("generated:",generate(P))
     print("training transitions",sum(1 for _ in pairs(TRAIN)),"test transitions",sum(1 for _ in pairs(TEST)))
 if __name__=="__main__":main()

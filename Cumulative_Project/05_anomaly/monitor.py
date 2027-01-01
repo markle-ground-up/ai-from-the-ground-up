@@ -124,7 +124,10 @@ def calibrate(model,rows):
 #  @param rows    Validation rows.
 #  @return Report dict.
 def anomaly_report(model,cutoff,rows):
-    return {"cutoff":cutoff,"validation_alerts":sum(residual(model,r)>cutoff for r in rows)}
+    # The cutoff is the 90th percentile of these same validation residuals, so
+    # the alert count is in-sample calibration, not a measured alert rate.
+    return {"cutoff":cutoff,"validation_alerts":sum(residual(model,r)>cutoff for r in rows),
+            "calibration":"in-sample: cutoff is the 90th percentile of these same validation residuals"}
 
 ## @brief Run this milestone and print its JSON report.
 def main():

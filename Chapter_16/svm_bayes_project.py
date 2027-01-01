@@ -38,6 +38,22 @@ def candidates():
         "RBF SVM C=1":make_pipeline(StandardScaler(),SVC(kernel="rbf",C=1)),
         "RBF SVM C=10":make_pipeline(StandardScaler(),SVC(kernel="rbf",C=10))}
 
+## @brief Preference order for breaking validation ties: simpler model first.
+#  @details A linear boundary is simpler and cheaper to inspect than an RBF
+#           kernel machine, and C=1 regularizes more than C=10, so on an exact
+#           validation tie the earlier model in this list is selected. This is
+#           a stated rule, not an accident of row order.
+PREFERENCE=["Gaussian NB","Linear SVM","RBF SVM C=1","RBF SVM C=10"]
+
+## @brief Choose the best model by validation accuracy, breaking ties explicitly.
+#  @param results  Results table with model and validation_accuracy columns.
+#  @return Tuple (best model name, list of models tied at the top accuracy).
+def choose_best(results):
+    top=results.validation_accuracy.max()
+    tied=[name for name in PREFERENCE
+          if ((results.model==name)&(results.validation_accuracy==top)).any()]
+    return tied[0],tied
+
 ## @brief Compare the candidates on validation accuracy and test the best once.
 #  @return Tuple (results, best model name, test predictions).
 def compare():
@@ -45,10 +61,10 @@ def compare():
     models=candidates()
     rows=[]
     for name,m in models.items():
-        m.fit(X[tr],y[tr])
-        rows.append([name,m.score(X[tr],y[tr]),m.score(X[va],y[va])])
-    results=pd.DataFrame(rows,columns=["model","train_accuracy","validation_accuracy"])
-    best=results.loc[results.validation_accuracy.idxmax(),"model"]
+        m.fit(X[tr],y[tr]);val_acc=m.score(X[va],y[va])
+        rows.append([name,m.score(X[tr],y[tr]),val_acc,int(round(val_acc*len(va)))])
+    results=pd.DataFrame(rows,columns=["model","train_accuracy","validation_accuracy","validation_correct"])
+    best,tied=choose_best(results)
     dev=np.r_[tr,va]; m=models[best].fit(X[dev],y[dev])
     pred=m.predict(X[te])
     predictions=pd.DataFrame({"image_index":te,"actual":y[te],"predicted":pred})
@@ -57,8 +73,17 @@ def compare():
 ## @brief Run the Chapter 16 SVM and naive Bayes project and print the results.
 def main():
     results,best,p=compare()
-    print(results.to_string(index=False)); print(best)
-    print("Test accuracy:",accuracy_score(p.actual,p.predicted))
+    print(results.to_string(index=False))
+    _,tied=choose_best(results);top=int(results.validation_correct.max())
+    if len(tied)>1:
+        print(f"Tie: {' and '.join(tied)} each get {top}/360 validation images correct; "
+              f"the top three span one image, so validation cannot distinguish them. "
+              f"Selected {best} on the secondary criterion of simplicity "
+              f"(linear boundary before RBF kernel), not because it scored higher.")
+    else:
+        print(f"Selected {best} with {top}/360 validation images correct.")
+    print("Test accuracy:",accuracy_score(p.actual,p.predicted),
+          f"({int((p.actual==p.predicted).sum())}/{len(p)})")
     print("Test macro F1:",f1_score(p.actual,p.predicted,average="macro"))
     results.to_csv(HERE/"validation_results.csv",index=False)
     p.to_csv(HERE/"test_predictions.csv",index=False)

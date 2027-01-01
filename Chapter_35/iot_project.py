@@ -9,23 +9,51 @@
 # @note Project attribution; preserve third-party credits and licenses.
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
-"""Synthetic sampling and in-process topic routing. Not a real MQTT implementation."""
+"""Synthetic sampling and in-process topic routing with MQTT-style wildcards.
+
+Fictional data only. This is not a real MQTT implementation: there is no
+broker, network, session, authentication, TLS, last-will or keep-alive.
+QoS and retained messages are simulated in extension_project.py.
+"""
+import math
 from statistics import mean
-from collections import defaultdict
 READINGS=[20.0,21.0,None,23.0,22.0,24.0,25.0,23.0]
+## @brief Check whether an MQTT-style topic filter matches a topic.
+#  @param pattern  Filter; "+" matches one level, a final "#" matches the rest.
+#  @param topic    Concrete topic name (no wildcards).
+#  @return True if the filter matches.
+#  @throws ValueError for a malformed filter or a wildcard in the topic.
+def topic_matches(pattern,topic):
+    if not pattern or not topic: raise ValueError("non-empty pattern and topic required")
+    if "+" in topic or "#" in topic: raise ValueError("topic must not contain wildcards")
+    parts,levels=pattern.split("/"),topic.split("/")
+    for i,part in enumerate(parts):
+        if part=="#":
+            if i!=len(parts)-1: raise ValueError("# must be the final level")
+            return True
+        if i>=len(levels): return False
+        if part!="+" and part!=levels[i]: return False
+    return len(parts)==len(levels)
 ## @brief Minimal in-process publish/subscribe router for the demonstration.
 class LocalRouter:
     ## @brief Create an empty subscriber table.
-    def __init__(self): self.subscribers=defaultdict(list)
-    ## @brief Register a callback for a topic.
-    #  @param topic     Topic name.
-    #  @param callback  Function called with each message.
-    def subscribe(self,topic,callback): self.subscribers[topic].append(callback)
-    ## @brief Send a copy of a message to every subscriber of a topic.
-    #  @param topic    Topic name.
+    def __init__(self): self.subscribers=[]
+    ## @brief Register a callback for a topic filter (wildcards allowed).
+    #  @param pattern   Topic filter, e.g. "lab/+/summary" or "lab/#".
+    #  @param callback  Function called with each matching message.
+    def subscribe(self,pattern,callback):
+        topic_matches(pattern,"probe/topic")  # validate the filter early
+        self.subscribers.append((pattern,callback))
+    ## @brief Send a copy of a message to every matching subscriber.
+    #  @param topic    Concrete topic name.
     #  @param message  Message dict.
+    #  @return Number of subscribers the message was delivered to.
     def publish(self,topic,message):
-        for callback in self.subscribers[topic]: callback(dict(message))
+        delivered=0
+        for pattern,callback in self.subscribers:
+            if topic_matches(pattern,topic):
+                callback(dict(message));delivered+=1
+        return delivered
 ## @brief Summarize readings in fixed windows.
 #  @param readings  Sensor readings.
 #  @param window    Readings per window.
@@ -33,17 +61,22 @@ class LocalRouter:
 #  @return List of summary dicts.
 #  @throws ValueError unless window and period are positive.
 def aggregate(readings,window=4,period=2):
-    if window<=0 or period<=0: raise ValueError("positive window and period required")
+    if type(window) is not int or window<=0: raise ValueError("window must be a positive integer")
+    if type(period) not in (int,float) or not math.isfinite(period) or period<=0:
+        raise ValueError("period must be a positive finite number")
     result=[]
     for i in range(0,len(readings),window):
         samples=readings[i:i+window]
-        valid=[v for v in samples if v is not None]
-        result.append(dict(start_s=i*period, valid=len(valid), expected=len(samples),
+        # Missing (None), non-numeric, bool and non-finite (NaN/inf) samples are
+        # invalid: counted, never averaged, so one bad sample cannot poison a mean.
+        valid=[v for v in samples if type(v) in (int,float) and math.isfinite(v)]
+        result.append(dict(start_s=i*period, valid=len(valid),
+                           invalid=len(samples)-len(valid), expected=len(samples),
                            mean_c=mean(valid) if valid else None))
     return result
 ## @brief Publish the window summaries and print the received messages.
 def main():
-    messages=[];router=LocalRouter();router.subscribe("lab/sensor/summary",messages.append)
+    messages=[];router=LocalRouter();router.subscribe("lab/+/summary",messages.append)  # wildcard filter
     for row in aggregate(READINGS): router.publish("lab/sensor/summary",row)
     for m in messages: print(m)
     print("messages:",len(messages),"expected raw samples:",len(READINGS))

@@ -10,7 +10,7 @@
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
 import unittest
-from classification_metrics import dataset,measure
+from classification_metrics import dataset,measure,precision_at_prevalence,all_negative_accuracy
 from sklearn.metrics import roc_auc_score,average_precision_score
 ## @brief Unit tests for classification_metrics.py.
 class TestMetrics(unittest.TestCase):
@@ -32,4 +32,18 @@ class TestMetrics(unittest.TestCase):
     def test_threshold(self):
         d=dataset()
         self.assertEqual([measure(d.actual,d.score,t)["TP"] for t in [.3,.5,.7]],[17,14,6])
+    ## @brief Test: all-negative baseline.
+    def test_baseline(self):
+        d=dataset()
+        # 80 of 100 are negative, so never alerting already scores 0.80.
+        self.assertAlmostEqual(all_negative_accuracy(d.actual),.80)
+    ## @brief Test: prevalence transfer.
+    def test_prevalence_transfer(self):
+        # Sensitivity 0.70, specificity 0.925 at threshold 0.5.
+        self.assertAlmostEqual(precision_at_prevalence(.70,.925,.20),.70)
+        self.assertAlmostEqual(precision_at_prevalence(.70,.925,.05),.035/.10625)
+        self.assertAlmostEqual(precision_at_prevalence(.70,.925,.01),.007/.08125)
+        self.assertAlmostEqual(precision_at_prevalence(.70,.925,.001),.0007/.075625)
+        with self.assertRaises(ValueError):
+            precision_at_prevalence(.70,.925,1.1)
 if __name__=="__main__":unittest.main()

@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below; confirm your intended platform before publication.
+Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -24,3 +24,20 @@ This folder was run on the book target, Python 3.14.11, with the pinned packages
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+## Adversarial ML and model protection (audit fix, issue #9)
+
+`adversarial_project.py` adds, on a fictional toy classifier you own:
+bounded-perturbation evasion (flip success measured against an
+L-infinity budget -- robustness is a budget statement, not yes/no) and
+model protection (SHA-256 artifact checksum verification, role-based
+access control, and a per-principal query rate limit that bounds
+probing). Defensive framing only; no real model, data, or network.
+
+    python adversarial_project.py
+    python -m unittest discover -v
+
+The extension sweep now runs from -6 to +6 so the review band's failure
+under larger shift is visible: coverage rises again while decided
+accuracy falls, because wrong readings leave the band (confident
+errors). Reference extension output regenerated.

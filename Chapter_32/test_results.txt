@@ -1,7 +1,9 @@
 test_failures (test_project.Tests.test_failures) ... ok
 test_fixture (test_project.Tests.test_fixture) ... ok
+test_prompts_shown_not_sent (test_project.Tests.test_prompts_shown_not_sent) ... ok
+test_schema_vs_content (test_project.Tests.test_schema_vs_content) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 4 tests in 0.001s
 
 OK

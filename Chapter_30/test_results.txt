@@ -1,7 +1,12 @@
+test_layer_norm (test_extension.T.test_layer_norm) ... ok
+test_mask_and_asymmetry (test_extension.T.test_mask_and_asymmetry) ... ok
+test_positional_encoding (test_extension.T.test_positional_encoding) ... ok
+test_positions_break_permutation_equivariance (test_extension.T.test_positions_break_permutation_equivariance) ... ok
+test_shapes (test_extension.T.test_shapes) ... ok
 test_mask (test_project.Tests.test_mask) ... ok
 test_output (test_project.Tests.test_output) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Ran 7 tests in 0.006s
 
 OK

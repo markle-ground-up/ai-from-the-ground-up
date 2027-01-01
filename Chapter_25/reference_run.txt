@@ -1,4 +1,7 @@
-numpy training time seconds 0.48356545099977666
+numpy median training time seconds 0.712528473999555 (runs: [0.7241, 0.6582, 0.7125], threads=1, warm-up excluded)
+Note: 2,410-parameter float64 full-batch eager loop; this time mostly measures per-operation dispatch overhead, not framework throughput. Do not quote it as a speed ranking.
 train (np.float64(0.11088750856575186), np.float64(0.978644382544104))
 validation (np.float64(0.15629059540382143), np.float64(0.9611111111111111))
 test (np.float64(0.1480335873919971), np.float64(0.9555555555555556))
+torch not available in this environment (torch); skipped, no timing recorded. Install it in its own environment to measure it.
+tensorflow not available in this environment (tensorflow); skipped, no timing recorded. Install it in its own environment to measure it.

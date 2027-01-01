@@ -11,7 +11,7 @@
 
 import unittest
 import numpy as np
-from evaluate_regression import metrics,descent,compare,adjusted_r2
+from evaluate_regression import metrics,descent,compare,adjusted_r2,margin_report
 from property_models import generate
 ## @brief Unit tests for this chapter's programs.
 class TestEvaluation(unittest.TestCase):
@@ -38,4 +38,11 @@ class TestEvaluation(unittest.TestCase):
     def test_selection(self):
         table,winner,result,p=compare(generate())
         self.assertEqual(winner,table.iloc[0]["model"]);self.assertEqual(len(p),48);self.assertTrue(np.isfinite(list(result.values())).all())
+    ## @brief Test: the winning margin is reported as the tie it is.
+    def test_margin_is_a_tie(self):
+        d=generate();table,winner,result,p=compare(d);r=margin_report(d,table)
+        self.assertEqual((r["first"],r["val_rows"],r["splits"]),(winner,48,20))
+        self.assertLess(r["margin"],0.01)
+        self.assertGreater(r["paired_se"],10*r["margin"])
+        self.assertTrue(0<r["first_wins"]<r["splits"])
 if __name__=="__main__":unittest.main()

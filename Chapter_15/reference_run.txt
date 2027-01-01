@@ -1,13 +1,16 @@
 (1797, 64) (1797, 8, 8) Split 1077 360 360
-           model  train_accuracy  val_accuracy
- forest 50 trees          1.0000        0.9778
-forest 100 trees          1.0000        0.9750
- forest 10 trees          0.9991        0.9278
-   tree depth 10          0.9926        0.8389
- tree depth None          1.0000        0.8333
-    tree depth 5          0.7084        0.6667
-    tree depth 2          0.3240        0.3139
-Winner: forest 50 trees test accuracy 0.9694444444444444
+           model  train_accuracy  val_accuracy  val_correct
+ forest 50 trees          1.0000        0.9778          352
+forest 100 trees          1.0000        0.9750          351
+ forest 10 trees          0.9991        0.9278          334
+   tree depth 10          0.9926        0.8389          302
+ tree depth None          1.0000        0.8333          300
+    tree depth 5          0.7084        0.6667          240
+    tree depth 2          0.3240        0.3139          113
+Margin: forest 50 trees leads forest 100 trees by 1 validation image(s) (352/360 vs 351/360) -- forest size has plateaued; this is seed/split noise, not a meaningful win. On a tie the cheaper forest would be preferred.
+forest 50 trees, validation correct across seeds 0-2: [351, 346, 349] (mean 348.7, SD 2.5)
+forest 100 trees, validation correct across seeds 0-2: [349, 352, 351] (mean 350.7, SD 1.5)
+Winner: forest 50 trees test accuracy 0.9694444444444444 (349/360)
 [[35  0  0  0  1  0  0  0  0  0]
  [ 0 34  1  0  0  1  0  0  0  0]
  [ 0  0 35  0  0  0  0  0  0  0]

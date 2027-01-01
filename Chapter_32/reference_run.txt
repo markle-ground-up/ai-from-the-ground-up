@@ -1,2 +1,3 @@
-baseline schema 2 status 1 source 1 all 0 of 4
-structured schema 4 status 4 source 4 all 4 of 4
+authored fixtures only; no live model was called or evaluated
+baseline schema 2 status_content 2 source_content 1 all 0 of 4 failures ['schema+content', 'schema+content', 'content', 'content']
+structured schema 4 status_content 4 source_content 4 all 4 of 4 failures ['none', 'none', 'none', 'none']

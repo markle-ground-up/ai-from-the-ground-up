@@ -21,3 +21,16 @@ Chapters 32–34 use authored output fixtures, deterministic retrieval and a det
 ## Validation status (29 December 2026; rerun 30 December 2026)
 
 This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+
+## Extension: projections, positions, minimal block (audit fix, issue #9)
+
+`extension_project.py` (see `Extension.md`) makes the extension
+reproducible from the companion alone: distinct Q/K/V projection
+matrices, sinusoidal positional encoding, and a minimal Transformer
+block (residual + layer norm + feed-forward), with hand-verifiable
+shapes, a causal-mask check, and a permutation-equivariance check
+showing why positions matter. Reference output:
+`reference_extension_run.txt`.
+
+    python extension_project.py
+    python -m unittest discover -v

@@ -11,7 +11,7 @@
 
 import unittest
 import numpy as np
-from pipelines_project import split,tune,semi_supervised,pipeline
+from pipelines_project import split,tune,semi_supervised,pipeline,margin_report
 ## @brief Unit tests for pipelines_project.py.
 class TestPipeline(unittest.TestCase):
     ## @brief Test: split.
@@ -32,6 +32,12 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(b,{"model__kernel":"rbf","model__C":1,"model__gamma":.1})
         self.assertAlmostEqual(f,.93064497288277)
         self.assertAlmostEqual(a,112/120)
+        # The winning margin is far inside fold-to-fold variation: the top
+        # configurations are tied, and the report must keep saying so.
+        m=margin_report(r)
+        self.assertLess(m["margin"],0.001)
+        self.assertGreater(m["best_std"],50*m["margin"])
+        self.assertGreater(len(m["tied_params"]),1)
     ## @brief Test: semi.
     def test_semi(self):
         n,p,b,s=semi_supervised()

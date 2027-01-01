@@ -1,4 +1,7 @@
-unigram test NLL 2.184396 perplexity 8.885285
-bigram test NLL 1.131395 perplexity 3.099977
+training sentences 10; held-out test sentences 3 (no test sentence appears in training)
+unigram training (in-sample) NLL 2.185816 perplexity 8.897904
+bigram training (in-sample) NLL 1.143968 perplexity 3.139199
+unigram held-out test NLL 2.374595 perplexity 10.74666
+bigram held-out test NLL 1.852915 perplexity 6.378386
 generated: temperature motor torque
 training transitions 40 test transitions 12

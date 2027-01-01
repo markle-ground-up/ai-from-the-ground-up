@@ -59,6 +59,25 @@ def tune():
     p=search.predict(Xte)
     return r,search.best_params_,search.best_score_,f1_score(yte,p,average="macro"),accuracy_score(yte,p)
 
+## @brief Quantify the gap between the top two grid configurations.
+#  @details A grid search always returns a "best" row, even when the lead is
+#           far smaller than fold-to-fold variation. This reports the margin
+#           next to the fold standard deviations and the one-standard-error
+#           band (best mean CV score minus its standard error across folds):
+#           every configuration inside that band is effectively tied with the
+#           nominal winner.
+#  @param r         CV results table from tune().
+#  @param n_splits  Number of CV folds.
+#  @return Dict with margin, fold SDs, one-SE threshold and tied configurations.
+def margin_report(r,n_splits=5):
+    ranked=r.sort_values("rank_test_score").reset_index(drop=True)
+    best,second=ranked.iloc[0],ranked.iloc[1]
+    threshold=best["mean_test_score"]-best["std_test_score"]/np.sqrt(n_splits)
+    tied=ranked[ranked["mean_test_score"]>=threshold]
+    return {"margin":float(best["mean_test_score"]-second["mean_test_score"]),
+            "best_std":float(best["std_test_score"]),"second_std":float(second["std_test_score"]),
+            "second_params":second["params"],"one_se_threshold":float(threshold),
+            "tied_params":list(tied["params"])}
 ## @brief Compare a model trained on 25% of the labels with self-training on the rest.
 #  @return Tuple (labeled count, pseudo-labeled count, baseline test macro F1, self-training test macro F1).
 def semi_supervised():
@@ -79,7 +98,14 @@ def semi_supervised():
 def main():
     r,b,cv,f,a=tune()
     print(r.sort_values("rank_test_score").to_string(index=False))
-    print("Best:",b,"CV macro F1:",cv,"Test macro F1:",f,"Test accuracy:",a)
+    m=margin_report(r)
+    print(f"Margin: the nominal best leads {m['second_params']} by {m['margin']:.6f} CV macro F1, "
+          f"against fold SDs of {m['best_std']:.4f} and {m['second_std']:.4f} -- effectively tied. "
+          f"{len(m['tied_params'])} configurations lie within one standard error of the best "
+          f"(>= {m['one_se_threshold']:.4f}), including simpler linear-kernel models; "
+          f"a one-standard-error rule would prefer one of those on simplicity grounds.")
+    print("Best (nominal):",b,"CV macro F1:",cv,"Test macro F1:",f,"Test accuracy:",a,
+          f"({int(round(a*120))}/120)")
     print("Semi-supervised (known,pseudo-labels,baseline F1,self-training F1):",semi_supervised())
     r.to_csv(HERE/"grid_results.csv",index=False)
     X,y=data();d=pd.DataFrame(X,columns=[f"feature_{i}" for i in range(X.shape[1])]);d["class"]=y

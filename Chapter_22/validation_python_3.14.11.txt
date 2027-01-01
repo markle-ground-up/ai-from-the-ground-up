@@ -8,3 +8,13 @@ Notebook chapter_22.ipynb: executed top to bottom, no errors
 Program output: identical to reference_run.txt.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Correction and rerun (1 January 2027, audit issue #8):
+Added average precision beside ROC AUC (max |z| 0.868, isolation forest
+0.718, LOF 1.000; baseline 0.10) and a prevalence transfer per method
+(precision about 0.023-0.029 at 0.1% prevalence). reference_run.txt and
+anomaly_comparison.csv (new average_precision column) were regenerated; the
+data CSVs are unchanged. Rerun on Python 3.12.3 (Linux) with NumPy 2.3.5,
+pandas 2.3.3 and scikit-learn 1.8.0: anomaly_project.py exit code 0, output
+identical to reference_run.txt; unit tests (python -m unittest discover -v):
+6 run, all passed. See test_results.txt.

@@ -1,7 +1,12 @@
+test_invalid_inputs (test_extension.T.test_invalid_inputs) ... ok
+test_one_percent (test_extension.T.test_one_percent) ... ok
+test_precision_rises_with_prevalence (test_extension.T.test_precision_rises_with_prevalence) ... ok
+test_baselines (test_project.Tests.test_baselines) ... ok
 test_metrics (test_project.Tests.test_metrics) ... ok
+test_prevalence_transfer (test_project.Tests.test_prevalence_transfer) ... ok
 test_selection (test_project.Tests.test_selection) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 7 tests in 0.002s
 
 OK

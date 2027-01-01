@@ -1,7 +1,11 @@
-test_deny (test_project.Tests.test_deny) ... ok
+test_approval_must_be_bound_token (test_extension.T.test_approval_must_be_bound_token) ... ok
+test_instruction_text_has_no_authority (test_extension.T.test_instruction_text_has_no_authority) ... ok
+test_released_content_labelled_untrusted (test_extension.T.test_released_content_labelled_untrusted) ... ok
+test_approval_binding_and_replay (test_project.Tests.test_approval_binding_and_replay) ... ok
 test_release (test_project.Tests.test_release) ... ok
+test_uniform_denial_no_oracle (test_project.Tests.test_uniform_denial_no_oracle) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 6 tests in 0.003s
 
 OK

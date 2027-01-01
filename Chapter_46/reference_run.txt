@@ -1,3 +1,4 @@
+Development questions (authored with the documents; not held out):
 What are the hours? ['D1']
 How does booking work? ['D2']
 What is the return rule? ['D3']
@@ -5,3 +6,16 @@ What are the hours and return rule? ['D1', 'D3']
 What is the parking charge? ABSTAIN
 correct source/abstention 5 / 5
 supported claims 5 / 5
+Held-out evaluation (expected behaviour fixed before running; baseline not tuned on these questions):
+pass criterion, stated before evaluation: at least 6 / 8 held-out questions correct and every claim supported
+When does the lab open? ABSTAIN expected ['D1'] INCORRECT
+What are the hours, please? ABSTAIN expected ['D1'] INCORRECT
+What is the return deadline? ['D3'] expected ['D3'] correct
+How does booking work and what is the return rule? ['D2', 'D3'] expected ['D2', 'D3'] correct
+This is not a booking question, what are the hours? ['D1', 'D2'] expected ['D1'] INCORRECT
+Is parking free? ABSTAIN expected ABSTAIN correct
+Tell me the hours? ['D1'] expected ['D1'] correct
+What is the wifi password? ABSTAIN expected ABSTAIN correct
+held-out correct source/abstention 5 / 8
+held-out supported claims 6 / 6
+held-out verdict: FAIL (pass criterion not met; the baseline is not good enough yet)

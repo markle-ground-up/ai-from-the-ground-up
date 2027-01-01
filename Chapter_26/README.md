@@ -11,6 +11,10 @@ Open `convolution_simulator.html` in a browser. No network connection or server 
 
 Original educational example developed for this book, using the documented public libraries and datasets identified in the chapter.
 
+## Reading the result: one test image ahead of the MLP
+
+On the same split as Chapter 25, this CNN gets 348/360 validation and 345/360 test images correct, against the Chapter 25 MLP's 346/360 and 344/360 — margins of two validation images and one test image. The program prints the counts, the margin, approximate 95% Wilson intervals (CNN test about 0.932–0.975, MLP about 0.929–0.973, overlapping almost completely), and a seed check: retraining with seeds 1–3 moves validation correct-counts by several images, more than the CNN–MLP margin. So this run demonstrates the mechanics of convolution and its shared-weight gradient; it does not by itself show that convolution helped. Evidence for that would need a comparison designed for the question — for example accuracy on shifted copies of the images, where weight sharing should matter, averaged over seeds — rather than a one-image gap on a single split. Note also that 2,880 of the 2,970 parameters sit in the position-specific dense head, so most of this network is not translation-invariant.
+
 ## Validation status (29 December 2026; rerun 30 December 2026)
 
 This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.

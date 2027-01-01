@@ -89,6 +89,14 @@ class TestProject(unittest.TestCase):
         neuron,_=m.train_neuron(train); selection=m.select_review_model(val,threshold,neuron)
         self.assertEqual(selection["selected"],"neuron")
         self.assertEqual(selection["validation_accuracy"]["neuron"],1)
+        # The selection margin is weak evidence and must be reported as such:
+        # 2 discordant rows out of 24, exact McNemar p=0.5.
+        self.assertEqual(selection["validation_rows"],24)
+        self.assertEqual(selection["margin_rows"],2)
+        self.assertEqual(selection["discordant"],{"neuron_only":2,"threshold_only":0})
+        self.assertEqual(selection["mcnemar_exact_p"],0.5)
+        # The anomaly alert count is in-sample calibration, labelled in output.
+        self.assertIn("in-sample",m.anomaly_report(model,cutoff,val)["calibration"])
         # At least one validation fixture has different predictions; exercise that exact case.
         disagreement=next(r for r in val if m.neuron_predict(neuron,r)!=int(r["vibration"]>=threshold))
         actual=m.inspect_reading(disagreement,model,threshold,cutoff,neuron,selection["selected"])

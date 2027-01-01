@@ -1,0 +1,7 @@
+# Author-laptop TensorFlow environment record (29 December 2026), for
+# the separate .venv-tensorflow environment. Not installed by any
+# script here. NumPy 2.3.5 resolved an import failure in this
+# environment; do not automatically upgrade it.
+numpy==2.3.5
+scikit-learn==1.10.0
+tensorflow==2.22.1

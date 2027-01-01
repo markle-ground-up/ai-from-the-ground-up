@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below; confirm your intended platform before publication.
+Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -24,3 +24,23 @@ This folder was run on the book target, Python 3.14.11, with the pinned packages
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+## MQTT scope of this companion (audit fix, issue #9)
+
+Simulated in code, with fictional data and no broker or network:
+wildcard topic filters (`+` matches one level, a final `#` matches the
+rest) in `iot_project.LocalRouter`; QoS 0/1/2 delivery semantics
+(including the duplicate a lost QoS 1 acknowledgement causes, so
+receivers must deduplicate by sequence number) and retained messages
+for late subscribers in `extension_project.py`. Non-finite readings
+(NaN/inf) are counted invalid by `aggregate()`, never averaged.
+
+Not simulated: a real broker or wire protocol, sessions/clean-session,
+last-will, keep-alive, authentication, or TLS. Those need a real MQTT
+broker and are named here so the gap is explicit, not hidden.
+
+Run (any platform, standard library only):
+
+    python iot_project.py
+    python extension_project.py
+    python -m unittest discover -v

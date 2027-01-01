@@ -23,7 +23,7 @@ A checkpoint is a full working copy of the same local application. Each row iden
 | Fitted threshold | Vibration >= 3.2, fitted on training labels | 22/24 | 21/24 |
 | Neuron | Vibration and temperature, trained on training data | 24/24 | 23/24 |
 
-The threshold gains one validation observation over the hand rule but does not gain any on the reserved test. The neuron is selected on validation, not on its test result. Scores on this small synthetic split do not establish generalization.
+The threshold gains one validation observation over the hand rule but does not gain any on the reserved test. The neuron is selected on validation, not on its test result. Scores on this small synthetic split do not establish generalization. The selection margin is 2 of 24 validation rows (discordant pairs: neuron-only 2, threshold-only 0; exact McNemar p=0.5, reported in `review_selection`), and the same 24 validation rows also evaluate the regression and calibrate the anomaly cutoff at their own 90th residual percentile — so the validation alert count is in-sample calibration, not measured performance. Treat the neuron's selection as a frozen procedural choice on weak evidence, not as proof it beats the threshold.
 
 The final test results are already visible in the reference files for reproducibility; a learner who has inspected them and then changes the design must use a fresh reserved set for a new independent claim.
 

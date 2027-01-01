@@ -1,0 +1,27 @@
+X shape (3, 4) Wq/Wk/Wv shape (4, 4)
+positional encoding (d=4)
+ [[ 0.      1.      0.      1.    ]
+ [ 0.8415  0.5403  0.01    1.    ]
+ [ 0.9093 -0.4161  0.02    0.9998]]
+Q
+ [[1.  0.  0.  0. ]
+ [0.  0.5 0.  0. ]
+ [1.  0.5 0.  1. ]] 
+K
+ [[0. 1. 0. 0.]
+ [1. 0. 0. 0.]
+ [1. 1. 0. 1.]] 
+V
+ [[2.  0.  0.  0. ]
+ [0.  1.  0.  0. ]
+ [2.  1.  0.  0.5]]
+causal attention weights (note: not symmetric, Q != K)
+ [[1.     0.     0.    ]
+ [0.5622 0.4378 0.    ]
+ [0.1999 0.2567 0.5434]]
+block output shape (3, 4) 
+ [[ 1.4614  0.1975 -1.3034 -0.3555]
+ [ 0.8384  1.0437 -1.4082 -0.4739]
+ [ 1.5595 -0.528  -1.1311  0.0996]]
+permutation-equivariant without positions: True
+permutation-equivariant with positions: False

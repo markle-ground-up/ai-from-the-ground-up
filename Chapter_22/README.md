@@ -5,6 +5,27 @@
 Use Python 3.14.11 in a virtual environment. Install with `python -m pip install -r requirements.txt`. Run `python anomaly_project.py` in this folder. Run `python -m unittest discover -v` for automated checks. The notebook uses the same project module. Open it in Jupyter or VS Code from this folder. The reference outputs reflect the pinned versions; numerical results can vary slightly by platform.
 Dataset: original synthetic examples with known simulation outcomes used only for evaluation. No actual equipment measurements.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Interpreting the headline numbers
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+Average precision is now reported beside ROC AUC (its no-skill baseline is
+the prevalence, 0.10). ROC AUC makes the methods look almost identical
+(0.978 / 0.982 / 1.000), but average precision separates them: max |z| 0.868,
+isolation forest 0.718, LOF 1.000. The isolation forest's F1 edge over LOF
+(0.870 vs 0.851) comes from one fewer false positive at the calibrated
+threshold (6 vs 7), not from better ranking — its ranking is the weakest.
+For rare-event detection, report a precision-recall summary, not ROC AUC
+alone.
+
+The test set is 10% anomalies, which flatters precision. The program prints
+a prevalence transfer holding each method's sensitivity and specificity
+fixed: at 1% prevalence precision falls to about 0.20-0.23, and at 0.1% to
+about 0.023-0.029 — roughly 34-43 alerts per true anomaly. Worked check for
+the isolation forest at 0.1%: sensitivity 1, false-positive rate 6/180, so
+precision = 0.001 / (0.001 + (6/180)*0.999) = about 0.029. A 95th-percentile
+calibration threshold means about a 5% false-alarm rate by design; choose
+the percentile from an alert budget at the operational prevalence, not by
+habit. See Chapters 17 and 41 for the same base-rate arithmetic.
+
+## Validation status (29 December 2026; rerun 30 December 2026; corrected 1 January 2027)
+
+This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. On 1 January 2027 average precision and the prevalence transfer were added, the reference output and anomaly_comparison.csv were regenerated, and test discovery now runs 6 tests; see the correction in validation_python_3.14.11.txt.

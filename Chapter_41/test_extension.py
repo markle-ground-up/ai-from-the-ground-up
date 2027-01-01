@@ -19,4 +19,11 @@ class T(unittest.TestCase):
     ## @brief Test: precision rises with prevalence.
     def test_precision_rises_with_prevalence(self):
         self.assertLess(rates(0.01)[3], rates(0.5)[3])
+    ## @brief Test: invalid inputs are rejected instead of giving precision > 1.
+    def test_invalid_inputs(self):
+        for bad in ((-0.1,), (1.1,), (0.01, 1.5), (0.01, 0.9, -0.5)):
+            with self.assertRaises(ValueError):
+                rates(*bad)
+        with self.assertRaises(ValueError):  # no alerts: precision undefined
+            rates(0.01, sensitivity=0, specificity=1)
 if __name__ == "__main__": unittest.main()

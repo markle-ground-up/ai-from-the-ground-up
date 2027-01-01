@@ -52,9 +52,14 @@ Skip the installation line when no requirements file exists or when it specifies
 - history/: dated development and validation records from the drafts of the book. They describe what was tested at the time and are kept as evidence; you do not need them to use the companion.
 
 ## Measured, simulated and untested
-- Measured: program outputs, unit tests and notebook runs on Linux with CPython 3.14.11 (RELEASE_1_0_VALIDATION.md); the author's Windows 11 run of check_platform.py; all four sketches on the author's Maker Pi RP2040 (Chapters 3, 37 and 47); Chapter 3 timings in shared cloud workspaces; the Chapter 25 laptop report.
+- Measured: program outputs, unit tests and notebook runs on Linux with CPython 3.14.11 (RELEASE_1_0_VALIDATION.md); the author's Windows 11 run of check_platform.py; the Maker Pi RP2040 sketches in Chapters 37 and 47 on the author's board (the Chapter 3 sketch is compile-checked only: not uploaded, not timed — see Chapter_03/README.md); Chapter 3 timings in shared cloud workspaces; the Chapter 25 laptop report.
 - Simulated: synthetic datasets, mock sensors, fictional records and mock-LLM adapters. They show that the code works as described, not how a real system performs.
 - Not yet tested: macOS; board timing jitter and stress; hosted notebook services; live local LLMs.
 
 ## Integrity
-MANIFEST.sha256 lists a SHA-256 checksum for every file in this release. Original reference outputs and test logs are retained.
+MANIFEST.sha256 lists a SHA-256 checksum for every file tracked in this repository except itself,
+so it verifies a fresh git clone (or an archive of one): run `sha256sum -c MANIFEST.sha256` from the
+repository root before running any chapter program, since several programs rewrite their output files
+in place. It does not cover untracked or ignored files (for example platform-check reports). Line
+endings are normalized to LF by .gitattributes, and the checksums are of the LF form. Original
+reference outputs and test logs are retained.

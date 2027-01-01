@@ -1,5 +1,6 @@
 {
   "anomaly": {
+    "calibration": "in-sample: cutoff is the 90th percentile of these same validation residuals",
     "cutoff": 2.032004015962549,
     "validation_alerts": 2
   },

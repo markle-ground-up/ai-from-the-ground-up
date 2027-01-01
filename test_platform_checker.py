@@ -36,7 +36,7 @@ class TestComparison(unittest.TestCase):
     ## @brief Benchmark timing can vary; matrix size and requested thread count cannot.
     def test_matrix(self):
         a=fixture("Chapter_03/reference_run.txt")
-        b=a.replace("0.084 ms","0.112 ms")
+        b=a.replace("0.158 ms","0.112 ms")
         self.assertTrue(compare_program(a,b,"Chapter_03","benchmark.py").startswith("differs"))
         self.assertTrue(compare_program(a,b.replace("128  1  [1]","128  2  [1]"),"Chapter_03","benchmark.py").startswith("UNEXPECTED"))
         self.assertTrue(compare_program(a,b.replace("128  1  [1]","129  1  [1]"),"Chapter_03","benchmark.py").startswith("UNEXPECTED"))

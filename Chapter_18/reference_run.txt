@@ -11,5 +11,6 @@
         {'model__C': 1, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.895193    4.407159e-02          0.982849               10
        {'model__C': 10, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.880227    4.059508e-02          1.000000               11
       {'model__C': 0.1, 'model__gamma': 1, 'model__kernel': 'rbf'}         0.222222    2.775558e-17          0.229354               12
-Best: {'model__C': 1, 'model__gamma': 0.1, 'model__kernel': 'rbf'} CV macro F1: 0.9558838349253309 Test macro F1: 0.93064497288277 Test accuracy: 0.9333333333333333
+Margin: the nominal best leads {'model__C': 1, 'model__gamma': 'scale', 'model__kernel': 'rbf'} by 0.000255 CV macro F1, against fold SDs of 0.0253 and 0.0333 -- effectively tied. 6 configurations lie within one standard error of the best (>= 0.9446), including simpler linear-kernel models; a one-standard-error rule would prefer one of those on simplicity grounds.
+Best (nominal): {'model__C': 1, 'model__gamma': 0.1, 'model__kernel': 'rbf'} CV macro F1: 0.9558838349253309 Test macro F1: 0.93064497288277 Test accuracy: 0.9333333333333333 (112/120)
 Semi-supervised (known,pseudo-labels,baseline F1,self-training F1): (120, 306, 0.9226415712483824, 0.9000091490547363)

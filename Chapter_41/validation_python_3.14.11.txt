@@ -8,3 +8,17 @@ Notebook Chapter_41_Experiment.ipynb: executed top to bottom, no errors
 Program output: identical to reference_run.txt.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Correction and rerun (1 January 2027, audit issues #3 and #8):
+The 2-test count above was wrong for discovery and omitted the extension
+program; this chapter is standard-library only, so the package list above is
+not required to run it. Changes: candidate thresholds are now every distinct
+validation score (selected 3, validation cost 3, vs alert-all 4 and
+alert-none 12; previously 3.5/4.5/5.5 selected 3.5 at cost 6), trivial
+baselines are printed beside the selected policy, a prevalence transfer for
+the selected detector was added (precision about 0.011 at 1% prevalence), and
+rates() now rejects inputs outside [0, 1]. reference_run.txt was regenerated;
+reference_extension_run.txt is unchanged. Rerun on Python 3.12.3 (Linux):
+detection_project.py and extension_project.py exit code 0, outputs identical
+to the reference files; unit tests (python -m unittest discover -v): 7 run,
+all passed. See test_results.txt.

@@ -1,4 +1,12 @@
-           model  threshold  TN  FP  FN  TP  precision  recall       F1  ROC_AUC
-  Max absolute z   1.914815 174   6   4  16   0.727273     0.8 0.761905 0.977778
-Isolation forest   0.567826 174   6   0  20   0.769231     1.0 0.869565 0.981667
-     LOF novelty   1.433150 173   7   0  20   0.740741     1.0 0.851064 1.000000
+           model  threshold  TN  FP  FN  TP  precision  recall       F1  ROC_AUC  average_precision
+  Max absolute z   1.914815 174   6   4  16   0.727273     0.8 0.761905 0.977778           0.867994
+Isolation forest   0.567826 174   6   0  20   0.769231     1.0 0.869565 0.981667           0.718414
+     LOF novelty   1.433150 173   7   0  20   0.740741     1.0 0.851064 1.000000           1.000000
+Average precision baseline at this prevalence (20/200): 0.10.
+ROC AUC is near 1 for every method, but average precision shows the
+isolation forest ranking is the weakest; its F1 edge is one fewer FP.
+Prevalence transfer, holding each method's sensitivity/specificity fixed:
+  Max absolute z : p=0.100 precision 0.7273 (1.4 alerts/true); p=0.010 precision 0.1951 (5.1 alerts/true); p=0.001 precision 0.0235 (42.6 alerts/true)
+  Isolation forest : p=0.100 precision 0.7692 (1.3 alerts/true); p=0.010 precision 0.2326 (4.3 alerts/true); p=0.001 precision 0.0292 (34.3 alerts/true)
+  LOF novelty : p=0.100 precision 0.7407 (1.3 alerts/true); p=0.010 precision 0.2062 (4.8 alerts/true); p=0.001 precision 0.0251 (39.8 alerts/true)
+At 0.1% prevalence expect roughly 34-43 alerts per true anomaly.
