@@ -12,3 +12,5 @@ Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1
 Round 3 revalidation, 1 January 2027: On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: edge_project.py matched its reference output exactly; extension_project.py matched its reference output exactly. Unit-test discovery ran 6 tests, all passed (see test_results.txt). The notebook Chapter_36_Experiment.ipynb ran top to bottom without errors. The code uses only the Python standard library. The package list near the top of this file describes the whole test environment, not what this chapter needs. This note supersedes any earlier test count or 'not yet rerun' statement above.
 
 Corrections after Muse's verification, 1 January 2027 (Python 3.14.11, Linux): traffic() rejects infinite values and fractional device counts; latency() rejects non-finite parts; tests extended. Full check_platform.py run: 69 programs, 0 unexpected differences; 48 suites, 286 tests, 0 failures.
+
+Corrections after Muse's round 4 verification, 1 January 2027 (Python 3.14.11): see pull request #17.

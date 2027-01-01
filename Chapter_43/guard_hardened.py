@@ -92,7 +92,7 @@ class Guard:
         # Fail closed on malformed input: the same uniform denial, never a crash
         # (added 1 January 2027). The audit log records safe text only.
         if not all(isinstance(x, str) for x in (principal, action, source, answer)) \
-                or isinstance(now, bool) or not isinstance(now, (int, float)) or not math.isfinite(now):
+                or isinstance(now, bool) or not isinstance(now, (int, float)) or not (isinstance(now, int) or math.isfinite(now)):
             return self._deny(repr(principal)[:40], repr(action)[:40], repr(source)[:40],
                               "malformed_request")
         if PRINCIPALS.get(principal) != "reviewer":
@@ -112,7 +112,7 @@ class Guard:
                 (principal, action, source, answer):
             return self._deny(principal, action, source, "approval_bound_to_other_request")
         if isinstance(token["expires"], bool) or not isinstance(token["expires"], (int, float)) \
-                or not math.isfinite(token["expires"]):
+                or not (isinstance(token["expires"], int) or math.isfinite(token["expires"])):
             return self._deny(principal, action, source, "invalid_approval_token")
         if now > token["expires"]:
             return self._deny(principal, action, source, "approval_expired")

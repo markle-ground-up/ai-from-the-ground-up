@@ -6,13 +6,14 @@ Each finding has one disposition:
 
 - **Fixed in PR #13** or **Fixed in this pull request**: the companion now behaves or reads correctly.
 - **Documented beside print**: the function is printed in the book, so it is unchanged; the chapter README states the limit.
+- **Documented (round 4)**: a caveat was added to the chapter README. This means the reader is warned, not that the underlying limitation was removed.
 - **Covered in the book**: the book text (which the audit could not see) already covers the point.
 - **Partly** / **Records part fixed**: the part named is fixed; the rest is deferred.
 - **Deferred**: not changed yet. Most are teaching improvements or authoring decisions; Muse's verification notes that about 40 of them could be closed with a README note or extra output, as other findings were.
 
 Labels were revised on 1 January 2027 after Muse's verification: where a fix closed only part of a finding it is now marked Partly, and the part left open is named.
 
-Totals (revised 1 January 2027 after round 4): Deferred 107, Documented 78, Partly 75, Fixed 38, Covered in the book 3.
+Totals (revised 1 January 2027 after round 4; 'Partly documented' counted as Partly): Deferred 107, Documented 77, Partly 76, Fixed 38, Covered in the book 3.
 
 No printed program or output was changed.
 

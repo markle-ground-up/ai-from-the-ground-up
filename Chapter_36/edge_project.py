@@ -19,7 +19,7 @@ import math
 #  @return Bytes sent.
 #  @throws ValueError if a parameter is negative.
 def traffic(n,rate,payload,seconds=3600):
-    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in (n,rate,payload,seconds)) \
+    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not (isinstance(x,int) or math.isfinite(x)) for x in (n,rate,payload,seconds)) \
             or isinstance(n,float) and not n.is_integer():  # input check added 1 January 2027
         raise ValueError("numeric parameters required")
     if min(n,rate,payload,seconds)<0: raise ValueError("nonnegative parameters required")
@@ -30,7 +30,7 @@ def traffic(n,rate,payload,seconds=3600):
 #  @throws ValueError if a component is negative.
 def latency(parts):
     if not parts: raise ValueError("at least one latency component required")
-    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in parts):
+    if any(isinstance(x,bool) or not isinstance(x,(int,float)) or not (isinstance(x,int) or math.isfinite(x)) for x in parts):
         raise ValueError("finite numeric latencies required")  # input check added 1 January 2027
     if any(x<0 for x in parts): raise ValueError("nonnegative latency required")
     return sum(parts)

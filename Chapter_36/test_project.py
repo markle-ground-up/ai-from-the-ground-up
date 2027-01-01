@@ -29,3 +29,5 @@ class Tests(unittest.TestCase):
         for bad in ((2.5,1,20,16),(float('inf'),1,20,16)):
             with self.assertRaises(ValueError): traffic(*bad)
         with self.assertRaises(ValueError): latency([float('nan')])
+        self.assertEqual(latency([10**400]),10**400)  # huge ints are finite, no OverflowError
+        self.assertEqual(traffic(10**400,1,1,1),10**400)
