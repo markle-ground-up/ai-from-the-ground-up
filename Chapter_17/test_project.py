@@ -50,5 +50,8 @@ class TestMetrics(unittest.TestCase):
     def test_input_checks_2027(self):
         for bad in ([],[0,2,2]):
             with self.assertRaises(ValueError): all_negative_accuracy(bad)
-        self.assertEqual(measure([1,1],[0.9,0.8])['specificity'],0.0)
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # sklearn warns that only one class is present
+            self.assertEqual(measure([1,1],[0.9,0.8])['specificity'],0.0)
 if __name__=="__main__":unittest.main()

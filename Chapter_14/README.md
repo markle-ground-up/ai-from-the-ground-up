@@ -8,4 +8,4 @@ Dataset: synthetic original data, not actual equipment readings.
 
 ## Validation status (revalidated 1 January 2027)
 
-On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: knn_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook chapter_14.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: knn_project.py matched its reference output exactly. Unit-test discovery ran 5 tests, all passed (see test_results.txt). The notebook chapter_14.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy, pandas, scikit-learn; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.

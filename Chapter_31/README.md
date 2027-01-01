@@ -22,7 +22,7 @@ Chapters 32–34 use authored output fixtures, deterministic retrieval and a det
 
 The program prints a two-line note after the book's four lines, marking where the familiar-text example ends and the held-out evaluation begins.
 
-The first two lines of output are the book's worked example (Section 31.3): the three reserved test sentences also occur among the training sentences, so, as the book says, their scores show the probability calculation on familiar text, not generalization. The program now also scores three held-out sentences that do not occur in training (a unit test checks this): two recombine known words in unseen orders and one contains the unseen word "voltage", which maps to `<unk>`.
+The first four lines of output are the book's example: Section 31.3 prints the two NLL and perplexity lines and the 40/12 transition counts, and the third line is a sample generated sentence. In that example the three reserved test sentences also occur among the training sentences, so, as the book says, their scores show the probability calculation on familiar text, not generalization. The program now also scores three held-out sentences that do not occur in training (a unit test checks this): two recombine known words in unseen orders and one contains the unseen word "voltage", which maps to `<unk>`.
 
 | Model | Book test perplexity (sentences also in training) | Held-out perplexity |
 | --- | --- | --- |

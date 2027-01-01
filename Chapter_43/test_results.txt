@@ -6,12 +6,13 @@ test_instruction_text_has_no_authority (test_extension_hardened.T.test_instructi
 test_released_content_labelled_untrusted (test_extension_hardened.T.test_released_content_labelled_untrusted) ... ok
 test_approval_binding_and_replay (test_hardened.Tests.test_approval_binding_and_replay) ... ok
 test_malformed_input_fails_closed (test_hardened.Tests.test_malformed_input_fails_closed) ... ok
+test_nonfinite_and_nonascii_denied (test_hardened.Tests.test_nonfinite_and_nonascii_denied) ... ok
 test_release (test_hardened.Tests.test_release) ... ok
 test_uniform_denial_no_oracle (test_hardened.Tests.test_uniform_denial_no_oracle) ... ok
 test_deny (test_project.Tests.test_deny) ... ok
 test_release (test_project.Tests.test_release) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.001s
+Ran 13 tests in 0.001s
 
 OK

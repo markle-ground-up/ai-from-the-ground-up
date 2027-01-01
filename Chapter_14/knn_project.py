@@ -59,6 +59,7 @@ def main():
     print("Selected scaled,k:",key,"test accuracy:",acc)
     print("Confusion matrix:",confusion_matrix(p.component_class,p.predicted_class,labels=["A","B","C"]).tolist())
     margin_note(d,results,key)
+    results.to_csv(HERE/"validation_results.csv",index=False);p.to_csv(HERE/"test_predictions.csv",index=False)
 ## @brief Print how wide the validation margin is and how much the final refit moved the test score
 #  (added 1 January 2027).
 #  @param d        Full dataset.
@@ -88,5 +89,4 @@ def wilson(k,n,z=1.959963984540054):
     phat=k/n;den=1+z*z/n;centre=(phat+z*z/(2*n))/den
     half=z*((phat*(1-phat)/n+z*z/(4*n*n))**.5)/den
     return centre-half,centre+half
-    results.to_csv(HERE/"validation_results.csv",index=False);p.to_csv(HERE/"test_predictions.csv",index=False)
 if __name__=="__main__":main()

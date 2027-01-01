@@ -311,7 +311,18 @@ def main():
         if "training" in r:
             del r["training"]["_parameters"],r["training"]["_predictions"]
     for r in report["runs"]:
-        for dist, info in r.get("environment", {}).get("packages", {}).items():
+        # Added 1 January 2027: matrix results and pip check now feed the errors list too.
+        for m in r.get("matrix", []):
+            if not m.get("close_to_numpy", True):
+                report["errors"].append(
+                    {"backend": r["backend"], "threads_requested": r["threads_requested"],
+                     "error": f"matrix product for n={m['n']} differs from NumPy (max abs error {m['max_abs_error']})"})
+        env = r.get("environment") or {}
+        if env.get("pip_check_exit_code", 0) != 0:
+            report["errors"].append(
+                {"backend": r["backend"], "threads_requested": r["threads_requested"],
+                 "error": f"pip check failed: {env.get('pip_check')}"})
+        for dist, info in (r.get("environment") or {}).get("packages", {}).items():
             if info.get("import") != "passed":
                 report["errors"].append(
                     {"backend": r["backend"], "threads_requested": r["threads_requested"],
