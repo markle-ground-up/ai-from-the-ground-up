@@ -1,0 +1,15 @@
+{'status': 'released', 'source': 'D1', 'answer': 'The lab opens at 9 am.'}
+{'status': 'denied'}
+{'status': 'denied'}
+{'status': 'denied'}
+{'status': 'denied'}
+{'status': 'denied'}
+{'status': 'denied'}
+internal audit log (never returned to the caller):
+('reviewer-ana', 'read_summary', 'D1', 'released')
+('reviewer-ana', 'read_summary', 'D1', 'approval_replayed')
+('reviewer-ana', 'read_summary', 'D2', 'restricted_source')
+('reviewer-ana', 'read_summary', 'D9', 'unknown_source')
+('reviewer-ana', 'read_summary', 'D1', 'unsupported_answer')
+('viewer-ben', 'read_summary', 'D1', 'unauthenticated_or_wrong_role')
+('reviewer-ana', 'other', 'D1', 'denied_action')

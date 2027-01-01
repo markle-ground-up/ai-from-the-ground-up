@@ -25,3 +25,21 @@ Choose one fictional system and write an acceptance criterion for each protectiv
 
 ## Check your understanding (with answer)
 If impact changes from 3 to 2 with likelihood 3, the priority becomes 6. The revised ordering needs an explanation.
+
+## Authorization and scope worksheet (fictional targets only)
+Before any security testing: only test systems you own or have explicit
+written permission to test. Complete this for a fictional lab, then check
+your decisions against `authorization_project.py`.
+
+| Check | Your fictional entry |
+| --- | --- |
+| System owner and written permission on file? | |
+| Targets named in scope (and explicitly out of scope) | |
+| Actions allowed (and actions never allowed) | |
+| Time window and stop/escalation contact | |
+| Data handling, reporting and cleanup agreed? | |
+
+Decide, with a reason: (a) reading logs on a named lab host inside the
+window; (b) the same action on a host not named; (c) modifying records
+when only reading was authorized; (d) work after the window expires.
+Answers: only (a) is in scope; stop and ask the owner for the rest.

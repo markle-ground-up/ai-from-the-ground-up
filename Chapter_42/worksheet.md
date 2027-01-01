@@ -25,3 +25,14 @@ Compare accuracy and coverage on invented calibration scenarios using the same f
 
 ## Check your understanding (with answer)
 If 18 of 20 records receive decisions, coverage is 90%; it does not reveal how many decisions are correct.
+
+## Evasion budget and model protection (fictional toy model)
+- Run `adversarial_project.py`. At which perturbation budget does the
+  first fictional point flip, and why does a larger budget flip more?
+  How is this worst-case choice different from a prespecified
+  calibration offset?
+- Which protection stops a replaced model artifact, which stops an
+  unauthorized user, and which bounds repeated probing? (Checksum,
+  access control, rate limit -- match each to its threat.)
+- Extend the offset sweep to +6: why does coverage rise while decided
+  accuracy falls, and what monitoring would catch that in practice?

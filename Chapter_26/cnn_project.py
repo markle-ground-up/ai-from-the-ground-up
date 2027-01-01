@@ -29,9 +29,10 @@ def data():
     tr,va=train_test_split(dev,test_size=.25,stratify=y[dev],random_state=42)
     return patches(X),y,tr,va,te
 ## @brief Create the initial convolution and output weights.
+#  @param seed  Seed for initialization (26 is the original configuration).
 #  @return List [K, b, W, c].
-def init():
-    r=np.random.default_rng(26);return [r.normal(0,.3,(9,8)),np.zeros(8),r.normal(0,.1,(288,10)),np.zeros(10)]
+def init(seed=26):
+    r=np.random.default_rng(seed);return [r.normal(0,.3,(9,8)),np.zeros(8),r.normal(0,.1,(288,10)),np.zeros(10)]
 ## @brief Run the convolution, ReLU and output layers.
 #  @param A  Patch array.
 #  @param p  Network parameters.
@@ -52,19 +53,42 @@ def loss_grad(A,y,p):
 ## @brief Train the network with mini-batch gradient descent.
 #  @param epochs  Number of passes.
 #  @param lr      Learning rate.
+#  @param seed    Seed for initialization and shuffling (26 is the original).
 #  @return Trained parameters.
-def train(epochs=40,lr=.12):
-    A,y,tr,va,te=data();r=np.random.default_rng(26);p=init()
+def train(epochs=40,lr=.12,seed=26):
+    A,y,tr,va,te=data();r=np.random.default_rng(seed);p=init(seed)
     for _ in range(epochs):
         order=r.permutation(tr)
         for st in range(0,len(order),64):
             ids=order[st:st+64];_,g=loss_grad(A[ids],y[ids],p);p=[a-lr*b for a,b in zip(p,g)]
     return p
+## @brief Approximate 95% Wilson interval for a correct-count.
+#  @param correct  Number correct.
+#  @param n        Number of examples.
+#  @return Tuple (lower, upper) bounds for the accuracy.
+def wilson(correct,n):
+    z=1.959964;p=correct/n;d=1+z*z/n
+    centre=(p+z*z/(2*n))/d;half=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/d
+    return float(centre-half),float(centre+half)
+## @brief Chapter 25 MLP correct-counts on this same split (its reference_run.txt:
+#  validation 0.9611, test 0.9556, of 360 each). A baseline, not a target.
+MLP_VALIDATION_CORRECT=346
+MLP_TEST_CORRECT=344
 ## @brief Train the network and print the accuracy on each split.
 def main():
-    A,y,tr,va,te=data();p=train()
+    A,y,tr,va,te=data();p=train();counts={}
     for name,ids in [('train',tr),('validation',va),('test',te)]:
-        print(name,np.mean(forward(A[ids],p)[2].argmax(1)==y[ids]))
+        counts[name]=int((forward(A[ids],p)[2].argmax(1)==y[ids]).sum())
+        print(name,counts[name]/len(ids),f"({counts[name]}/{len(ids)})")
     print('parameters',sum(a.size for a in p))
+    lo,hi=wilson(counts['test'],len(te));mlo,mhi=wilson(MLP_TEST_CORRECT,len(te))
+    print(f"Margin: CNN test {counts['test']}/{len(te)} vs Chapter 25 MLP {MLP_TEST_CORRECT}/{len(te)} "
+          f"on the same split -- a difference of {counts['test']-MLP_TEST_CORRECT} test image(s); "
+          f"validation {counts['validation']}/{len(va)} vs MLP {MLP_VALIDATION_CORRECT}/{len(va)}. "
+          f"95% Wilson intervals overlap almost completely (CNN {lo:.3f}-{hi:.3f}, MLP {mlo:.3f}-{mhi:.3f}), "
+          f"so this run does not show that convolution helped.")
+    seeds=[int((forward(A[va],train(seed=s))[2].argmax(1)==y[va]).sum()) for s in (1,2,3)]
+    print(f"Seed check (validation correct, seeds 1-3): {seeds} vs {counts['validation']} for seed 26 "
+          f"-- seed variation alone is several images, larger than the CNN-MLP margin.")
     np.savez(HERE/'trained_weights.npz',*p)
 if __name__=='__main__':main()

@@ -124,7 +124,10 @@ def calibrate(model,rows):
 #  @param rows    Validation rows.
 #  @return Report dict.
 def anomaly_report(model,cutoff,rows):
-    return {"cutoff":cutoff,"validation_alerts":sum(residual(model,r)>cutoff for r in rows)}
+    # The cutoff is the 90th percentile of these same validation residuals, so
+    # the alert count is in-sample calibration, not a measured alert rate.
+    return {"cutoff":cutoff,"validation_alerts":sum(residual(model,r)>cutoff for r in rows),
+            "calibration":"in-sample: cutoff is the 90th percentile of these same validation residuals"}
 
 ## @brief Calculate the logistic sigmoid, clipping z to avoid overflow.
 #  @param z  Score.
@@ -209,7 +212,19 @@ def select_review_model(validation,threshold,neuron):
             "neuron":accuracy(validation,lambda r:neuron_predict(neuron,r))}
     # Prefer the simpler threshold if scores tie.
     selected="neuron" if scores["neuron"]>scores["threshold"] else "threshold"
-    return {"selected":selected,"validation_accuracy":scores}
+    # Report how weak the selection evidence is: the margin in rows, the
+    # discordant pairs (rows only one model gets right), and the exact
+    # two-sided McNemar p-value for those discordant pairs. A 24/24 vs 22/24
+    # margin is 2 discordant rows and p=0.5 -- no real evidence of a difference.
+    neuron_only=sum(neuron_predict(neuron,r)==r["review"] and int(r["vibration"]>=threshold)!=r["review"] for r in validation)
+    threshold_only=sum(int(r["vibration"]>=threshold)==r["review"] and neuron_predict(neuron,r)!=r["review"] for r in validation)
+    n=neuron_only+threshold_only
+    p_value=min(1.0,2*sum(math.comb(n,i) for i in range(min(neuron_only,threshold_only)+1))/2**n) if n else 1.0
+    return {"selected":selected,"validation_accuracy":scores,
+            "validation_rows":len(validation),
+            "margin_rows":neuron_only-threshold_only,
+            "discordant":{"neuron_only":neuron_only,"threshold_only":threshold_only},
+            "mcnemar_exact_p":p_value}
 
 ## @brief Apply the frozen model choice to a valid reading.
 #  @param r          Valid reading.

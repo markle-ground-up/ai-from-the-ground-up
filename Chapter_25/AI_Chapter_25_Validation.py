@@ -27,8 +27,10 @@ import subprocess
 import sys
 import time
 
-REQUIRED = ("numpy", "scipy", "scikit-learn", "pandas", "matplotlib",
-            "seaborn", "threadpoolctl", "ipykernel")
+# Only packages this benchmark imports. (An earlier version also listed
+# pandas/Matplotlib/seaborn/ipykernel; seaborn was absent from the torch
+# environment and was recorded as a failed import that nothing acted on.)
+REQUIRED = ("numpy", "scikit-learn", "threadpoolctl")
 IMPORT_NAMES = {"scikit-learn": "sklearn"}
 TARGET = "3.14.11"
 
@@ -251,8 +253,10 @@ def train(backend, lib, np, quick):
 ## @brief Run the framework comparison in the separate environments (or one worker) and write the JSON report.
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--torch-python",type=Path,default=Path.home()/".venv-torch"/"Scripts"/"python.exe")
-    ap.add_argument("--tensorflow-python",type=Path,default=Path.home()/".venv-tensorflow"/"Scripts"/"python.exe")
+    venv_python = (Path("Scripts")/"python.exe" if os.name == "nt"
+                   else Path("bin")/"python")
+    ap.add_argument("--torch-python",type=Path,default=Path.home()/".venv-torch"/venv_python)
+    ap.add_argument("--tensorflow-python",type=Path,default=Path.home()/".venv-tensorflow"/venv_python)
     ap.add_argument("--numpy-only",action="store_true",help="Developer smoke test using current interpreter only")
     ap.add_argument("--quick",action="store_true",help="Short smoke test, not the book benchmark")
     ap.add_argument("--worker",choices=["numpy","torch","tensorflow"])
@@ -306,13 +310,37 @@ def main():
     for r in report["runs"]:
         if "training" in r:
             del r["training"]["_parameters"],r["training"]["_predictions"]
-    report["target_python_verified"] = bool(report["runs"]) and all(r["python"]==TARGET for r in report["runs"])
+    for r in report["runs"]:
+        for dist, info in r.get("environment", {}).get("packages", {}).items():
+            if info.get("import") != "passed":
+                report["errors"].append(
+                    {"backend": r["backend"], "threads_requested": r["threads_requested"],
+                     "error": f"required package {dist} failed to import: {info.get('reason')}"})
+        if "training" in r:
+            t = r["training"]
+            if t["initial_gradient_max_abs_difference_from_numpy"] > 1e-12:
+                report["errors"].append(
+                    {"backend": r["backend"],
+                     "error": "initial gradient disagrees with NumPy"})
+            comp = t.get("comparison_to_numpy")
+            if comp and (not comp["same_data_and_split"]
+                         or comp["max_parameter_abs_difference"] > 1e-9
+                         or comp["prediction_agreement"] != 1.0):
+                report["errors"].append(
+                    {"backend": r["backend"],
+                     "error": f"trained model disagrees with NumPy: {comp}"})
+    report["target_python_verified"] = (bool(report["runs"])
+        and all(r["python"]==TARGET for r in report["runs"])
+        and not report["errors"])
     report["interpretation_notes"]=[
         "Thread counts are requested/configured limits, not observed simultaneous utilization or physical core use.",
         "Matrix timings exclude setup, warm-up and conversion back to NumPy; eager CPU operations are synchronous.",
         "Training timings include 300 (or 10 quick-mode) full-batch SGD steps, excluding data and parameter creation; first-step optimizer setup may be included.",
         "Parameter bytes and three-array bytes are lower bounds, not peak process RAM.",
-        "The held-out digit split is a reused educational benchmark, not a new independent external test."
+        "The held-out digit split is a reused educational benchmark, not a new independent external test.",
+        "Training time is NOT a framework speed ranking: the model has 2,410 parameters, the batch is the full training set, dtype is float64 and execution is eager with no tf.function/torch.compile, mini-batching or GPU, so per-operation dispatch overhead dominates. A TensorFlow/NumPy training-time ratio near 8x on this workload prices dispatch overhead on a toy problem, not framework throughput; compare the large-matrix timings, where arithmetic dominates, before drawing any speed conclusion.",
+        "Training is timed at 1 requested thread only (the 4-thread condition covers matrix multiplication only), backends run in fixed NumPy/torch/TensorFlow order, and the two environments use different NumPy/BLAS versions, so backend, library version and run order are confounded in every timing.",
+        "Equivalence criteria are asserted/recorded as errors: matrix closeness to NumPy, initial-gradient agreement, trained-parameter agreement, prediction agreement and required-package imports. A report with a non-empty errors list has not passed, whatever target_python_verified says about versions."
     ]
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")

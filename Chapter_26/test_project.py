@@ -11,7 +11,7 @@
 
 import unittest
 import numpy as np
-from cnn_project import patches,init,loss_grad,data,train,forward
+from cnn_project import patches,init,loss_grad,data,train,forward,wilson,MLP_TEST_CORRECT
 ## @brief Unit tests for cnn_project.py.
 class Tests(unittest.TestCase):
     ## @brief Test: patches.
@@ -29,3 +29,10 @@ class Tests(unittest.TestCase):
     def test_fit(self):
         A,y,tr,va,te=data();p=train();self.assertEqual(sum(v.size for v in p),2970)
         self.assertAlmostEqual(np.mean(forward(A[te],p)[2].argmax(1)==y[te]),345/360)
+    ## @brief Test: the CNN-MLP margin is one image and the intervals overlap.
+    def test_margin_interval(self):
+        for a,b in zip(init(),init(seed=26)):np.testing.assert_array_equal(a,b)
+        lo,hi=wilson(345,360);mlo,mhi=wilson(MLP_TEST_CORRECT,360)
+        self.assertEqual(345-MLP_TEST_CORRECT,1)
+        self.assertLess(lo,345/360);self.assertGreater(hi,345/360)
+        self.assertLess(max(lo,mlo),min(hi,mhi))

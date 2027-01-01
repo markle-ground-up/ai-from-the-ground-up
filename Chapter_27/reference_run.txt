@@ -1,2 +1,15 @@
 validation [('persistence', 0.1284004447562053), ('linear', 0.09752537388229882), ('RNN', 0.12633429056546472)]
 test [('persistence', 0.12295120174211009), ('linear', 0.09354750914943179), ('RNN', 0.12105411239661519)]
+margin (validation): RNN is 29.5% worse than linear AR(12) and 1.6% better than persistence
+margin (test): RNN is 29.4% worse than linear AR(12) and 1.5% better than persistence
+diagnostics at init: {'train_mse': 1.8001829000386755, 'grad_norm': 3.2100852496406023, 'spectral_radius_W': 0.3660035431794498}
+diagnostics after training (original config: seed=27, lr=0.015, W init sd=0.15, 100 epochs): {'train_mse': 0.02990592131280311, 'grad_norm': 0.0183333999591103, 'spectral_radius_W': 0.36648799385695646}
+sensitivity (validation RMSE, diagnostic only; original config above is the headline):
+  lr=0.005 0.13217
+  lr=0.05 0.11425
+  lr=0.15 0.10941
+  W init sd=0.35 0.10713
+  W init sd=0.5 0.09947
+  seed=1 0.13008
+  seed=2 0.12747
+  seed=3 0.12561

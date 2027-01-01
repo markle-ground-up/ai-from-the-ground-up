@@ -20,6 +20,7 @@ from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler,PolynomialFeatures
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
+from sklearn.model_selection import train_test_split
 from property_models import generate,split,FEATURES,TARGET
 HERE=Path(__file__).resolve().parent
 ## @brief Create the candidate models: baseline, linear, quadratic, boosting and ridge.
@@ -64,6 +65,37 @@ def compare(d):
     dev=pd.concat([train,val]); final=clone(ms[winner]).fit(dev[FEATURES],dev[TARGET])
     p=final.predict(test[FEATURES]); result=metrics(test[TARGET],p)
     return table,winner,result,test.assign(prediction=p)
+## @brief Quantify how close the top two models are, and how much that gap moves.
+#  @details The nominal winner can lead by far less than split-to-split noise.
+#           This refits only the top two candidates: on the original split it
+#           reports the validation-MAE margin and the paired standard error of
+#           the per-row absolute-error difference, and across repeated 60/20/20
+#           splits (seeds 0-19) each model's mean/SD validation MAE and how
+#           often the nominal winner actually has the lower validation MAE.
+#  @param d      Property DataFrame.
+#  @param table  Results table from compare(), sorted by validation MAE.
+#  @return Dict describing the margin and its variability.
+def margin_report(d,table):
+    first,second=table.iloc[0]["model"],table.iloc[1]["model"]
+    train,val,test=split(d); errors={}
+    for name in (first,second):
+        m=candidates()[name].fit(train[FEATURES],train[TARGET])
+        errors[name]=np.abs(val[TARGET].to_numpy()-m.predict(val[FEATURES]))
+    diff=errors[first]-errors[second]
+    repeated={first:[],second:[]}
+    for seed in range(20):
+        dev,_=train_test_split(d,test_size=.2,random_state=seed)
+        tr,va=train_test_split(dev,test_size=.25,random_state=seed)
+        for name in (first,second):
+            m=candidates()[name].fit(tr[FEATURES],tr[TARGET])
+            repeated[name].append(mean_absolute_error(va[TARGET],m.predict(va[FEATURES])))
+    return {"first":first,"second":second,"val_rows":len(val),
+            "margin":float(table.iloc[1]["val_mae"]-table.iloc[0]["val_mae"]),
+            "paired_se":float(diff.std(ddof=1)/np.sqrt(len(diff))),
+            "repeated_mean":{k:float(np.mean(v)) for k,v in repeated.items()},
+            "repeated_sd":{k:float(np.std(v,ddof=1)) for k,v in repeated.items()},
+            "first_wins":int(sum(a<b for a,b in zip(repeated[first],repeated[second]))),
+            "splits":20}
 ## @brief Fit a line by gradient descent on the centered toy data.
 #  @param steps  Number of updates.
 #  @param eta    Learning rate.
@@ -80,7 +112,15 @@ def main():
     d=generate();d.to_csv(HERE/"synthetic_properties.csv",index=False);d=pd.read_csv(HERE/"synthetic_properties.csv")
     table,winner,result,p=compare(d)
     print(table[["model","train_mae","val_mae","val_rmse","val_r2"]].to_string(index=False,float_format=lambda x:f"{x:.4f}"))
-    print("Selected:",winner,"Test:",result)
+    r=margin_report(d,table)
+    print(f"Margin: {r['first']} leads {r['second']} by {r['margin']:.4f} validation MAE on "
+          f"{r['val_rows']} rows (paired SE {r['paired_se']:.4f}) -- a tie, not a clear win.")
+    print(f"Repeated splits ({r['splits']} seeds): " + "; ".join(
+        f"{name} MAE {r['repeated_mean'][name]:.4f} +/- {r['repeated_sd'][name]:.4f}"
+        for name in (r['first'],r['second'])) +
+        f"; {r['first']} is lower in {r['first_wins']}/{r['splits']} splits.")
+    print("Selected:",winner,"(nominal winner; also the simpler of the tied pair -- degree 2, "
+          "9 polynomial terms, versus degree 5, 55 terms) Test:",result)
     for label, r2, p_count in [("A",.85,2),("B",.855,5),("C",.86,15)]:
         print(label, "adjusted R2:", round(adjusted_r2(r2,100,p_count),6))
     b,w,h=descent();print("Gradient descent:",b,w,"Initial/final MSE:",h[0],h[-1])

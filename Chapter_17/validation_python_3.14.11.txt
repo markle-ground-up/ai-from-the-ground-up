@@ -8,3 +8,15 @@ Notebook chapter_17.ipynb: executed top to bottom, no errors
 Program output: identical to reference_run.txt.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Correction and rerun (1 January 2027, audit issue #8):
+Added the all-negative baseline accuracy (0.80), the average-precision
+baseline (prevalence 0.20) and a prevalence transfer at threshold 0.5
+(precision 0.700 at 20% prevalence, 0.329 at 5%, 0.086 at 1%, 0.009 at
+0.1%). reference_run.txt was regenerated; the CSV outputs are unchanged.
+Rerun on Python 3.12.3 (Linux) with NumPy 2.3.5, pandas 2.3.3 and
+scikit-learn 1.8.0: classification_metrics.py exit code 0, output identical
+to reference_run.txt; unit tests (python -m unittest discover -v): 6 run,
+all passed. See test_results.txt.
+
+Revalidation on the book target, 1 January 2027 (audit fixes, issues #1-#10): Python 3.14.11 (CPython, Linux x86_64), NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, threadpoolctl 3.6.0. Every program in the README exit code 0 and matched its reference file (check_platform.py, no unexpected differences); unit-test discovery ran 6 tests, all passed (test_results.txt regenerated). The notebook in this folder executed top to bottom without errors. This supersedes any earlier note in this file that says a rerun on Python 3.14.11 is still owed.

@@ -5,6 +5,27 @@
 Use Python 3.14.11 in a virtual environment. Install with `python -m pip install -r requirements.txt`. Run `python classification_metrics.py` in this directory. Run `python -m unittest discover -v` for automated checks. Open the notebook in Jupyter or VS Code in the same folder. Record your software versions. Reference outputs use the pinned versions listed in requirements.txt.
 Data: original synthetic teaching examples; not actual inspection measurements.
 
-## Validation status (29 December 2026; rerun 30 December 2026)
+## Interpreting the headline numbers
 
-This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
+At threshold 0.5 accuracy is 0.88, precision/recall/F1 are 0.70 and average
+precision is about 0.643. Read those against their baselines, which the
+program now prints: never alerting (all-negative) already scores 0.80
+accuracy because prevalence is 20%, and average precision's no-skill baseline
+is that prevalence, 0.20.
+
+Precision also depends on prevalence, not only on the detector. Holding
+sensitivity (0.70) and specificity (0.925) at threshold 0.5 fixed, precision
+falls from 0.700 at 20% prevalence to 0.329 at 5%, 0.086 at 1% and 0.009 at
+0.1%. Worked check at 1%: 0.70*0.01 / (0.70*0.01 + 0.075*0.99) = 0.007/0.08125
+= about 0.086, so roughly 11 of 12 alerts would be false. Quote precision
+with the prevalence it was measured at, and transfer it before applying a
+detector where positives are rarer (see also Chapters 22 and 41).
+
+The three thresholds are compared on the same 100 rows to illustrate the
+definitions; that is not how to choose an operating threshold. Choose it on
+validation data with an explicit cost for false alarms versus misses, then
+report it once on test data (Chapter 41 does this).
+
+## Validation status (29 December 2026; rerun 30 December 2026; corrected 1 January 2027)
+
+This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. On 1 January 2027 the all-negative baseline and prevalence transfer were added, the reference output was regenerated, and test discovery now runs 6 tests; see the correction in validation_python_3.14.11.txt.

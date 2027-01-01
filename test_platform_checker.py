@@ -8,7 +8,7 @@
 # @note Preserve third-party notices; see AUTHORS.md and THIRD_PARTY_NOTICES.md.
 import unittest
 from pathlib import Path
-from check_platform import compare,compare_program
+from check_platform import compare,compare_program,REF,ROOT,readme_scripts
 ROOT=Path(__file__).resolve().parent
 
 ## @brief Read an existing reference fixture.
@@ -72,4 +72,20 @@ class TestComparison(unittest.TestCase):
     def test_scope(self):
         self.assertTrue(compare_program("data 1","data 2","Chapter_03","extension_project.py").startswith("UNEXPECTED"))
 
+    ## @brief Every program a README lists has a reference file (added 1 January 2027).
+    def test_every_listed_program_has_reference(self):
+        for folder in sorted(d for d in ROOT.iterdir() if d.is_dir() and d.name.startswith("Chapter_")):
+            scripts=readme_scripts(folder)
+            for script in scripts:
+                if script=="extension_project.py": name="reference_extension_run.txt"
+                elif (folder.name,script) in REF: name=REF[(folder.name,script)]
+                elif script==scripts[0]: name="reference_run.txt"
+                else: self.fail(f"{folder.name}/{script} has no reference mapping")
+                self.assertTrue((folder/name).exists(),f"{folder.name}/{name} missing")
+    ## @brief The interleaved benchmark's artefact warnings are timing fields, not differences.
+    def test_interleaved_matrix(self):
+        a=fixture("Chapter_03/interleaved_reference_run.txt")
+        b=fixture("Chapter_03/interleaved_repeat_run.txt")
+        self.assertTrue(compare_program(a,b,"Chapter_03","benchmark_interleaved.py").startswith("differs"))
+        self.assertTrue(compare_program(a,b.replace("2048  8  [8]","2048  4  [8]"),"Chapter_03","benchmark_interleaved.py").startswith("UNEXPECTED"))
 if __name__=="__main__":unittest.main(verbosity=2)

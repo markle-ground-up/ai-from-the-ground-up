@@ -2,7 +2,7 @@
 
 Original educational project; no network access, paid service or API key required. All data are fictional.
 
-Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below; confirm your intended platform before publication.
+Book target: Python 3.14.11. Reference runs and unit tests were executed on Python 3.12.16. See the dated Linux validation record below.
 
 Extract the ZIP into its own folder. Open PowerShell or VS Code in that folder:
 
@@ -24,3 +24,23 @@ This folder was run on the book target, Python 3.14.11, with the pinned packages
     python -m unittest test_extension -v
 
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+
+## Authorization and scope exercise (audit fix, issue #9)
+
+Only test systems you own or have explicit written permission to test.
+`authorization_project.py` practises that decision on fictional targets:
+a written-authorization checklist plus in-scope vs out-of-scope checks
+(named target, named action, time window, named approver; verbal
+permission alone never suffices). No real system is contacted.
+
+    python authorization_project.py
+    python -m unittest discover -v
+
+## Investigate further: impact as well as likelihood (added 1 January 2027)
+
+`extension_project.py` is unchanged and still prints the book's Section 40.5 table, including the totals 21 and 12, which the book describes as a ranking aid, not a measured reduction in harm. `extension_further.py` is a worked answer to that section's "Investigate further" prompt: a control may lower impact as well as likelihood (a restart procedure mainly lowers impact), and instead of summing ordinal scores it reports how many risks fall in each band and the highest residual priority.
+
+    python extension_further.py
+    python -m unittest test_extension_further -v
+
+Compare the output with reference_extension_further_run.txt.

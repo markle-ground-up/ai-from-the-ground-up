@@ -6,7 +6,7 @@ tiny_project.py: exit code 0
 Unit tests (python -m unittest discover -v): 2 run, all passed
 Notebook Chapter_37_Experiment.ipynb: executed top to bottom, no errors
 Program output: identical to reference_run.txt.
-Arduino sketch TinyML_RP2040: compiles for the Cytron Maker Pi RP2040 (see TinyML_RP2040/build_check_arduino-pico_6.5.0.txt); not uploaded or timed on a board.
-Arduino sketch FreeRTOS_Queue_RP2040: compiles for the Cytron Maker Pi RP2040 (see FreeRTOS_Queue_RP2040/build_check_arduino-pico_6.5.0.txt); not uploaded or timed on a board.
+Arduino sketch TinyML_RP2040: compiles for the Cytron Maker Pi RP2040 (see TinyML_RP2040/build_check_arduino-pico_6.5.0.txt). [Updated 1 January 2027: on 29 December 2026 this sketch had not yet been uploaded; on 30 December 2026 the author ran it at 133 MHz and 200 MHz with Arduino-Pico 6.1.1 (14 batches, accumulators and checksum as expected). See history/DRAFT5_VALIDATION.md.]
+Arduino sketch FreeRTOS_Queue_RP2040: compiles for the Cytron Maker Pi RP2040 (see FreeRTOS_Queue_RP2040/build_check_arduino-pico_6.5.0.txt). [Updated 1 January 2027: on 29 December 2026 this sketch had not yet been uploaded; on 30 December 2026 the author ran it at 133 MHz with Arduino-Pico 6.1.1 (20 ordered records, none dropped; see FreeRTOS_Queue_RP2040/Author_Rerun_Validation.md). See history/DRAFT5_VALIDATION.md.]
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.

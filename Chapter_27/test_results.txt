@@ -1,8 +1,9 @@
+test_diagnostics (test_project.Tests.test_diagnostics) ... ok
 test_fit (test_project.Tests.test_fit) ... ok
 test_gradient (test_project.Tests.test_gradient) ... ok
 test_split (test_project.Tests.test_split) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.459s
+Ran 4 tests in 0.333s
 
 OK

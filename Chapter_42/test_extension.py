@@ -15,6 +15,16 @@ from extension_project import evaluate
 class T(unittest.TestCase):
     ## @brief Test: reference.
     def test_reference(self): self.assertEqual(evaluate(0), (8, 6, 6))
-    ## @brief Test: symmetry of harm.
-    def test_symmetry_of_harm(self): self.assertLess(evaluate(-3)[0], 8); self.assertLess(evaluate(3)[0], 8)
+    ## @brief Test: harm at both signs (exact counts; not symmetric).
+    def test_harm_at_both_signs(self):
+        self.assertEqual(evaluate(-3)[0], 6); self.assertEqual(evaluate(3)[0], 5)
+    ## @brief Test: review band fails under larger shift (confident errors).
+    def test_review_band_fails_under_large_shift(self):
+        # Offset +6: every case is decided, only half correctly.
+        self.assertEqual(evaluate(6), (4, 8, 4))
+        self.assertEqual(evaluate(4), (4, 6, 4))
+    ## @brief Test: invalid offset or inverted band is rejected.
+    def test_invalid_inputs(self):
+        with self.assertRaises(ValueError): evaluate(float("nan"))
+        with self.assertRaises(ValueError): evaluate(0, review=(23, 21))
 if __name__ == "__main__": unittest.main()

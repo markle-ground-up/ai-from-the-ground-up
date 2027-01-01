@@ -15,6 +15,11 @@ TRAIN=["sensor reads temperature","sensor reads pressure","sensor reads temperat
        "motor produces torque","motor produces torque","pump produces flow","pump produces flow",
        "pump reads pressure","sensor reads pressure","motor produces torque"]
 TEST=["sensor reads pressure","pump produces flow","motor produces torque"]
+# The three TEST sentences above are the book's worked example (Section 31.3). They also occur in
+# TRAIN, so their scores show the probability calculation on familiar text, as the book says.
+# HELD_OUT (added 1 January 2027) contains sentences that do not occur in TRAIN: the first two
+# recombine known words in unseen orders; the third adds the unseen word "voltage" (<unk>).
+HELD_OUT=["sensor produces flow","pump reads temperature","motor reads voltage"]
 V=["<bos>","<eos>","<unk>"]+sorted(set(w for s in TRAIN for w in s.split()))
 I={w:i for i,w in enumerate(V)}
 TARGET=[i for i,w in enumerate(V) if w!="<bos>"]
@@ -53,11 +58,16 @@ def generate(P,seed=4,max_tokens=10):
         if cur==I["<eos>"]:break
         out.append(V[cur])
     return " ".join(out)
-## @brief Compare the unigram and bigram models and print a generated sentence.
+## @brief Compare the unigram and bigram models, print a generated sentence, then score held-out sentences.
 def main():
     P,u=fit(TRAIN)
     for name,v in [("unigram",u),("bigram",P)]:
         a=nll(TEST,v);print(name,"test NLL",round(a,6),"perplexity",round(np.exp(a),6))
     print("generated:",generate(P))
     print("training transitions",sum(1 for _ in pairs(TRAIN)),"test transitions",sum(1 for _ in pairs(TEST)))
+    # Added 1 January 2027: the book's test sentences also occur in training, so score sentences
+    # that do not. Only these numbers estimate performance on unseen text.
+    print("held-out sentences",len(HELD_OUT),"(none appears in training) transitions",sum(1 for _ in pairs(HELD_OUT)))
+    for name,v in [("unigram",u),("bigram",P)]:
+        a=nll(HELD_OUT,v);print(name,"held-out NLL",round(a,6),"perplexity",round(np.exp(a),6))
 if __name__=="__main__":main()

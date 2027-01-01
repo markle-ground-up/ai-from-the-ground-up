@@ -1,0 +1,9 @@
+asset before after control
+Measurement records | 9 | 4 | Return only summary fields
+Model artifact | 6 | 3 | Check version before loading
+Local summary | 4 | 2 | Documented restart procedure
+Demo display | 2 | 2 | None proposed
+bands_before {'high': 2, 'medium': 1, 'low': 1}
+bands_after {'high': 0, 'medium': 2, 'low': 2}
+highest_residual 4
+note: ordinal scores are not summed; there is no total risk number

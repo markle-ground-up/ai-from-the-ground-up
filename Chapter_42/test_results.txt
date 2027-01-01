@@ -1,7 +1,15 @@
+test_access_control_and_rate_limit (test_adversarial.T.test_access_control_and_rate_limit) ... ok
+test_artifact_checksum (test_adversarial.T.test_artifact_checksum) ... ok
+test_clean_points (test_adversarial.T.test_clean_points) ... ok
+test_evasion_vs_budget (test_adversarial.T.test_evasion_vs_budget) ... ok
+test_harm_at_both_signs (test_extension.T.test_harm_at_both_signs) ... ok
+test_invalid_inputs (test_extension.T.test_invalid_inputs) ... ok
+test_reference (test_extension.T.test_reference) ... ok
+test_review_band_fails_under_large_shift (test_extension.T.test_review_band_fails_under_large_shift) ... ok
 test_conditions (test_project.Tests.test_conditions) ... ok
 test_review (test_project.Tests.test_review) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 10 tests in 0.001s
 
 OK

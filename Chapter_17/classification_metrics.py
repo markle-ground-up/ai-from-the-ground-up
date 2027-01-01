@@ -43,12 +43,44 @@ def measure(y,scores,t=.5):
         f1=f1_score(y,p,zero_division=0),balanced_accuracy=balanced_accuracy_score(y,p),
         mcc=matthews_corrcoef(y,p))
 
+## @brief Precision if sensitivity/specificity stayed fixed at a new prevalence.
+#  precision = sens*p / (sens*p + (1-spec)*(1-p)). Precision is not a property
+#  of the detector alone: at lower prevalence the same false-positive rate is
+#  spread over far more negatives, so most alerts become false.
+#  @param sensitivity  True-positive rate (recall), 0 to 1.
+#  @param specificity  True-negative rate, 0 to 1.
+#  @param prevalence   Fraction of positives, 0 to 1.
+#  @return Precision at that prevalence.
+#  @throws ValueError for inputs outside [0, 1] or if no alerts would occur.
+def precision_at_prevalence(sensitivity,specificity,prevalence):
+    for name,value in (("sensitivity",sensitivity),("specificity",specificity),
+                       ("prevalence",prevalence)):
+        if not 0<=value<=1: raise ValueError(name+" must be between 0 and 1")
+    alerts=sensitivity*prevalence+(1-specificity)*(1-prevalence)
+    if alerts==0: raise ValueError("precision is undefined when there are no alerts")
+    return sensitivity*prevalence/alerts
+## @brief Accuracy of the trivial all-negative policy (never alert).
+#  Any accuracy claim should be read against this baseline.
+#  @param y  Actual classes (0 or 1).
+#  @return Fraction of negatives, i.e. 1 - prevalence.
+def all_negative_accuracy(y):
+    y=np.asarray(y); return float(np.mean(y==0))
 ## @brief Compare three thresholds and print the metrics and ROC AUC.
 def main():
     d=dataset();d.to_csv(HERE/"inspection_scores.csv",index=False)
     results=pd.DataFrame([measure(d.actual,d.score,t) for t in [.3,.5,.7]])
     print(results.to_string(index=False)); print("ROC AUC:",roc_auc_score(d.actual,d.score))
-    print("Average precision:",average_precision_score(d.actual,d.score))
+    print("Average precision:",average_precision_score(d.actual,d.score),
+          f"(baseline at this prevalence: {d.actual.mean():.2f})")
+    print("All-negative baseline accuracy:",all_negative_accuracy(d.actual),
+          "(never alerting already scores this; compare 0.88 at threshold 0.5)")
+    r=measure(d.actual,d.score,.5)
+    print("Prevalence transfer at threshold 0.5, holding sensitivity",
+          round(r["recall"],3),"and specificity",round(r["specificity"],3),"fixed:")
+    for prevalence in (0.20,0.05,0.01,0.001):
+        prec=precision_at_prevalence(r["recall"],r["specificity"],prevalence)
+        print(f"  prevalence {prevalence:.3f} precision {prec:.4f}")
+    print("Precision 0.70 here is at 20% prevalence; at 1% it would be about 0.086.")
     print(classification_report(d.actual,(d.score>=.5).astype(int),zero_division=0))
     results.to_csv(HERE/"threshold_metrics.csv",index=False)
     fpr,tpr,t=roc_curve(d.actual,d.score);pd.DataFrame(dict(fpr=fpr,tpr=tpr,threshold=t)).to_csv(HERE/"roc_points.csv",index=False)

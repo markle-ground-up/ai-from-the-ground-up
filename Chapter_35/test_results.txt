@@ -1,7 +1,13 @@
+test_alias (test_extension.T.test_alias) ... ok
+test_estimates (test_extension.T.test_estimates) ... ok
+test_qos_delivery (test_extension.T.test_qos_delivery) ... ok
+test_retained_messages (test_extension.T.test_retained_messages) ... ok
 test_missing_and_routing (test_project.Tests.test_missing_and_routing) ... ok
+test_nonfinite_readings_invalid (test_project.Tests.test_nonfinite_readings_invalid) ... ok
+test_wildcard_delivery (test_project.Tests.test_wildcard_delivery) ... ok
 test_windows (test_project.Tests.test_windows) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.001s
+Ran 8 tests in 0.001s
 
 OK

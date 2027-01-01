@@ -1,0 +1,13 @@
+budget flipped of 4 fictional points (own toy classifier)
+0.00 0/4
+0.10 0/4
+0.25 2/4
+0.50 4/4
+1.00 4/4
+larger budget flips more points: robustness is a budget statement,
+not a yes/no property. Defences: train/validate under perturbation,
+restrict inputs, monitor drift, and protect the model itself:
+artifact checksum verifies: True
+tampered artifact verifies: False
+analyst queries: [1, 1, 1, None]
+guest query: None

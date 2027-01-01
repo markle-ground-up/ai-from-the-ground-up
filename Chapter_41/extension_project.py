@@ -16,9 +16,20 @@
 #  @param specificity  True-negative rate.
 #  @param n            Population size.
 #  @return Tuple (events, true positives, false positives, precision).
+#  @throws ValueError for rates outside [0, 1], a non-positive population,
+#          or a scenario with no alerts (precision undefined). Without this
+#          guard an invalid prevalence silently gave precision above 1.
 def rates(prevalence, sensitivity=0.90, specificity=0.95, n=10000):
+    for name, value in (("prevalence", prevalence), ("sensitivity", sensitivity),
+                        ("specificity", specificity)):
+        if not 0 <= value <= 1:
+            raise ValueError(name + " must be between 0 and 1")
+    if n <= 0:
+        raise ValueError("n must be positive")
     events = round(n * prevalence); normal = n - events
     tp = round(sensitivity * events); fp = round((1 - specificity) * normal)
+    if tp + fp == 0:
+        raise ValueError("precision is undefined when there are no alerts")
     return events, tp, fp, tp / (tp + fp)
 
 if __name__ == "__main__":

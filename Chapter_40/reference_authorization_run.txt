@@ -1,0 +1,12 @@
+written-authorization checklist (fictional lab):
+- Written permission from the system owner is on file (not verbal only).
+- Every target is named in the authorization; nothing else is in scope.
+- Every action is named; unlisted actions (e.g. modifying data) are out.
+- The work is inside the agreed time window.
+- A named approver and a stop/escalation contact are recorded.
+- Data handling, reporting, and cleanup expectations are agreed.
+lab-web-01 read_logs day 3 -> IN SCOPE (in scope)
+lab-web-01 modify_records day 3 -> OUT OF SCOPE (action not in scope)
+neighbour-server read_logs day 3 -> OUT OF SCOPE (target not in scope)
+lab-db-01 review_config day 9 -> OUT OF SCOPE (outside authorized time window)
+verbal permission only -> no written authorization

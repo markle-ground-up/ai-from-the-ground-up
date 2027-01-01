@@ -8,3 +8,7 @@ Notebook chapter_18.ipynb: executed top to bottom, no errors
 Program output: identical to reference_run.txt.
 
 Also checked with the newest releases (NumPy 2.6.0, pandas 3.1.2, scikit-learn 1.10.0, Matplotlib 3.11.2): runs and tests pass; see VALIDATION_REPORT.md for deprecation warnings.
+
+Audit-fix rerun (issue #7): reference_run.txt regenerated with the added margin/tie reporting; headline model selections and metrics are unchanged. Rerun on Python 3.12.3 (NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0): program exit code 0, unit tests passed (see test_results.txt). The Python 3.14.11 record above predates this change and should be refreshed on the target runtime.
+
+Revalidation on the book target, 1 January 2027 (audit fixes, issues #1-#10): Python 3.14.11 (CPython, Linux x86_64), NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, threadpoolctl 3.6.0. Every program in the README exit code 0 and matched its reference file (check_platform.py, no unexpected differences); unit-test discovery ran 4 tests, all passed (test_results.txt regenerated). The notebook in this folder executed top to bottom without errors. This supersedes any earlier note in this file that says a rerun on Python 3.14.11 is still owed.

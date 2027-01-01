@@ -1,0 +1,47 @@
+Chapter 3 Maker Pi matrix benchmark - author board runs, 1 January 2027
+
+Board: Cytron Maker Pi RP2040, USB only, no peripherals
+Arduino IDE board package: Raspberry Pi Pico/RP2040/RP2350 (Earle F. Philhower, III) 6.1.1
+Board: Cytron Maker Pi RP2040; CPU speed 133 MHz; Optimize: Small (-Os) (standard); other options default
+Sketch: Chapter_03/MakerPi_Matrix_Benchmark from the Release 1.0 companion
+Build: Sketch uses 69720 bytes (3%) of program storage space. Maximum is 2093056 bytes.
+       Global variables use 115932 bytes (44%) of dynamic memory, leaving 146212 bytes for local variables. Maximum is 262144 bytes.
+Upload: Converting to uf2, output size: 173056, start address: 0x2000; Wrote 173056 bytes to E:/NEW.UF2
+Run 2 was started by pressing RESET with the Serial Monitor open (115200 baud).
+
+--- Run 1 (serial output, unedited) ---
+# sketch=MakerPi_Matrix_Benchmark v1.0
+# clock_Hz=133000000
+type,n,single_us,dual_us,speedup,validation
+int32,8,77,43,1.791,PASS
+float32,8,705,341,2.067,PASS
+int32,16,614,277,2.217,PASS
+float32,16,5345,2802,1.908,PASS
+int32,32,4544,2190,2.075,PASS
+float32,32,42642,22162,1.924,PASS
+int32,64,35298,17157,2.057,PASS
+float32,64,339981,177236,1.918,PASS
+# Complete. Reset to repeat.
+
+--- Run 2 (serial output, unedited) ---
+# sketch=MakerPi_Matrix_Benchmark v1.0
+# clock_Hz=133000000
+type,n,single_us,dual_us,speedup,validation
+int32,8,77,43,1.791,PASS
+float32,8,703,341,2.062,PASS
+int32,16,615,277,2.220,PASS
+float32,16,5345,2803,1.907,PASS
+int32,32,4488,2190,2.049,PASS
+float32,32,42642,22162,1.924,PASS
+int32,64,35295,17157,2.057,PASS
+float32,64,339984,177230,1.918,PASS
+# Complete. Reset to repeat.
+
+Notes
+- 16 of 16 results PASS; the clock read back 133,000,000 Hz in both runs; the v1.0 version line is confirmed on a board.
+- The two runs agree within 1.3% (largest difference: int32 n=32 single-core, 4544 vs 4488 us); every other value within 0.3%.
+- Compared with the 30 December 2026 runs printed in the book (section 3.10, same core 6.1.1, 133 MHz):
+  float32 times agree within about 1%; int32 times are 11-25% slower in this build. Several int32 speedups are
+  slightly above 2 (up to 2.22). Two cores cannot truly exceed a 2x speedup: single-core always runs first and
+  code and memory caching differ between the passes, so treat these as measurement variation, as the book
+  already advises for its 2.04 result.

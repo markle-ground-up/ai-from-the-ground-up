@@ -1,0 +1,7 @@
+# Author-laptop PyTorch environment record (29 December 2026), for the
+# separate .venv-torch environment. Not installed by any script here.
+# The +cpu build comes from PyTorch's CPU wheel index; follow the
+# official PyTorch install instructions for your platform.
+numpy==2.5.5
+scikit-learn==1.10.0
+torch==2.16.0+cpu

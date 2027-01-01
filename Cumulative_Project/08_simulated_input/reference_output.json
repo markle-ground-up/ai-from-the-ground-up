@@ -1,5 +1,6 @@
 {
   "anomaly": {
+    "calibration": "in-sample: cutoff is the 90th percentile of these same validation residuals",
     "cutoff": 2.032004015962549,
     "validation_alerts": 2
   },
@@ -59,11 +60,18 @@
     "model_mae": 1.7738785425592996
   },
   "review_selection": {
+    "discordant": {
+      "neuron_only": 2,
+      "threshold_only": 0
+    },
+    "margin_rows": 2,
+    "mcnemar_exact_p": 0.5,
     "selected": "neuron",
     "validation_accuracy": {
       "neuron": 1,
       "threshold": 0.9166666666666666
-    }
+    },
+    "validation_rows": 24
   },
   "simulated_adapter": [
     {

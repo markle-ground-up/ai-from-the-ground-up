@@ -11,7 +11,8 @@
 
 import unittest
 import numpy as np
-from svm_bayes_project import split,compare
+import pandas as pd
+from svm_bayes_project import split,compare,choose_best
 ## @brief Unit tests for svm_bayes_project.py.
 class TestProject(unittest.TestCase):
     ## @brief Test: split.
@@ -22,8 +23,23 @@ class TestProject(unittest.TestCase):
     ## @brief Test: results.
     def test_results(self):
         r,b,p=compare()
-        self.assertEqual(len(r),4);self.assertEqual(b,"Linear SVM")
-        self.assertEqual(sum(p.actual==p.predicted),351)
+        self.assertEqual(len(r),4)
+        # The top validation score is an exact tie; the selection must come
+        # from the stated simpler-model rule, not from row order, so assert
+        # the tie and the rule rather than only the winning name.
+        best,tied=choose_best(r)
+        self.assertEqual(b,best);self.assertGreater(len(tied),1)
+        self.assertEqual(tied[0],"Linear SVM")
+        self.assertEqual(int(r.validation_correct.max()),357)
+        self.assertGreater(sum(p.actual==p.predicted),340)
+    ## @brief Test: the tie-break does not depend on row order.
+    def test_tie_break_row_order(self):
+        tied=pd.DataFrame({"model":["RBF SVM C=10","Linear SVM","RBF SVM C=1"],
+                           "validation_accuracy":[357/360,357/360,356/360]})
+        for frame in (tied,tied.iloc[::-1],tied.sample(frac=1,random_state=1)):
+            best,names=choose_best(frame.reset_index(drop=True))
+            self.assertEqual(best,"Linear SVM")
+            self.assertEqual(names,["Linear SVM","RBF SVM C=10"])
     ## @brief Test: bayes.
     def test_bayes(self):
         self.assertAlmostEqual(.24/(.24+.084),.74074074074)

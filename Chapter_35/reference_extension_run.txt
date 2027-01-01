@@ -1,3 +1,13 @@
 signal_hz rate_hz samples apparent_hz predicted_alias_hz
 9 10 100 1.0 1.0
 9 40 400 8.9 9.0
+note: 8.9 Hz at 40 Hz sampling is zero-crossing counting granularity
+over 10 s, not aliasing; a longer record approaches 9.0 Hz.
+qos ack_lost dropped deliveries
+0 False True 0
+0 False False 1
+1 True False 2
+1 False False 1
+2 True False 1
+late subscriber lab/+/summary receives: [('lab/sensor/summary', {'mean_c': 23.5, 'seq': 7})]
+late subscriber lab/# receives: 2 retained messages

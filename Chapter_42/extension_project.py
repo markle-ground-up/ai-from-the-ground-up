@@ -9,7 +9,12 @@
 # @note Project attribution; preserve third-party credits and licenses.
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
-"""Chapter 42 extension: sweep a calibration offset and report accuracy and coverage (teaching units)."""
+"""Chapter 42 extension: sweep a calibration offset, including shifts large
+
+enough that wrong readings leave the review band and become confident
+errors. Fictional teaching units; see adversarial_project.py for the
+bounded-perturbation evasion and model-protection exercises.
+"""
 VALUES = [18, 19, 20, 21, 23, 24, 25, 26]
 LABELS = [0, 0, 0, 0, 1, 1, 1, 1]
 
@@ -18,6 +23,10 @@ LABELS = [0, 0, 0, 0, 1, 1, 1, 1]
 #  @param review  Inclusive review band (low, high).
 #  @return Tuple (correct without review, decided with review, correct with review).
 def evaluate(offset, review=(21, 23)):
+    if type(offset) not in (int, float) or offset != offset or abs(offset) == float("inf"):
+        raise ValueError("offset must be a finite number")
+    if review[0] > review[1]:
+        raise ValueError("review band must be (low, high) with low <= high")
     decided = correct = right_all = 0
     for v, y in zip(VALUES, LABELS):
         m = v + offset
@@ -30,7 +39,10 @@ def evaluate(offset, review=(21, 23)):
 
 if __name__ == "__main__":
     print("offset accuracy coverage decided_accuracy")
-    for off in (-3, -2, -1, 0, 1, 2, 3):
+    for off in range(-6, 7):
         r, d, c = evaluate(off)
         da = f"{c}/{d}" if d else "none"
         print(f"{off:+d} {r}/8 {d}/8 {da}")
+    print("note: at large offsets coverage rises again while decided accuracy")
+    print("falls -- wrong readings have left the review band (confident errors).")
+    print("A review band is not drift monitoring; recalibrate when shift grows.")

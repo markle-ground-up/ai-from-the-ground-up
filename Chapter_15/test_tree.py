@@ -10,7 +10,8 @@
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
 import unittest
-from tree_project import gini,split,compare
+import pandas as pd
+from tree_project import gini,split,compare,choose_winner
 ## @brief Unit tests for tree_project.py.
 class TestTree(unittest.TestCase):
     ## @brief Test: gini.
@@ -25,4 +26,11 @@ class TestTree(unittest.TestCase):
     def test_compare(self):
         results,winner,a,cm,p=compare()
         self.assertEqual(len(results),7);self.assertEqual(winner,results.iloc[0].model);self.assertEqual(cm.sum(),len(p));self.assertTrue(0<=a<=1)
+        # Validation counts are explicit, so a one-image margin cannot hide.
+        for r in results.itertuples():self.assertEqual(r.val_correct,round(r.val_accuracy*360))
+    ## @brief Test: an exact tie goes to the cheaper forest, whatever the row order.
+    def test_tie_break(self):
+        tied=pd.DataFrame({"model":["forest 100 trees","forest 50 trees"],"val_accuracy":[.975,.975]})
+        self.assertEqual(choose_winner(tied),"forest 50 trees")
+        self.assertEqual(choose_winner(tied.iloc[::-1]),"forest 50 trees")
 if __name__=="__main__":unittest.main()

@@ -21,4 +21,4 @@ These checks were run on 30 December 2026 on Linux x86-64 with CPython 3.14.11, 
 ## Not tested in this release
 macOS, hosted notebook services, GPUs, live local LLMs, and board timing jitter and stress tests. The new version line has not yet been seen running on a board; only that one string changed.
 
-MANIFEST.sha256 lists a SHA-256 checksum for every file in this release.
+MANIFEST.sha256 lists a SHA-256 checksum for every tracked file except itself and verifies a fresh git clone (regenerated 1 January 2027; the Release 1.0 manifest verified the release ZIP and reported 30 failures in a clone).

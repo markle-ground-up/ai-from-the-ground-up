@@ -1,7 +1,10 @@
+test_example (test_extension.T.test_example) ... ok
+test_evaluation_can_fail (test_project.Tests.test_evaluation_can_fail) ... ok
 test_grounding (test_project.Tests.test_grounding) ... ok
+test_held_out (test_project.Tests.test_held_out) ... ok
 test_questions (test_project.Tests.test_questions) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Ran 5 tests in 0.001s
 
 OK
