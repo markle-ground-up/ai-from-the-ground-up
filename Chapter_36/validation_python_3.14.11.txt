@@ -14,3 +14,5 @@ Round 3 revalidation, 1 January 2027: On 1 January 2027 this folder was rerun on
 Corrections after Muse's verification, 1 January 2027 (Python 3.14.11, Linux): traffic() rejects infinite values and fractional device counts; latency() rejects non-finite parts; tests extended. Full check_platform.py run: 69 programs, 0 unexpected differences; 48 suites, 286 tests, 0 failures.
 
 Corrections after Muse's round 4 verification, 1 January 2027 (Python 3.14.11): see pull request #17.
+
+Correction after Muse's round 5 verification, 1 January 2027 (Python 3.14.11): summarize() rejects values beyond float range and negative deadlines, and averages with math.fsum; outputs unchanged; 6 tests passed.

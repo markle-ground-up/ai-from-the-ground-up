@@ -25,12 +25,14 @@ def remote_latency(rng):
 #  @return Dict of mean, median, 95th and 99th percentiles and fraction meeting the deadline.
 def summarize(values, deadline):
     v = list(values); n = len(v)
-    ok = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and (isinstance(x, int) or math.isfinite(x))
-    if n == 0 or not all(ok(x) and x >= 0 for x in v) or not ok(deadline):  # input checks added 1 January 2027
-        raise ValueError("summarize needs finite, non-negative latencies and a finite deadline")
-    v.sort()
+    # Input checks added 1 January 2027: numbers only, finite, within float range, non-negative.
+    ok = lambda x: (isinstance(x, (int, float)) and not isinstance(x, bool)
+                    and (abs(x) < 1e308 if isinstance(x, int) else math.isfinite(x)))
+    if n == 0 or not all(ok(x) and x >= 0 for x in v) or not ok(deadline) or deadline < 0:
+        raise ValueError("summarize needs finite, non-negative latencies and a finite, non-negative deadline")
+    v = sorted(float(x) for x in v)
     pct = lambda q: v[min(n - 1, math.ceil(q * n) - 1)]
-    return {"mean": sum(v) / n, "median": pct(0.5), "p95": pct(0.95), "p99": pct(0.99),
+    return {"mean": math.fsum(v) / n, "median": pct(0.5), "p95": pct(0.95), "p99": pct(0.99),
             "met": sum(x <= deadline for x in v) / n}
 
 if __name__ == "__main__":
