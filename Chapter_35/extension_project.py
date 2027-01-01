@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
 # --- MQTT-style QoS and retained-message simulation (fictional, in-process) ---
 # This models delivery *semantics* only; no broker or network is involved.
-from iot_project import topic_matches
+from iot_project import topic_matches, validate_filter
 
 ## @brief Simulate how many times one message is delivered at a QoS level.
 #  @param qos       0 (at most once), 1 (at least once) or 2 (exactly once).
@@ -83,6 +83,7 @@ class RetainedStore:
     ## @brief Retained messages matching a new subscriber's filter.
     #  A late subscriber receives these immediately on subscribing.
     def for_new_subscriber(self, pattern):
+        validate_filter(pattern)  # refuse a malformed filter even when nothing is retained
         return [(t, dict(m)) for t, m in sorted(self.retained.items())
                 if topic_matches(pattern, t)]
 

@@ -9,6 +9,8 @@ extension_project.py: exit code 0; output unchanged, matches reference_extension
 Unit tests (python -m unittest discover -v): 5 run, all passed (4 in test_project.py, 1 in test_extension.py; see test_results.txt)
 Notebook Chapter_46_Experiment.ipynb: code cell (from document_project import main; main()) executed with the rerun interpreter, no errors; not re-executed inside Jupyter in this rerun
 
-Not yet done: revalidation of the held-out version on the book target, Python 3.14.11. The 29-30 December 2026 Python 3.14.11 run predates the held-out evaluation and its output no longer matches reference_run.txt; it also recorded only 2 tests, omitting the extension test.
+[Done 1 January 2027; see the revalidation note below.] Previously not yet done: revalidation of the held-out version on the book target, Python 3.14.11. The 29-30 December 2026 Python 3.14.11 run predates the held-out evaluation and its output no longer matches reference_run.txt; it also recorded only 2 tests, omitting the extension test.
 
 Revalidation on the book target, 1 January 2027 (audit fixes, issues #1-#10): Python 3.14.11 (CPython, Linux x86_64), NumPy 2.3.5, pandas 2.3.3, scikit-learn 1.8.0, threadpoolctl 3.6.0. Every program in the README exit code 0 and matched its reference file (check_platform.py, no unexpected differences); unit-test discovery ran 5 tests, all passed (test_results.txt regenerated). The notebook in this folder executed top to bottom without errors. This supersedes any earlier note in this file that says a rerun on Python 3.14.11 is still owed.
+
+Round 2 audit follow-up, 1 January 2027 (Python 3.14.11, Linux): Contradictory 'not yet done' line marked as done; no code or output changed. Full check_platform.py run: 69 programs, 0 unexpected differences; 48 suites, 266 tests, 0 failures.

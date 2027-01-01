@@ -23,7 +23,7 @@ This folder was run on the book target, Python 3.14.11, with the pinned packages
     python extension_project.py
     python -m unittest test_extension -v
 
-Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
+Standard library only. The book's table in this section is the offsets -3 to +3 of reference_extension_run.txt; those rows are unchanged. The offsets beyond ±3 and the closing note were added on 1 January 2027 (see below). Data are synthetic or fictional.
 
 ## Adversarial ML and model protection (audit fix, issue #9)
 

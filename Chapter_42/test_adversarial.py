@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-## @file risk_project.py
+## @file test_adversarial.py
 # @brief AI from the Ground Up - Chapter 42.
 # @author Brian A. Markle
 # @date 30 December 2026

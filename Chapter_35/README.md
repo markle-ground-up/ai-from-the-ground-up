@@ -18,6 +18,10 @@ Activation is optional when using the explicit interpreter path. For Jupyter, in
 
 This folder was run on the book target, Python 3.14.11, with the pinned packages in requirements.txt. See validation_python_3.14.11.txt for the exact results. The earlier reference files remain the record of the original Python 3.12.16 run unless the validation file says they were regenerated. The book states this result.
 
+## Malformed topic filters (added 1 January 2027)
+
+`LocalRouter.subscribe` and the extension's retained-message store refuse a malformed filter before it is stored (a wildcard must fill a whole level, and `#` must be the last level), and `publish` refuses an empty or wildcard topic before delivering anything, so a bad filter can no longer cause a partial delivery followed by a crash. test_project.py and test_extension.py check this.
+
 ## Investigate with code (Section 35.5)
 
     python extension_project.py

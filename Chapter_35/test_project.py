@@ -46,3 +46,13 @@ class Tests(unittest.TestCase):
         self.assertIsNone(aggregate([float("nan")])[0]["mean_c"])
         with self.assertRaises(ValueError): aggregate([1.0],window=True)
         with self.assertRaises(ValueError): aggregate([1.0],window=2.5)
+    ## @brief Test: malformed filters and topics are refused up front (added 1 January 2027).
+    def test_malformed_filter_refused(self):
+        for bad in ("", "a/#/b", "lab/sen+sor", "lab/#x", "#/x", None):
+            with self.assertRaises(ValueError): LocalRouter().subscribe(bad, print)
+        got=[];r=LocalRouter();r.subscribe("lab/+/summary",got.append)
+        r2=LocalRouter();r2.subscribe("lab/+/summary",got.append)
+        with self.assertRaises(ValueError): r2.publish("",{"x":1})
+        self.assertEqual(got,[])  # nothing delivered before the refusal
+        self.assertTrue(topic_matches("lab/#","lab/a/b"))
+        self.assertFalse(topic_matches("lab/+/summary","lab/a/b/summary"))

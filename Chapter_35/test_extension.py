@@ -39,4 +39,7 @@ class T(unittest.TestCase):
         self.assertEqual(len(store.for_new_subscriber("lab/#")), 2)
         store.retain("lab/door/state", None)  # clearing a retained message
         self.assertEqual(len(store.for_new_subscriber("lab/#")), 1)
+    ## @brief Test: a malformed filter is refused even with nothing retained (added 1 January 2027).
+    def test_retained_malformed_filter(self):
+        with self.assertRaises(ValueError): RetainedStore().for_new_subscriber("lab/#/x")
 if __name__ == "__main__": unittest.main()

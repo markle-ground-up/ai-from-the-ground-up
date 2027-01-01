@@ -27,8 +27,11 @@ CATALOG = {
     "D2": {"classification": "internal_demo", "text": "Maintenance window: invented record."}}
 
 ## @brief Label released document text as untrusted data for downstream use.
+#  Backslashes and square brackets inside the text are escaped (added 1 January 2027),
+#  so document text cannot close the block early with its own end marker.
 def as_untrusted_data(text):
-    return "[untrusted document data]\n" + text + "\n[/untrusted document data]"
+    escaped = str(text).replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+    return "[untrusted document data]\n" + escaped + "\n[/untrusted document data]"
 
 ## @brief Decide via the guard; externally only "released" or "denied".
 def make_guard():

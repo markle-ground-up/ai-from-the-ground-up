@@ -10,7 +10,6 @@
 # @note See AUTHORS.md and THIRD_PARTY_NOTICES.md.
 
 """Chapter 42 extension: sweep a calibration offset, including shifts large
-
 enough that wrong readings leave the review band and become confident
 errors. Fictional teaching units; see adversarial_project.py for the
 bounded-perturbation evasion and model-protection exercises.
