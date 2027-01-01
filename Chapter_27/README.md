@@ -28,3 +28,5 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Reading the results (added 1 January 2027)
 
 - Running sequence_project.py rewrites these tracked files with freshly computed values: sequence_results.npz. Treat them as outputs, not inputs.
+- The 240 test errors come from overlapping windows (each shares 11 of its 12 steps with the next), so they are not independent; a naive standard error would be far too small.
+- The seed sweep changes the initialisation and the shuffling together; the data seed stays fixed. main() trains nine networks, so it takes several times longer than a single training run.

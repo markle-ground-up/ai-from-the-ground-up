@@ -22,3 +22,5 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Reading the results (added 1 January 2027)
 
 - Running cnn_project.py rewrites these tracked files with freshly computed values: trained_weights.npz. Treat them as outputs, not inputs.
+- The dense output layer holds 2,890 of the network's 2,970 parameters (97 %), and there is no pooling, so most of the network is not translation-invariant; the convolution shares only its 80 filter parameters across positions.
+- The seed check changes the weight initialisation and the training-batch order together, so it shows their combined effect on the validation count (343, 345 and 342 for seeds 1–3).

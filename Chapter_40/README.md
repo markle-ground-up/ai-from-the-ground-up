@@ -46,3 +46,7 @@ permission alone never suffices). No real system is contacted.
     python -m unittest test_extension_further -v
 
 Compare the output with reference_extension_further_run.txt.
+
+## Reading the results (added 1 January 2027)
+
+- The band cut-offs in extension_further.py (6 and above high, 3–5 medium, below 3 low) are teaching choices; with 1–3 ratings the only possible scores are 1, 2, 3, 4, 6 and 9.

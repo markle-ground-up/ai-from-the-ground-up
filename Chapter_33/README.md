@@ -26,3 +26,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 
 - Scope: this companion covers retrieval and abstention only. It does not generate answers, split documents into chunks, or use learned embeddings; answer() returns the top document verbatim, and "citation correctness" means the right document ID.
 - The abstention threshold 0.25 was chosen and reported on the same six questions (5 of 6 correct), so that score is in-sample; a new set of questions is needed to estimate it. Document D5 is never the expected answer.
+- Retrieval is plain word counting: negation is ignored, only ASCII words count, numbers are matched as text, and repeating a word in the query increases its weight.

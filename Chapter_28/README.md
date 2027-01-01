@@ -18,3 +18,5 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Reading the results (added 1 January 2027)
 
 - Running grid_project.py rewrites these tracked files with freshly computed values: grid_results.npz. Treat them as outputs, not inputs.
+- Value iteration on the same 14 open cells gives the optimal discounted value of the start as about 0.593; compare it with the learned Q-values. With a constant learning rate of 0.2, Q-learning keeps fluctuating rather than converging exactly.
+- The results come from one seed and one start cell; another seed may learn a different route.

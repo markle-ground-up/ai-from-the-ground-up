@@ -39,3 +39,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 
 - In agent_project.py the approval check accepts any truthy value, so approved="yes" releases the action; it shows the baseline pattern, not a safe one. equipment_agents.py accepts only a real boolean, but the approval is still a caller-supplied value, not bound to a person, a report or a time (Chapter 43's hardened guard shows a bound approval).
 - The routing benchmark (learned 12/12 vs keyword 7/12) uses 12 requests written by the same author as the training phrases, with high word overlap; it is a demonstration, not a measure of routing accuracy.
+- A request that mixes two intents, negates one, or is ambiguous is routed to a single action without asking for clarification, and the equipment ID is whatever the caller passes in.

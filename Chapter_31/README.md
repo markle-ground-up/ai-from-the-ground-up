@@ -34,3 +34,9 @@ The bigram model still beats the unigram baseline on unseen sentences, but its h
 ## Validation status (revalidated 1 January 2027)
 
 On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on Linux. Programs: language_project.py matched its reference output exactly. Unit-test discovery ran 4 tests, all passed (see test_results.txt). The notebook Chapter_31_Experiment.ipynb ran top to bottom without errors. Third-party packages the code imports: NumPy; their tested versions are pinned in requirements.txt. See validation_python_3.14.11.txt for the dated history.
+
+## Reading the results (added 1 January 2027)
+
+- Smoothing matters: the bigram's held-out perplexity is 6.22 with α = 0.1, 6.38 with α = 0.5 (the default) and 7.08 with α = 1.0. Choosing α needs held-out text other than the final test.
+- Of the three held-out sentences, "pump reads temperature" uses only transitions that also occur in training; the other two contain unseen transitions. So the held-out set is new at the sentence level, and only partly at the transition level.
+- Generation always samples from the raw bigram probabilities: there is no temperature or top-k control, and the <unk> token can be generated.

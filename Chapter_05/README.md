@@ -19,3 +19,8 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Known limits of the printed functions (added 1 January 2027)
 
 `dot`, `zscore` and `loss_and_gradient` are printed in the book, so they are left as printed. `loss_and_gradient([])` raises `StatisticsError` rather than `ValueError`, a NaN standard deviation passes the `zscore` guard, and an empty `dot` returns 0. The program reports population variance and covariance (dividing by n); the sample versions divide by n - 1, which is pandas' default. Adding the checks and the sample versions is a good exercise. This chapter has no requirements.txt and no notebook; it uses only the Python standard library.
+
+## Reading the results (added 1 January 2027)
+
+- The program reports population statistics (dividing by n). For the three temperatures 31, 39 and 51 the sample variance (dividing by n − 1, pandas' default) is 101.33 instead of 67.56, and the sample covariance with load is 250.0 instead of 166.67. The load–temperature correlation is 0.993.
+- The gradient example takes one step. Repeating it converges to b = 20.33, w = 40.0 with loss 0.889; for this data, gradient descent is stable only for learning rates below about 0.79 (η = 0.1 is well inside that).

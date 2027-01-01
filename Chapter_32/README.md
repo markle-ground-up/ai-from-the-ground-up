@@ -49,3 +49,4 @@ Note (added 1 January 2027): `stated_status()` is printed in the book, so it is 
 
 - The structured prompt differs from the plain prompt in two ways at once: it asks for JSON, and it states the rules for "unknown if unavailable" and "equal to the limit". The comparison cannot separate the effect of the format from the effect of the rules.
 - Source scoring depends on the format: a correct answer wrapped in a fenced code block is scored as failing the schema and the source check. Python's JSON parser also accepts duplicate keys (the last one wins); a strict validator should reject them.
+- The comparison uses four authored cases (0/4 vs 4/4); that is a demonstration, not a rate, and no uncertainty interval would be meaningful with four cases.

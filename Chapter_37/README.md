@@ -37,3 +37,4 @@ Standard library only. The book's table on this section is the output in referen
 ## Reading the results (added 1 January 2027)
 
 - In the quantization example, four of the five test values are exact multiples of the scale, so they round-trip with no error; most real values would not. Saturation at the ends of the int8 range and negative values are not exercised.
+- On the board, the TinyML sketch's batch checksum should be 192,000 (the five sample scores sum to 96, and 10,000 calculations cycle through them 2,000 times). A different checksum means the arithmetic changed.

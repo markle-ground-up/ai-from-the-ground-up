@@ -16,3 +16,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 
 - The data follow temperature = 20 + 0.4 × load + motor offset + fixed repeat noise, so the fitted slope is exactly 0.4 and the residuals are structured by motor and repeat, not random. Grouping the residuals by motor shows the omitted motor variable. Train and test share every motor and load and differ only by repeat, so the test MAE 2.00 (train 1.26) measures a new repeat, not new conditions.
 - Running simple_regression.py rewrites these tracked files with freshly computed values: test_predictions.csv, train_predictions.csv. Treat them as outputs, not inputs.
+- The regression report has no standard errors or confidence intervals, and no leverage or residual-spread checks. Loads outside 25–100 % are extrapolation; the toy example with three points is for arithmetic, not inference.

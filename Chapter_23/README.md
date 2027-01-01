@@ -19,3 +19,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 
 - For XOR, the "errors per epoch" count mistakes made while the weights are being updated during the epoch. It settles at 4, but with the final weights [−1, 0] and bias 0 the rule gets 2 of the 4 points wrong; the final weights depend on stopping after exactly 20 epochs.
 - The AND and OR solutions sit exactly on the decision boundary: for AND, input (1, 1) has z = 0, and for OR, inputs (0, 1) and (1, 0) have z = 0. They are classified correctly only because the rule uses z ≥ 0; there is no margin.
+- The sigmoid's slope is at most 0.25 (at z = 0) and about 0.0066 at z = 5; this is why saturated sigmoid units learn slowly (vanishing gradients). The program defines sigmoid but does not use it in main().

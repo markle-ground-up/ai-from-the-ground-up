@@ -33,3 +33,7 @@ The grid search tunes `model__C` for LogisticRegression. That is correct for the
 Standard library only. The book's table on this section is the output in reference_extension_run.txt (Python 3.14.11, Linux, 30 December 2026). Data are synthetic or fictional.
 
 Note (added 1 January 2027): the program now also prints each candidate's fold-to-fold spread and the top-two margin. The MLP scores depend slightly on the machine and library build, so the MLP fold lines in reference_run.txt (from a Linux run on 1 January 2027) need not match the MLP rows above them, which are the author's reference run printed in Section 45.3.
+
+## Reading the results (added 1 January 2027)
+
+- extension_project.py uses the 99 correct out of 120 from the confusion matrix [[48, 8], [13, 51]] as fixed numbers; if ml_project.py's results change, update them. The bootstrap is of test accuracy, while the chapter's headline metric is macro F1.
