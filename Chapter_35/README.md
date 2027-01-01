@@ -54,3 +54,5 @@ Note (added 1 January 2027): `#` in this simulation matches every topic, includi
 ## Reading the results (added 1 January 2027)
 
 - The QoS and retained-message simulations in extension_project.py are separate from LocalRouter: a late subscriber to the router receives nothing retained, and the router does not deduplicate. With QoS 1 a receiver must deduplicate, for example by sequence number.
+- The simulation has no analogue-to-digital conversion, calibration drift or spikes. Readings given as strings or Decimal values count as invalid rather than raising an error. A callback that raises an exception stops later subscribers from receiving the message, and messages are only shallow-copied.
+- Sampling at 40 Hz resolves a 9 Hz signal (below the 20 Hz Nyquist limit); sampling at 10 Hz aliases it. Real acquisition systems add an anti-alias filter before sampling.

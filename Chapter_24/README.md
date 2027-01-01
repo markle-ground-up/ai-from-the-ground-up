@@ -19,3 +19,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 
 - The network is trained with one seed, learning rate 0.2 and 3,000 full-batch steps on the four XOR points (each step uses all four points, so steps equal epochs). Other seeds or learning rates may train differently (a network this small can stall, and a large learning rate can diverge), and training and evaluation use the same four points, so there is no test of generalization.
 - Running xor_project.py rewrites these tracked files with freshly computed values: loss_history.csv. Treat them as outputs, not inputs.
+- Both weight layers are drawn with standard deviation 0.8. Xavier (Glorot) initialisation for these layer sizes (2 → 4 → 1) would use about 0.58 and 0.63; Chapter 25 uses a different scheme, and Chapter 26 uses 0.3 and 0.1. The choice matters more for deeper networks.

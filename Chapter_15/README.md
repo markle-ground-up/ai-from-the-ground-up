@@ -16,3 +16,4 @@ On 1 January 2027 this folder was rerun on the book target, CPython 3.14.11 on L
 ## Reading the results (added 1 January 2027)
 
 - Running tree_project.py rewrites these tracked files with freshly computed values: test_predictions.csv, validation_results.csv. Treat them as outputs, not inputs.
+- The comparison uses accuracy only. Three of the test errors are an 8 predicted as a 1; per-class recall or macro F1 would show which digits are hard. Chapters 15 and 16 use the same digit split and test set, so comparing their test scores is fair, but do not use that test set to choose between the chapters' models.

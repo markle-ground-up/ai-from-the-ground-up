@@ -27,3 +27,4 @@ Note (added 1 January 2027): each milestone folder is a complete snapshot of the
 ## Reading the results (added 1 January 2027)
 
 - Milestone 6's comparison favours the neuron partly by construction: the labels depend on vibration and temperature, while the threshold baseline uses vibration only. The train/validation/test split is by reading ID (0–71, 72–95, 96–119), so any drift over the IDs would show up as a difference between the sets.
+- In milestone 9, fit_threshold breaks ties by keeping the lowest of the equally good thresholds, and a missing reading is treated the same as an invalid one.

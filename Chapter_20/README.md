@@ -17,3 +17,4 @@ In reference_run.txt the highest silhouette (K-means, 0.4835) belongs to a clust
 
 - The ε sweep {0.10, 0.15, 0.30} shows fragmentation at 0.10 (8 clusters) but never reaches the merging failure at large ε, where the two moons become one cluster; min_samples is fixed at 5. A k-distance plot is the usual way to choose ε. The hierarchical methods are given the true number of clusters (2); in practice you would read it from a dendrogram or a distance cut.
 - Running density_project.py rewrites these tracked files with freshly computed values: comparison.csv, synthetic_moons.csv. Treat them as outputs, not inputs.
+- The ARI column treats DBSCAN's noise label (−1) as one more cluster. The table shows no cluster sizes: Ward splits the 300 points 199/101, although the true groups are 150/150.

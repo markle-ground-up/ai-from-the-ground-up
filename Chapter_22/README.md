@@ -36,3 +36,4 @@ Earlier record, superseded by the paragraph above: This folder was run on the bo
 
 - The thresholds come from 100 calibration points, so the 95th percentile rests on about five points in the tail. The rates are small-sample estimates: isolation-forest false-positive rate 6/180 (95% Wilson interval about 0.015–0.071), its recall 20/20 (about 0.84–1.00), and max-|z| recall 16/20 (about 0.58–0.92). The test anomalies are one easy type (a shifted sensor_b).
 - Running anomaly_project.py rewrites these tracked files with freshly computed values: anomaly_comparison.csv, normal_calibration.csv, normal_training.csv, synthetic_test.csv. Treat them as outputs, not inputs.
+- The alert thresholds are the 95th percentile of each detector's calibration scores, not the detectors' own predict() cut-offs, so settings such as contamination do not affect these results. The test anomalies are one easy type: sensor_b shifted up or down by 2.5.
