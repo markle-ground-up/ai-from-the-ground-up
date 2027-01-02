@@ -25,6 +25,6 @@ class T(unittest.TestCase):
     def test_input_checks_2027(self):
         for bad in ([],[1,float('nan')],[-1]):
             with self.assertRaises(ValueError): summarize(bad,100)
-        for bad in ((['a'],100),([1],float('inf')),([1],float('nan'))):
+        for bad in ((['a'],100),([1],float('inf')),([1],float('nan')),([10**400],100),([1],-1)):
             with self.assertRaises(ValueError): summarize(*bad)
 if __name__ == "__main__": unittest.main()
